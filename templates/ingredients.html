@@ -1,0 +1,1171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealFlow | Ingredients</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="/static/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet"
+          href="/static/css/adminlte.min.css">
+
+    <!-- DataTables -->
+    <link rel="stylesheet"
+          href="/static/plugins/datatables-bs4/css/dataTables.bootstrap4.min.css">
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f3;
+        }
+
+        .main-sidebar {
+            background: #213d30 !important;
+        }
+
+        .brand-link {
+            padding: 17px 15px !important;
+            height: auto;
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .brand-link .brand-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 600 !important;
+        }
+
+        .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+            background: #426b50;
+            box-shadow: none;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link {
+            color: #d4e0d7;
+            font-size: 13px;
+            padding: 11px 15px;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link:hover {
+            background: rgba(255,255,255,.08);
+            color: white;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link .nav-icon {
+            font-size: 15px;
+            width: 1.6rem;
+            margin-right: 8px;
+        }
+
+        .nav-sidebar .nav-header {
+            color: #a8c0ae;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 10px 15px;
+        }
+
+        .user-panel {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .user-panel .info a {
+            color: white;
+            font-size: 13px;
+        }
+
+
+        .content-wrapper {
+            background: #f5f6f3;
+        }
+
+        .content-header h1 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #293c30;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #858d86;
+            margin-top: 5px;
+        }
+
+        .content-card {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .content-card-header {
+            padding: 17px 20px;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .content-card-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #304437;
+            margin: 0;
+        }
+
+        .content-card-body {
+            padding: 20px;
+        }
+
+        .btn-mealflow {
+            background: #315d42;
+            border-color: #315d42;
+            color: white;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 8px 14px;
+        }
+
+        .btn-mealflow:hover {
+            background: #244832;
+            color: white;
+        }
+
+        .table thead th {
+            border-top: none;
+            color: #858d86;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            color: #4c5b50;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        .table td, .table th {
+            padding: 13px 10px;
+        }
+
+        .action-btn {
+            border: none;
+            background: transparent;
+            padding: 5px 8px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            color: #547b60;
+        }
+
+        .delete-btn {
+            color: #c36a61;
+        }
+
+        .edit-btn:hover, .delete-btn:hover {
+            opacity: .7;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            font-size: 13px;
+            border-color: #dfe5df;
+        }
+
+        .form-control:focus {
+            border-color: #547b60;
+            box-shadow: 0 0 0 2px rgba(84,123,96,.10);
+        }
+
+        .modal-header {
+            background: #f7f8f5;
+        }
+
+        .modal-title {
+            color: #304437;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            border: 1px solid #dfe5df;
+            background: white;
+            border-radius: 5px;
+            padding: 6px 13px;
+            color: #526457;
+            font-size: 12px;
+        }
+
+        .dashboard-footer {
+            color: #929a93;
+            font-size: 11px;
+            padding: 15px 0;
+        }
+
+        .dataTables_wrapper {
+            font-size: 12px;
+        }
+
+        .dataTables_wrapper .dataTables_filter input,
+        .dataTables_wrapper .dataTables_length select {
+            border: 1px solid #dfe5df;
+            border-radius: 4px;
+            padding: 5px;
+            font-size: 12px;
+        }
+
+        .dataTables_wrapper .page-item.active .page-link {
+            background: #315d42;
+            border-color: #315d42;
+        }
+
+        .dataTables_wrapper .page-link {
+            color: #315d42;
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+<div class="wrapper">
+
+    <!-- TOP NAVIGATION -->
+
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto align-items-center">
+
+            <li class="nav-item mr-3">
+                <span class="text-muted" style="font-size: 12px;">
+                    {{ user.get("username", "User") }}
+                </span>
+            </li>
+
+            <li class="nav-item">
+                <button class="logout-btn" id="logout-button">
+                    <i class="fas fa-sign-out-alt mr-1"></i>
+                    Logout
+                </button>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="main-sidebar sidebar-dark-primary elevation-2">
+
+        <a href="/dashboard" class="brand-link">
+            <i class="fas fa-seedling ml-2 mr-2"
+               style="color: #d9a36b;"></i>
+
+            <span class="brand-text">MealFlow</span>
+        </a>
+
+        <div class="sidebar">
+
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+
+                <div class="image">
+                    <i class="fas fa-user-circle fa-2x"
+                       style="color: #d4e0d7;"></i>
+                </div>
+
+                <div class="info">
+                    <a href="#">
+                        {{ user.get("username", "User") }}
+                    </a>
+
+                    <small class="d-block"
+                           style="color: #a8c0ae;">
+                        {{ user.get("role", "Staff") }}
+                    </small>
+                </div>
+
+            </div>
+
+            <nav class="mt-2">
+
+                <ul class="nav nav-pills nav-sidebar flex-column"
+                    data-widget="treeview"
+                    role="menu">
+
+                    <li class="nav-header">MAIN MENU</li>
+
+                    <li class="nav-item">
+                        <a href="/dashboard" class="nav-link">
+                            <i class="nav-icon fas fa-th-large"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">INVENTORY</li>
+
+                    <li class="nav-item">
+                        <a href="/ingredients-page" class="nav-link active">
+                            <i class="nav-icon fas fa-boxes"></i>
+                            <p>Ingredients</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/categories-page" class="nav-link">
+                            <i class="nav-icon fas fa-tags"></i>
+                            <p>Categories</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/packaging-materials-page" class="nav-link">
+                            <i class="nav-icon fas fa-box"></i>
+                            <p>Packaging Materials</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PROCUREMENT</li>
+
+                    <li class="nav-item">
+                        <a href="/suppliers-page" class="nav-link">
+                            <i class="nav-icon fas fa-truck"></i>
+                            <p>Suppliers</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/purchases-page" class="nav-link">
+                            <i class="nav-icon fas fa-shopping-cart"></i>
+                            <p>Purchases</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PRODUCTION</li>
+
+                    <li class="nav-item">
+                        <a href="/recipes-page" class="nav-link">
+                            <i class="nav-icon fas fa-utensils"></i>
+                            <p>Recipes</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/production-batches-page" class="nav-link">
+                            <i class="nav-icon fas fa-industry"></i>
+                            <p>Production Batches</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">ADMINISTRATION</li>
+
+                    <li class="nav-item">
+                        <a href="/user-management-page" class="nav-link">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>User Management</p>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="content-wrapper">
+
+        <!-- PAGE HEADER -->
+
+        <section class="content-header">
+
+            <div class="container-fluid">
+
+                <h1>Ingredients</h1>
+
+                <p class="page-subtitle">
+                    Manage and monitor your ingredient inventory.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="content">
+
+            <div class="container-fluid">
+
+                <div id="page-message"></div>
+
+                <div class="content-card">
+
+                    <!-- TABLE HEADER -->
+
+                    <div class="content-card-header d-flex justify-content-between align-items-center">
+
+                        <h3>
+                            <i class="fas fa-boxes mr-2"
+                               style="color: #547b60;"></i>
+                            Ingredient List
+                        </h3>
+
+                        {% if user.get("role") == "Admin" %}
+                        <button class="btn btn-mealflow"
+                                id="add-ingredient-button">
+
+                            <i class="fas fa-plus mr-1"></i>
+                            Add Ingredient
+
+                        </button>
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- TABLE BODY -->
+
+                    <div class="content-card-body">
+
+                        <div class="table-responsive">
+
+                            <table id="ingredients-table"
+                                   class="table table-hover mb-0">
+
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Ingredient Name</th>
+                                        <th>Category</th>
+                                        <th>Unit</th>
+                                        <th>Reorder Level</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="ingredients-table-body">
+
+                                    <tr>
+                                        <td colspan="6"
+                                            class="text-center text-muted">
+                                            Loading ingredients...
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- ADD / EDIT INGREDIENT MODAL -->
+
+    <div class="modal fade" id="ingredientModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="modal-title">
+                        Add Ingredient
+                    </h5>
+
+                    <button type="button"
+                            class="close"
+                            data-dismiss="modal">
+                        <span>&times;</span>
+                    </button>
+
+                </div>
+
+
+                <form id="ingredient-form">
+                <input type="hidden" id="ingredient-id">
+
+                    <div class="modal-body">
+
+                        <div class="form-group">
+
+                            <label for="ingredient-name">
+                                Ingredient Name
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="ingredient-name"
+                                   placeholder="Enter ingredient name"
+                                   maxlength="150"
+                                   required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="category-id">
+                                Category
+                            </label>
+
+                            <select class="form-control"
+                                    id="category-id"
+                                    required>
+
+                                <option value="">
+                                    Select Category
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="ingredient-unit">
+                                Unit
+                            </label>
+
+                            <select class="form-control"
+                                    id="ingredient-unit"
+                                    required>
+
+                                <option value="">Select Unit</option>
+                                <option value="kg">Kilogram (kg)</option>
+                                <option value="g">Gram (g)</option>
+                                <option value="L">Liter (L)</option>
+                                <option value="ml">Milliliter (ml)</option>
+                                <option value="pcs">Pieces (pcs)</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group mb-0">
+
+                            <label for="reorder-level">
+                                Reorder Level
+                            </label>
+
+                            <input type="number"
+                                   class="form-control"
+                                   id="reorder-level"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="Enter reorder level"
+                                   required>
+
+                            <small class="text-muted">
+                                Minimum quantity before restocking is needed.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="modal-footer">
+
+                        <button type="button"
+                                class="btn btn-secondary btn-sm"
+                                data-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-mealflow btn-sm"
+                                id="save-button">
+                            Save Ingredient
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="main-footer dashboard-footer">
+        <strong>MealFlow</strong> - Meal Production and Inventory Management System
+
+        <div class="float-right d-none d-sm-inline">
+            Version 1.0
+        </div>
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT FILES -->
+
+<script src="/static/plugins/jquery/jquery.min.js"></script>
+
+<script src="/static/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<!-- DataTables -->
+<script src="/static/plugins/datatables/jquery.dataTables.min.js"></script>
+
+<script src="/static/plugins/datatables-bs4/js/dataTables.bootstrap4.min.js"></script>
+
+<!-- AdminLTE -->
+<script src="/static/js/adminlte.min.js"></script>
+
+
+<script>
+
+    // Check the current user's role
+    const IS_ADMIN = {{ 'true' if user.get("role") == "Admin" else 'false' }};
+
+    let ingredients = [];
+    let categories = [];
+    let ingredientTable = null;
+
+
+    // Escape values before displaying them
+    function escapeHTML(value) {
+
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+
+        });
+
+    }
+
+
+    // Display a message on the page
+    function showMessage(message, type) {
+
+        document.getElementById("page-message").innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show"
+                 role="alert">
+
+                ${escapeHTML(message)}
+
+                <button type="button"
+                        class="close"
+                        data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+
+            </div>
+        `;
+
+    }
+
+
+    // Send requests to the existing FastAPI endpoints
+    async function apiRequest(url, options = {}) {
+
+        const response = await fetch(url, {
+
+            credentials: "same-origin",
+
+            ...options,
+
+            headers: {
+                ...(options.body ? {
+                    "Content-Type": "application/json"
+                } : {}),
+                ...(options.headers || {})
+            }
+
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch (error) {
+            result = {};
+        }
+
+
+        if (response.status === 401) {
+
+            window.location.href = "/login";
+
+            throw new Error("Your session has expired. Please log in again.");
+
+        }
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                result.detail || "Something went wrong. Please try again."
+            );
+
+        }
+
+        return result;
+
+    }
+
+
+    // Load ingredient categories
+    async function loadCategories() {
+
+        categories = await apiRequest("/categories");
+
+        const select = document.getElementById("category-id");
+
+        select.innerHTML = `
+            <option value="">Select Category</option>
+        `;
+
+        categories.forEach(category => {
+
+            select.innerHTML += `
+                <option value="${escapeHTML(category.category_id)}">
+                    ${escapeHTML(category.category_name)}
+                </option>
+            `;
+
+        });
+
+    }
+
+
+    // Load ingredients from the database
+    async function loadIngredients() {
+
+        try {
+
+            ingredients = await apiRequest("/ingredients");
+
+            const tableBody = document.getElementById(
+                "ingredients-table-body"
+            );
+
+            tableBody.innerHTML = ingredients.map(ingredient => {
+
+                const category = categories.find(item =>
+                    Number(item.category_id) === Number(ingredient.category_id)
+                );
+
+                const categoryName = category
+                    ? category.category_name
+                    : "Unknown Category";
+
+
+                let actions = `<span class="text-muted">View only</span>`;
+
+                if (IS_ADMIN) {
+
+                    actions = `
+                        <button class="action-btn edit-btn"
+                                data-id="${ingredient.ingredient_id}"
+                                title="Edit Ingredient">
+                            <i class="fas fa-edit"></i>
+                        </button>
+
+                        <button class="action-btn delete-btn"
+                                data-id="${ingredient.ingredient_id}"
+                                title="Delete Ingredient">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+
+                }
+
+
+                return `
+
+                    <tr>
+
+                        <td>${escapeHTML(ingredient.ingredient_id)}</td>
+
+                        <td>
+                            <strong>
+                                ${escapeHTML(ingredient.ingredient_name)}
+                            </strong>
+                        </td>
+
+                        <td>${escapeHTML(categoryName)}</td>
+
+                        <td>${escapeHTML(ingredient.unit)}</td>
+
+                        <td>
+                            ${escapeHTML(ingredient.reorder_level)}
+                            ${escapeHTML(ingredient.unit)}
+                        </td>
+
+                        <td>${actions}</td>
+
+                    </tr>
+
+                `;
+
+            }).join("");
+
+
+            // Initialize DataTables
+            if ($.fn.DataTable.isDataTable("#ingredients-table")) {
+
+                $("#ingredients-table").DataTable().destroy();
+
+            }
+
+            ingredientTable = $("#ingredients-table").DataTable({
+
+                responsive: true,
+                autoWidth: false,
+                pageLength: 10,
+                order: [[0, "asc"]],
+
+                language: {
+                    emptyTable: "No ingredients found.",
+                    search: "Search:",
+                    lengthMenu: "Show _MENU_ entries"
+                }
+
+            });
+
+
+        } catch (error) {
+
+            console.error(error);
+
+            document.getElementById("ingredients-table-body").innerHTML = `
+                <tr>
+                    <td colspan="6" class="text-center text-danger">
+                        Unable to load ingredients.
+                    </td>
+                </tr>
+            `;
+
+            showMessage(error.message, "danger");
+
+        }
+
+    }
+
+
+    // Open the Add Ingredient modal
+    const addButton = document.getElementById("add-ingredient-button");
+
+    if (addButton) {
+
+        addButton.addEventListener("click", function() {
+
+            document.getElementById("ingredient-form").reset();
+
+            document.getElementById("ingredient-id").value = "";
+
+            document.getElementById("modal-title").textContent =
+                "Add Ingredient";
+
+            document.getElementById("save-button").textContent =
+                "Save Ingredient";
+
+            $("#ingredientModal").modal("show");
+
+        });
+
+    }
+
+
+    // Handle Add and Edit buttons
+    document.getElementById("ingredients-table-body")
+        .addEventListener("click", async function(event) {
+
+            const editButton = event.target.closest(".edit-btn");
+
+            const deleteButton = event.target.closest(".delete-btn");
+
+
+            // EDIT INGREDIENT
+            if (editButton) {
+
+                const id = Number(editButton.dataset.id);
+
+                const ingredient = ingredients.find(item =>
+                    Number(item.ingredient_id) === id
+                );
+
+                if (!ingredient) return;
+
+
+                document.getElementById("modal-title").textContent =
+                    "Edit Ingredient";
+
+                document.getElementById("save-button").textContent =
+                    "Update Ingredient";
+
+                document.getElementById("ingredient-id").value = id;
+
+                document.getElementById("ingredient-name").value =
+                    ingredient.ingredient_name;
+
+                document.getElementById("category-id").value =
+                    ingredient.category_id;
+
+                document.getElementById("ingredient-unit").value =
+                    ingredient.unit;
+
+                document.getElementById("reorder-level").value =
+                    ingredient.reorder_level;
+
+
+                $("#ingredientModal").modal("show");
+
+            }
+
+
+            // DELETE INGREDIENT
+            if (deleteButton) {
+
+                const id = Number(deleteButton.dataset.id);
+
+                const confirmed = confirm(
+                    "Are you sure you want to delete this ingredient?"
+                );
+
+                if (!confirmed) return;
+
+
+                try {
+
+                    await apiRequest(`/ingredients/${id}`, {
+                        method: "DELETE"
+                    });
+
+                    showMessage(
+                        "Ingredient deleted successfully.",
+                        "success"
+                    );
+
+                    await loadIngredients();
+
+                } catch (error) {
+
+                    showMessage(error.message, "danger");
+
+                }
+
+            }
+
+        });
+
+
+    // Handle Add and Edit Form Submission
+    document.getElementById("ingredient-form")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+
+            if (!IS_ADMIN) {
+
+                showMessage(
+                    "Only administrators can modify ingredients.",
+                    "danger"
+                );
+
+                return;
+
+            }
+
+
+            const id = document.getElementById("ingredient-id").value;
+
+            const ingredientData = {
+
+                ingredient_name: document.getElementById("ingredient-name")
+                    .value.trim(),
+
+                category_id: Number(
+                    document.getElementById("category-id").value
+                ),
+
+                unit: document.getElementById("ingredient-unit").value,
+
+                reorder_level: Number(
+                    document.getElementById("reorder-level").value
+                )
+
+            };
+
+
+            if (
+                !ingredientData.ingredient_name ||
+                !ingredientData.category_id ||
+                !ingredientData.unit ||
+                !Number.isFinite(ingredientData.reorder_level) ||
+                ingredientData.reorder_level < 0
+            ) {
+
+                showMessage(
+                    "Please complete all fields with valid values.",
+                    "danger"
+                );
+
+                return;
+
+            }
+
+
+            const saveButton = document.getElementById("save-button");
+
+            saveButton.disabled = true;
+
+            saveButton.textContent = "Saving...";
+
+
+            try {
+
+                if (id) {
+
+                    await apiRequest(`/ingredients/${id}`, {
+
+                        method: "PUT",
+
+                        body: JSON.stringify(ingredientData)
+
+                    });
+
+                    showMessage(
+                        "Ingredient updated successfully.",
+                        "success"
+                    );
+
+                } else {
+
+                    await apiRequest("/ingredients", {
+
+                        method: "POST",
+
+                        body: JSON.stringify(ingredientData)
+
+                    });
+
+                    showMessage(
+                        "Ingredient added successfully.",
+                        "success"
+                    );
+
+                }
+
+
+                $("#ingredientModal").modal("hide");
+
+                await loadIngredients();
+
+
+            } catch (error) {
+
+                showMessage(error.message, "danger");
+
+            } finally {
+
+                saveButton.disabled = false;
+
+                saveButton.textContent = id
+                    ? "Update Ingredient"
+                    : "Save Ingredient";
+
+            }
+
+        });
+
+
+    // Logout
+    document.getElementById("logout-button")
+        .addEventListener("click", async function() {
+
+            try {
+
+                await fetch("/logout", {
+
+                    method: "POST",
+
+                    credentials: "same-origin"
+
+                });
+
+            } finally {
+
+                window.location.href = "/login";
+
+            }
+
+        });
+
+
+    // Load categories first, then ingredients
+    async function initializePage() {
+
+        try {
+
+            await loadCategories();
+
+            await loadIngredients();
+
+        } catch (error) {
+
+            console.error(error);
+
+            showMessage(error.message, "danger");
+
+        }
+
+    }
+
+
+    initializePage();
+
+</script>
+
+</body>
+</html>

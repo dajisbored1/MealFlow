@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealFlow | Suppliers</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/static/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="/static/css/adminlte.min.css">
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f3;
+        }
+
+        .main-sidebar {
+            background: #213d30 !important;
+        }
+
+        .brand-link {
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+            height: auto;
+            padding: 17px 15px;
+        }
+
+        .brand-link .brand-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 600 !important;
+        }
+
+        .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+            background: #426b50;
+            box-shadow: none;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link {
+            color: #d4e0d7;
+            font-size: 13px;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link:hover {
+            background: rgba(255,255,255,.08);
+            color: white;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .nav-sidebar .nav-header {
+            color: #a8c0ae;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 10px 15px;
+        }
+
+        .user-panel {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .user-panel .info a {
+            color: white;
+            font-size: 13px;
+        }
+
+        .content-wrapper {
+            background: #f5f6f3;
+        }
+
+        .content-header h1 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #293c30;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #858d86;
+            margin-top: 4px;
+            margin-bottom: 0;
+        }
+
+        .count-pill {
+            display: inline-block;
+            background: #e5f1e8;
+            color: #315d42;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .btn-mealflow {
+            background: #315d42;
+            border-color: #315d42;
+            color: white;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 8px 14px;
+        }
+
+        .btn-mealflow:hover {
+            background: #244832;
+            color: white;
+        }
+
+        .btn-mealflow-outline {
+            background: white;
+            border: 1px solid #d5ded7;
+            color: #304437;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 7px 12px;
+        }
+
+        .btn-mealflow-outline:hover {
+            background: #f2f5f2;
+            color: #213d30;
+            border-color: #b9c9be;
+        }
+
+        .btn-danger-soft {
+            background: #fdf2f1;
+            border: 1px solid #f2d5d2;
+            color: #b95349;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 7px 12px;
+        }
+
+        .btn-danger-soft:hover {
+            background: #fae4e2;
+            color: #9e3f36;
+        }
+
+        .logout-btn {
+            border: 1px solid #dfe5df;
+            background: white;
+            border-radius: 5px;
+            padding: 6px 13px;
+            color: #526457;
+            font-size: 12px;
+        }
+
+        .dashboard-footer {
+            color: #929a93;
+            font-size: 11px;
+            padding: 15px 0;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            font-size: 13px;
+            border-color: #dfe5df;
+        }
+
+        .form-control:focus {
+            border-color: #547b60;
+            box-shadow: 0 0 0 2px rgba(84,123,96,.10);
+        }
+
+        .modal-header {
+            background: #f7f8f5;
+        }
+
+        .modal-title {
+            color: #304437;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* SPLIT DIRECTORY WORKSPACE */
+        .directory-panel,
+        .profile-panel {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .directory-toolbar {
+            padding: 15px 16px;
+            border-bottom: 1px solid #edf0eb;
+            background: #fafbf9;
+        }
+
+        .search-input-wrap {
+            position: relative;
+        }
+
+        .search-input-wrap i {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a098;
+            font-size: 12px;
+        }
+
+        .search-input-wrap input {
+            padding-left: 32px;
+            font-size: 12px;
+            height: 34px;
+        }
+
+        .directory-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 11px;
+            color: #858d86;
+        }
+
+        .sort-select {
+            border: 1px solid #dfe5df;
+            border-radius: 4px;
+            background: white;
+            color: #4c5b50;
+            font-size: 11px;
+            padding: 3px 8px;
+            outline: none;
+        }
+
+        .supplier-list {
+            max-height: 540px;
+            overflow-y: auto;
+        }
+
+        .supplier-list-item {
+            display: flex;
+            align-items: center;
+            padding: 13px 16px;
+            border-bottom: 1px solid #f0f2ee;
+            cursor: pointer;
+            transition: background .15s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .supplier-list-item:last-child {
+            border-bottom: none;
+        }
+
+        .supplier-list-item:hover {
+            background: #f8faf8;
+        }
+
+        .supplier-list-item.active {
+            background: #eef5f0;
+            border-left-color: #315d42;
+        }
+
+        .supplier-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 7px;
+            background: #e5f1e8;
+            color: #315d42;
+            font-weight: 700;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-right: 12px;
+        }
+
+        .supplier-list-item.active .supplier-avatar {
+            background: #315d42;
+            color: white;
+        }
+
+        .supplier-list-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .supplier-list-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #293c30;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .supplier-list-sub {
+            font-size: 11px;
+            color: #7d8780;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
+
+        .supplier-list-chevron {
+            color: #b7c2ba;
+            font-size: 11px;
+            margin-left: 8px;
+        }
+
+        .supplier-list-item.active .supplier-list-chevron {
+            color: #315d42;
+        }
+
+        /* PROFILE DETAIL PANEL */
+        .profile-banner {
+            padding: 22px 24px;
+            background: linear-gradient(135deg, #213d30 0%, #315d42 100%);
+            color: white;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .profile-identity {
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+
+        .profile-avatar-lg {
+            width: 54px;
+            height: 54px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.22);
+            color: white;
+            font-size: 19px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        .profile-id-tag {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            background: rgba(217,163,107,.22);
+            color: #f3cfa4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .profile-name {
+            font-size: 19px;
+            font-weight: 600;
+            margin: 0;
+            line-height: 1.25;
+        }
+
+        .profile-actions-bar {
+            padding: 14px 24px;
+            border-bottom: 1px solid #edf0eb;
+            background: #fafbf9;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quick-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .profile-body {
+            padding: 24px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: #858d86;
+            margin-bottom: 14px;
+        }
+
+        .info-tile {
+            background: #fafbf9;
+            border: 1px solid #edf0eb;
+            border-radius: 6px;
+            padding: 14px 16px;
+            height: 100%;
+        }
+
+        .info-tile-label {
+            font-size: 11px;
+            color: #858d86;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-tile-label i {
+            color: #547b60;
+            width: 16px;
+            margin-right: 6px;
+        }
+
+        .info-tile-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #304437;
+            word-break: break-word;
+        }
+
+        .info-tile-value.empty {
+            font-weight: 400;
+            color: #9ba39d;
+            font-style: italic;
+        }
+
+        .empty-state {
+            padding: 64px 24px;
+            text-align: center;
+            color: #858d86;
+        }
+
+        .empty-state-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #eef4ef;
+            color: #547b60;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+
+        .empty-state h4 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #304437;
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            font-size: 13px;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed"
+      data-is-admin="{{ 'true' if user.get('role') == 'Admin' else 'false' }}">
+
+<div class="wrapper">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto align-items-center">
+
+            <li class="nav-item mr-3">
+                <span class="text-muted" style="font-size: 12px;">
+                    {{ user.get("username", "User") }}
+                </span>
+            </li>
+
+            <li class="nav-item">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt mr-1"></i>
+                    Logout
+                </button>
+            </li>
+
+        </ul>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-2">
+
+        <a href="/dashboard" class="brand-link">
+            <i class="fas fa-seedling ml-2 mr-2"
+               style="color: #d9a36b;"></i>
+            <span class="brand-text">MealFlow</span>
+        </a>
+
+        <div class="sidebar">
+
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+
+                <div class="image">
+                    <i class="fas fa-user-circle fa-2x"
+                       style="color: #d4e0d7;"></i>
+                </div>
+
+                <div class="info">
+                    <a href="#">
+                        {{ user.get("username", "User") }}
+                    </a>
+
+                    <small class="d-block" style="color: #a8c0ae;">
+                        {{ user.get("role", "Staff") }}
+                    </small>
+                </div>
+
+            </div>
+
+            <nav class="mt-2">
+
+                <ul class="nav nav-pills nav-sidebar flex-column"
+                    data-widget="treeview"
+                    role="menu">
+
+                    <li class="nav-header">MAIN MENU</li>
+
+                    <li class="nav-item">
+                        <a href="/dashboard" class="nav-link">
+                            <i class="nav-icon fas fa-th-large"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">INVENTORY</li>
+
+                    <li class="nav-item">
+                        <a href="/ingredients-page" class="nav-link">
+                            <i class="nav-icon fas fa-boxes"></i>
+                            <p>Ingredients</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/categories-page" class="nav-link">
+                            <i class="nav-icon fas fa-tags"></i>
+                            <p>Categories</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/packaging-materials-page" class="nav-link">
+                            <i class="nav-icon fas fa-box"></i>
+                            <p>Packaging Materials</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PROCUREMENT</li>
+
+                    <li class="nav-item">
+                        <a href="/suppliers-page" class="nav-link active">
+                            <i class="nav-icon fas fa-truck"></i>
+                            <p>Suppliers</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/purchases-page" class="nav-link">
+                            <i class="nav-icon fas fa-shopping-cart"></i>
+                            <p>Purchases</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PRODUCTION</li>
+
+                    <li class="nav-item">
+                        <a href="/recipes-page" class="nav-link">
+                            <i class="nav-icon fas fa-utensils"></i>
+                            <p>Recipes</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="production-batches-page" class="nav-link">
+                            <i class="nav-icon fas fa-industry"></i>
+                            <p>Production Batches</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">ADMINISTRATION</li>
+
+                    <li class="nav-item">
+                        <a href="/user-management-page" class="nav-link">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>User Management</p>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-wrapper">
+
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                    <div>
+                        <h1 class="mb-0">
+                            Suppliers
+                            <span class="count-pill" id="supplierCountPill">0 total</span>
+                        </h1>
+                        <p class="page-subtitle">
+                            Browse vendor profiles, contact persons, and procurement details.
+                        </p>
+                    </div>
+
+                    {% if user.get("role") == "Admin" %}
+                    <button class="btn btn-mealflow mt-2 mt-sm-0" id="addSupplierBtn">
+                        <i class="fas fa-plus mr-1"></i>
+                        Add Supplier
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <div id="messageArea"></div>
+
+                <!-- MASTER-DETAIL SPLIT WORKSPACE -->
+                <div class="row">
+
+                    <!-- LEFT COLUMN: VENDOR DIRECTORY -->
+                    <div class="col-lg-4">
+                        <div class="directory-panel">
+
+                            <div class="directory-toolbar">
+                                <div class="search-input-wrap">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text"
+                                           class="form-control"
+                                           id="supplierSearch"
+                                           placeholder="Search supplier, contact, phone...">
+                                </div>
+
+                                <div class="directory-meta">
+                                    <span id="filteredCountText">Loading vendors...</span>
+                                    <select id="supplierSort" class="sort-select" aria-label="Sort suppliers">
+                                        <option value="id-asc">Sort: ID</option>
+                                        <option value="name-asc">Sort: Name (A-Z)</option>
+                                        <option value="name-desc">Sort: Name (Z-A)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="supplier-list" id="supplierList">
+                                <div class="p-4 text-center text-muted" style="font-size: 12px;">
+                                    Loading suppliers...
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: SELECTED SUPPLIER PROFILE -->
+                    <div class="col-lg-8">
+                        <div class="profile-panel" id="supplierProfilePanel">
+                            <div class="empty-state">
+                                <div class="empty-state-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <h4>Select a Supplier</h4>
+                                <p>Choose a vendor from the directory on the left to inspect their details.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer dashboard-footer">
+        <strong>MealFlow</strong> - Meal Production and Inventory Management System
+
+        <div class="float-right d-none d-sm-inline">
+            Version 1.0
+        </div>
+    </footer>
+
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div class="modal fade" id="supplierModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title" id="modalTitle">
+                    Add Supplier
+                </h5>
+
+                <button type="button"
+                        class="close"
+                        data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+
+            </div>
+
+            <form id="supplierForm">
+
+                <input type="hidden" id="supplier-id">
+
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label for="supplier-name">Supplier Name</label>
+                        <input type="text"
+                               class="form-control"
+                               id="supplier-name"
+                               placeholder="Enter company or vendor name"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact-person">Contact Person</label>
+                        <input type="text"
+                               class="form-control"
+                               id="contact-person"
+                               placeholder="Primary representative"
+                               maxlength="100">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="supplier-phone">Phone Number</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="supplier-phone"
+                                   placeholder="09171234567"
+                                   maxlength="30">
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="supplier-email">Email Address</label>
+                            <input type="email"
+                                   class="form-control"
+                                   id="supplier-email"
+                                   placeholder="vendor@example.com"
+                                   maxlength="100">
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label for="supplier-address">Address</label>
+                        <textarea class="form-control"
+                                  id="supplier-address"
+                                  rows="3"
+                                  placeholder="Street, city, province"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button type="button"
+                            class="btn btn-secondary btn-sm"
+                            data-dismiss="modal">
+                        Cancel
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-mealflow btn-sm"
+                            id="saveSupplierBtn">
+                        Save Supplier
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="/static/plugins/jquery/jquery.min.js"></script>
+<script src="/static/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/adminlte.min.js"></script>
+
+<script>
+    const IS_ADMIN = document.body.dataset.isAdmin === "true";
+
+    let suppliers = [];
+    let selectedSupplierId = null;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
+
+    function getInitials(name) {
+        const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return "SP";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function formatSupplierCode(id) {
+        return "SUP-" + String(id).padStart(3, "0");
+    }
+
+    function showMessage(message, type) {
+        const messageArea = document.getElementById("messageArea");
+
+        messageArea.innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show"
+                 role="alert">
+                ${escapeHTML(message)}
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        `;
+    }
+
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...(options.headers || {})
+            }
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch (error) {
+            result = {};
+        }
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            throw new Error("Your session has expired. Please log in again.");
+        }
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Something went wrong.");
+        }
+
+        return result;
+    }
+
+    function getFilteredSuppliers() {
+        const query = document.getElementById("supplierSearch").value.trim().toLowerCase();
+        const sortBy = document.getElementById("supplierSort").value;
+
+        let filtered = suppliers.filter(item => {
+            if (!query) return true;
+            const haystack = [
+                item.supplier_id,
+                item.supplier_name,
+                item.contact_person,
+                item.phone,
+                item.email,
+                item.address
+            ].join(" ").toLowerCase();
+            return haystack.includes(query);
+        });
+
+        filtered.sort((a, b) => {
+            if (sortBy === "name-asc") {
+                return (a.supplier_name || "").localeCompare(b.supplier_name || "");
+            }
+            if (sortBy === "name-desc") {
+                return (b.supplier_name || "").localeCompare(a.supplier_name || "");
+            }
+            return Number(a.supplier_id) - Number(b.supplier_id);
+        });
+
+        return filtered;
+    }
+
+    // LOAD SUPPLIERS
+    async function loadSuppliers(preferredId = null) {
+        try {
+            suppliers = await apiRequest("/suppliers");
+
+            document.getElementById("supplierCountPill").textContent =
+                `${suppliers.length} ${suppliers.length === 1 ? "vendor" : "vendors"}`;
+
+            if (preferredId !== null) {
+                selectedSupplierId = Number(preferredId);
+            }
+
+            if (
+                selectedSupplierId === null ||
+                !suppliers.some(s => Number(s.supplier_id) === Number(selectedSupplierId))
+            ) {
+                selectedSupplierId = suppliers.length ? Number(suppliers[0].supplier_id) : null;
+            }
+
+            renderDirectory();
+            renderProfile();
+
+        } catch (error) {
+            console.error(error);
+            showMessage(error.message, "danger");
+        }
+    }
+
+    // RENDER LEFT DIRECTORY LIST
+    function renderDirectory() {
+        const listEl = document.getElementById("supplierList");
+        const countEl = document.getElementById("filteredCountText");
+        const filtered = getFilteredSuppliers();
+
+        countEl.textContent = `Showing ${filtered.length} of ${suppliers.length}`;
+
+        if (!filtered.length) {
+            listEl.innerHTML = `
+                <div class="p-4 text-center text-muted" style="font-size: 12px;">
+                    ${suppliers.length ? "No matching suppliers found." : "No suppliers added yet."}
+                </div>
+            `;
+            return;
+        }
+
+        listEl.innerHTML = filtered.map(item => {
+            const isActive = Number(item.supplier_id) === Number(selectedSupplierId);
+            const subtitle = item.contact_person || item.phone || item.email || "No contact info";
+
+            return `
+                <div class="supplier-list-item ${isActive ? "active" : ""}"
+                     onclick="selectSupplier(${Number(item.supplier_id)})">
+                    <div class="supplier-avatar">${escapeHTML(getInitials(item.supplier_name))}</div>
+                    <div class="supplier-list-info">
+                        <div class="supplier-list-name">${escapeHTML(item.supplier_name)}</div>
+                        <div class="supplier-list-sub">${escapeHTML(subtitle)}</div>
+                    </div>
+                    <i class="fas fa-chevron-right supplier-list-chevron"></i>
+                </div>
+            `;
+        }).join("");
+    }
+
+    // RENDER RIGHT DETAIL PANEL
+    function renderProfile() {
+        const panel = document.getElementById("supplierProfilePanel");
+        const supplier = suppliers.find(
+            item => Number(item.supplier_id) === Number(selectedSupplierId)
+        );
+
+        if (!supplier) {
+            panel.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-state-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h4>${suppliers.length ? "Select a Supplier" : "No Suppliers Yet"}</h4>
+                    <p>
+                        ${suppliers.length
+                            ? "Choose a vendor from the directory to view their full profile."
+                            : "Add your first ingredient or packaging supplier to build your directory."}
+                    </p>
+                    ${IS_ADMIN && !suppliers.length
+                        ? `<button class="btn btn-mealflow" onclick="openAddModal()">
+                               <i class="fas fa-plus mr-1"></i> Add First Supplier
+                           </button>`
+                        : ""}
+                </div>
+            `;
+            return;
+        }
+
+        const safePhone = (supplier.phone || "").trim();
+        const safeEmail = (supplier.email || "").trim();
+
+        const callBtn = safePhone
+            ? `<a href="tel:${encodeURIComponent(safePhone)}" class="btn btn-mealflow-outline">
+                   <i class="fas fa-phone-alt mr-1" style="color:#547b60;"></i> Call
+               </a>`
+            : "";
+
+        const emailBtn = safeEmail
+            ? `<a href="mailto:${encodeURIComponent(safeEmail)}" class="btn btn-mealflow-outline">
+                   <i class="fas fa-envelope mr-1" style="color:#547b60;"></i> Email
+               </a>`
+            : "";
+
+        const adminButtons = IS_ADMIN
+            ? `
+                <div class="d-flex" style="gap: 8px;">
+                    <button class="btn btn-mealflow-outline"
+                            onclick="editSupplier(${Number(supplier.supplier_id)})">
+                        <i class="fas fa-edit mr-1" style="color:#547b60;"></i> Edit
+                    </button>
+                    <button class="btn btn-danger-soft"
+                            onclick="deleteSupplier(${Number(supplier.supplier_id)})">
+                        <i class="fas fa-trash mr-1"></i> Delete
+                    </button>
+                </div>
+              `
+            : "";
+
+        panel.innerHTML = `
+            <div class="profile-banner">
+                <div class="profile-identity">
+                    <div class="profile-avatar-lg">
+                        ${escapeHTML(getInitials(supplier.supplier_name))}
+                    </div>
+                    <div>
+                        <span class="profile-id-tag">${escapeHTML(formatSupplierCode(supplier.supplier_id))}</span>
+                        <h2 class="profile-name">${escapeHTML(supplier.supplier_name)}</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile-actions-bar">
+                <div class="quick-links">
+                    ${callBtn}
+                    ${emailBtn}
+                    <button type="button"
+                            class="btn btn-mealflow-outline"
+                            id="copyInfoBtn"
+                            onclick="copySupplierInfo(${Number(supplier.supplier_id)})">
+                        <i class="fas fa-copy mr-1" style="color:#547b60;"></i> Copy Details
+                    </button>
+                </div>
+                ${adminButtons}
+            </div>
+
+            <div class="profile-body">
+                <div class="section-label">Contact Information</div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="info-tile">
+                            <div class="info-tile-label">
+                                <i class="fas fa-user-tie"></i> Contact Person
+                            </div>
+                            <div class="info-tile-value ${supplier.contact_person ? "" : "empty"}">
+                                ${supplier.contact_person ? escapeHTML(supplier.contact_person) : "Not specified"}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="info-tile">
+                            <div class="info-tile-label">
+                                <i class="fas fa-phone-alt"></i> Phone Number
+                            </div>
+                            <div class="info-tile-value ${safePhone ? "" : "empty"}">
+                                ${safePhone ? escapeHTML(safePhone) : "Not specified"}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="info-tile">
+                            <div class="info-tile-label">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </div>
+                            <div class="info-tile-value ${safeEmail ? "" : "empty"}">
+                                ${safeEmail ? escapeHTML(safeEmail) : "Not specified"}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="info-tile">
+                            <div class="info-tile-label">
+                                <i class="fas fa-hashtag"></i> Supplier ID
+                            </div>
+                            <div class="info-tile-value">
+                                #${escapeHTML(supplier.supplier_id)}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="info-tile">
+                            <div class="info-tile-label">
+                                <i class="fas fa-map-marker-alt"></i> Business Address
+                            </div>
+                            <div class="info-tile-value ${supplier.address ? "" : "empty"}">
+                                ${supplier.address ? escapeHTML(supplier.address) : "No address recorded"}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function selectSupplier(id) {
+        selectedSupplierId = Number(id);
+        renderDirectory();
+        renderProfile();
+    }
+
+    async function copySupplierInfo(id) {
+        const supplier = suppliers.find(s => Number(s.supplier_id) === Number(id));
+        if (!supplier) return;
+
+        const text = [
+            `Supplier: ${supplier.supplier_name}`,
+            `Contact: ${supplier.contact_person || "N/A"}`,
+            `Phone: ${supplier.phone || "N/A"}`,
+            `Email: ${supplier.email || "N/A"}`,
+            `Address: ${supplier.address || "N/A"}`
+        ].join("\n");
+
+        try {
+            await navigator.clipboard.writeText(text);
+            const btn = document.getElementById("copyInfoBtn");
+            if (btn) {
+                btn.innerHTML = `<i class="fas fa-check mr-1" style="color:#315d42;"></i> Copied`;
+                setTimeout(() => {
+                    btn.innerHTML = `<i class="fas fa-copy mr-1" style="color:#547b60;"></i> Copy Details`;
+                }, 1800);
+            }
+        } catch (error) {
+            showMessage("Could not copy supplier details to clipboard.", "warning");
+        }
+    }
+
+    // OPEN ADD MODAL
+    function openAddModal() {
+        if (!IS_ADMIN) return;
+
+        document.getElementById("supplierForm").reset();
+        document.getElementById("supplier-id").value = "";
+        document.getElementById("modalTitle").textContent = "Add Supplier";
+        document.getElementById("saveSupplierBtn").textContent = "Save Supplier";
+
+        $("#supplierModal").modal("show");
+    }
+
+    const addButton = document.getElementById("addSupplierBtn");
+    if (addButton) {
+        addButton.addEventListener("click", openAddModal);
+    }
+
+    // EDIT SUPPLIER
+    function editSupplier(id) {
+        if (!IS_ADMIN) return;
+
+        const item = suppliers.find(s => Number(s.supplier_id) === Number(id));
+        if (!item) return;
+
+        document.getElementById("supplier-id").value = item.supplier_id;
+        document.getElementById("supplier-name").value = item.supplier_name || "";
+        document.getElementById("contact-person").value = item.contact_person || "";
+        document.getElementById("supplier-phone").value = item.phone || "";
+        document.getElementById("supplier-email").value = item.email || "";
+        document.getElementById("supplier-address").value = item.address || "";
+
+        document.getElementById("modalTitle").textContent = "Edit Supplier";
+        document.getElementById("saveSupplierBtn").textContent = "Update Supplier";
+
+        $("#supplierModal").modal("show");
+    }
+
+    // SAVE SUPPLIER
+    document.getElementById("supplierForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+            if (!IS_ADMIN) return;
+
+            const id = document.getElementById("supplier-id").value;
+
+            const supplierData = {
+                supplier_name: document.getElementById("supplier-name").value.trim(),
+                contact_person: document.getElementById("contact-person").value.trim() || null,
+                phone: document.getElementById("supplier-phone").value.trim() || null,
+                email: document.getElementById("supplier-email").value.trim() || null,
+                address: document.getElementById("supplier-address").value.trim() || null
+            };
+
+            if (!supplierData.supplier_name) {
+                showMessage("Please enter a valid supplier name.", "danger");
+                return;
+            }
+
+            const saveButton = document.getElementById("saveSupplierBtn");
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+
+            try {
+                const saved = await apiRequest(
+                    id ? `/suppliers/${id}` : "/suppliers",
+                    {
+                        method: id ? "PUT" : "POST",
+                        body: JSON.stringify(supplierData)
+                    }
+                );
+
+                $("#supplierModal").modal("hide");
+
+                showMessage(
+                    id ? "Supplier updated successfully." : "Supplier added successfully.",
+                    "success"
+                );
+
+                await loadSuppliers(saved.supplier_id ?? id);
+
+            } catch (error) {
+                showMessage(error.message, "danger");
+
+            } finally {
+                saveButton.disabled = false;
+                saveButton.textContent = id ? "Update Supplier" : "Save Supplier";
+            }
+        });
+
+    // DELETE SUPPLIER
+    async function deleteSupplier(id) {
+        if (!IS_ADMIN) return;
+
+        const confirmed = confirm("Are you sure you want to delete this supplier?");
+        if (!confirmed) return;
+
+        try {
+            await apiRequest(`/suppliers/${id}`, { method: "DELETE" });
+
+            showMessage("Supplier deleted successfully.", "success");
+
+            if (Number(selectedSupplierId) === Number(id)) {
+                selectedSupplierId = null;
+            }
+
+            await loadSuppliers();
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    // SEARCH & SORT LISTENERS
+    document.getElementById("supplierSearch").addEventListener("input", renderDirectory);
+    document.getElementById("supplierSort").addEventListener("change", renderDirectory);
+
+    // LOGOUT
+    document.getElementById("logoutBtn").addEventListener("click", async function() {
+        try {
+            await fetch("/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } finally {
+            window.location.href = "/login";
+        }
+    });
+
+    // INITIALIZE PAGE
+    loadSuppliers();
+</script>
+
+</body>
+</html>

@@ -106,7 +106,7 @@ class PurchaseResponse(BaseModel):
     purchase_id: int
     supplier_id: int
     user_id: int
-    purchase_date: Optional[str] = None
+    purchase_date: Optional[date | str] = None
     status: Literal["Pending", "Received", "Cancelled"]
 
     model_config = ConfigDict(from_attributes=True)

@@ -46,6 +46,16 @@ from fastapi import Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from fastapi.templating import Jinja2Templates  # <-- existing line in your main.py
+from typing import Optional, Literal
+from pydantic import BaseModel, Field
+
+
+class UserUpdate(BaseModel):
+    username: Optional[str] = Field(None, min_length=3, max_length=50)
+    full_name: Optional[str] = Field(None, min_length=1, max_length=100)
+    role: Optional[Literal["Admin", "Staff"]] = None
+    password: Optional[str] = Field(None, min_length=6)
 
 
 app = FastAPI(
@@ -218,6 +228,164 @@ def create_user(
     finally:
         connection.close()
 
+
+
+@app.get("/users", response_model=list[UserResponse])
+def get_users(
+        current_user: dict = Depends(require_role("Admin"))
+):
+    connection = db.get_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                """
+                SELECT user_id, username, full_name, role
+                FROM users
+                ORDER BY user_id
+                """
+            )
+            return cursor.fetchall()
+
+    finally:
+        connection.close()
+
+
+@app.put("/users/{user_id}", response_model=UserResponse)
+def update_user(
+        user_id: int,
+        user: UserUpdate,
+        current_user: dict = Depends(require_role("Admin"))
+):
+    connection = db.get_connection()
+
+    try:
+        updates = user.model_dump(exclude_unset=True)
+
+        if not updates:
+            raise HTTPException(
+                status_code=400,
+                detail="No fields provided for update"
+            )
+
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT user_id FROM users WHERE user_id = %s",
+                (user_id,)
+            )
+            if not cursor.fetchone():
+                raise HTTPException(
+                    status_code=404,
+                    detail="User not found"
+                )
+
+            if "username" in updates and updates["username"]:
+                cursor.execute(
+                    "SELECT user_id FROM users WHERE username = %s AND user_id != %s",
+                    (updates["username"], user_id)
+                )
+                if cursor.fetchone():
+                    raise HTTPException(
+                        status_code=400,
+                        detail="Username already exists"
+                    )
+
+            db_updates = {}
+            if "username" in updates and updates["username"] is not None:
+                db_updates["username"] = updates["username"]
+            if "full_name" in updates and updates["full_name"] is not None:
+                db_updates["full_name"] = updates["full_name"]
+            if "role" in updates and updates["role"] is not None:
+                db_updates["role"] = updates["role"]
+            if "password" in updates and updates["password"]:
+                db_updates["password_hash"] = hash_password(updates["password"])
+
+            if not db_updates:
+                raise HTTPException(
+                    status_code=400,
+                    detail="No valid fields provided for update"
+                )
+
+            set_clause = ", ".join(f"{field} = %s" for field in db_updates)
+            values = list(db_updates.values()) + [user_id]
+
+            cursor.execute(
+                f"UPDATE users SET {set_clause} WHERE user_id = %s",
+                values
+            )
+            connection.commit()
+
+            cursor.execute(
+                """
+                SELECT user_id, username, full_name, role
+                FROM users
+                WHERE user_id = %s
+                """,
+                (user_id,)
+            )
+            return cursor.fetchone()
+
+    except HTTPException:
+        connection.rollback()
+        raise
+
+    except Exception:
+        connection.rollback()
+        raise HTTPException(
+            status_code=400,
+            detail="Could not update user"
+        )
+
+    finally:
+        connection.close()
+
+
+@app.delete("/users/{user_id}")
+def delete_user(
+        user_id: int,
+        current_user: dict = Depends(require_role("Admin"))
+):
+    if int(user_id) == int(current_user["user_id"]):
+        raise HTTPException(
+            status_code=400,
+            detail="You cannot delete your own active account"
+        )
+
+    connection = db.get_connection()
+
+    try:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "DELETE FROM users WHERE user_id = %s",
+                (user_id,)
+            )
+
+            if cursor.rowcount == 0:
+                raise HTTPException(
+                    status_code=404,
+                    detail="User not found"
+                )
+
+            connection.commit()
+            return {"message": "User deleted successfully"}
+
+    except HTTPException:
+        connection.rollback()
+        raise
+
+    except Exception:
+        connection.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="Cannot delete user because they are linked to existing records."
+        )
+
+    finally:
+        connection.close()
+
+
+
+
 # FRONTEND LOGIN PAGE
 @app.get("/login", response_class=HTMLResponse)
 def login_page(request: Request):
@@ -303,6 +471,114 @@ def dashboard_page(
         context={"user": current_user}
     )
 
+# FRONTEND INGREDIENTS PAGE
+@app.get("/ingredients-page", response_class=HTMLResponse)
+def ingredients_page(
+    request: Request,
+    current_user: dict = Depends(get_current_user)
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="ingredients.html",
+        context={"user": current_user}
+    )
+
+# FRONTEND CATEGORIES PAGE
+@app.get("/categories-page", response_class=HTMLResponse)
+def categories_page(
+    request: Request,
+    current_user: dict = Depends(get_current_user)
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="categories.html",
+        context={"user": current_user}
+    )
+
+# FRONTEND PACKAGING MATERIALS PAGE
+@app.get("/packaging-materials-page", response_class=HTMLResponse)
+def packaging_materials_page(
+    request: Request,
+    current_user: dict = Depends(get_current_user)
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="packaging_materials.html",
+        context={"user": current_user}
+    )
+
+# FRONTEND SUPPLIERS PAGE
+@app.get("/suppliers-page", response_class=HTMLResponse)
+def suppliers_page(
+    request: Request,
+    current_user: dict = Depends(require_role("Admin"))
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="suppliers.html",
+        context={"user": current_user}
+    )
+
+# FRONTEND PURCHASES PAGE
+@app.get("/purchases-page", response_class=HTMLResponse)
+def purchases_page(
+    request: Request,
+    current_user: dict = Depends(require_role("Admin"))
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="purchases.html",
+        context={"user": current_user}
+    )
+
+# FRONTEND RECIPES PAGE
+@app.get("/recipes-page", response_class=HTMLResponse)
+def recipes_page(
+    request: Request,
+    current_user: dict = Depends(get_current_user)
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="recipes.html",
+        context={"user": current_user}
+    )
+
+# FRONTEND PRODUCTION BATCHES PAGE
+@app.get("/production-batches-page", response_class=HTMLResponse)
+def production_batches_page(
+    request: Request,
+    current_user: dict = Depends(get_current_user)
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="production_batches.html",
+        context={"user": current_user}
+    )
+
+# FRONTEND PRODUCTION BATCHES PAGE  # <-- existing block in your main.py
+@app.get("/production-batches-page", response_class=HTMLResponse)
+def production_batches_page(
+    request: Request,
+    current_user: dict = Depends(get_current_user)
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="production_batches.html",
+        context={"user": current_user}
+    )
+
+
+# FRONTEND USER MANAGEMENT PAGE
+@app.get("/user-management-page", response_class=HTMLResponse)
+def user_management_page(
+    request: Request,
+    current_user: dict = Depends(require_role("Admin"))
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="user_management.html",
+        context={"user": current_user}
+    )
 
 @app.post("/categories", response_model=CategoryResponse)
 def create_category(

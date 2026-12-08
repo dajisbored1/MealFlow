@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealFlow | User Management</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/static/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="/static/css/adminlte.min.css">
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f3;
+        }
+
+        .main-sidebar {
+            background: #213d30 !important;
+        }
+
+        .brand-link {
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+            height: auto;
+            padding: 17px 15px;
+        }
+
+        .brand-link .brand-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 600 !important;
+        }
+
+        .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+            background: #426b50;
+            box-shadow: none;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link {
+            color: #d4e0d7;
+            font-size: 13px;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link:hover {
+            background: rgba(255,255,255,.08);
+            color: white;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .nav-sidebar .nav-header {
+            color: #a8c0ae;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 10px 15px;
+        }
+
+        .user-panel {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .user-panel .info a {
+            color: white;
+            font-size: 13px;
+        }
+
+        .content-wrapper {
+            background: #f5f6f3;
+        }
+
+        .content-header h1 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #293c30;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #858d86;
+            margin-top: 4px;
+            margin-bottom: 0;
+        }
+
+        .count-pill {
+            display: inline-block;
+            background: #e5f1e8;
+            color: #315d42;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .btn-mealflow {
+            background: #315d42;
+            border-color: #315d42;
+            color: white;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 8px 14px;
+        }
+
+        .btn-mealflow:hover {
+            background: #244832;
+            color: white;
+        }
+
+        .btn-mealflow:disabled {
+            background: #9bb0a2;
+            border-color: #9bb0a2;
+            cursor: not-allowed;
+        }
+
+        .btn-mealflow-outline {
+            background: white;
+            border: 1px solid #d5ded7;
+            color: #304437;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 6px 11px;
+        }
+
+        .btn-mealflow-outline:hover {
+            background: #f2f5f2;
+            color: #213d30;
+            border-color: #b9c9be;
+        }
+
+        .btn-danger-soft {
+            background: #fdf2f1;
+            border: 1px solid #f2d5d2;
+            color: #b95349;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 6px 10px;
+        }
+
+        .btn-danger-soft:hover:not(:disabled) {
+            background: #fae4e2;
+            color: #9e3f36;
+        }
+
+        .btn-danger-soft:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+        .logout-btn {
+            border: 1px solid #dfe5df;
+            background: white;
+            border-radius: 5px;
+            padding: 6px 13px;
+            color: #526457;
+            font-size: 12px;
+        }
+
+        .dashboard-footer {
+            color: #929a93;
+            font-size: 11px;
+            padding: 15px 0;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            font-size: 13px;
+            border-color: #dfe5df;
+        }
+
+        .form-control:focus {
+            border-color: #547b60;
+            box-shadow: 0 0 0 2px rgba(84,123,96,.10);
+        }
+
+        .modal-header {
+            background: #f7f8f5;
+        }
+
+        .modal-title {
+            color: #304437;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* 3-CARD ROLE SUMMARY */
+        .role-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 767.98px) {
+            .role-summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .role-stat-card {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .role-stat-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #858d86;
+        }
+
+        .role-stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #293c30;
+            line-height: 1.15;
+            margin-top: 3px;
+        }
+
+        .role-stat-desc {
+            font-size: 11.5px;
+            color: #7d8780;
+            margin-top: 3px;
+        }
+
+        .role-stat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 9px;
+            background: #eef5f0;
+            color: #315d42;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .role-stat-icon.gold {
+            background: #fdf3e4;
+            color: #b4741a;
+        }
+
+        /* FILTER & SEARCH BAR */
+        .users-toolbar {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .role-filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-pill {
+            border: 1px solid #e4e8e3;
+            background: #fafbf9;
+            color: #5c6b60;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all .15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-pill:hover {
+            background: #eef4ef;
+            color: #293c30;
+        }
+
+        .filter-pill.active {
+            background: #213d30;
+            border-color: #213d30;
+            color: white;
+        }
+
+        .filter-pill .pill-count {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: #e5ece6;
+            color: #395041;
+        }
+
+        .filter-pill.active .pill-count {
+            background: rgba(255,255,255,.18);
+            color: white;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a098;
+            font-size: 12px;
+        }
+
+        .search-wrap input {
+            padding-left: 31px;
+            height: 34px;
+            font-size: 12px;
+            width: 240px;
+        }
+
+        /* TEAM ROSTER TABLE PANEL */
+        .roster-panel {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .roster-panel-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid #edf0eb;
+            background: #fafbf9;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .roster-panel-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #293c30;
+            margin: 0;
+        }
+
+        .roster-table {
+            margin-bottom: 0;
+        }
+
+        .roster-table thead th {
+            background: #fafbf9;
+            border-top: none;
+            border-bottom: 1px solid #edf0eb;
+            color: #858d86;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: 12px 16px;
+            white-space: nowrap;
+        }
+
+        .roster-table tbody tr {
+            transition: background .12s ease;
+        }
+
+        .roster-table tbody tr:hover {
+            background: #f8faf8;
+        }
+
+        .roster-table tbody td {
+            font-size: 12.5px;
+            color: #3d4d42;
+            vertical-align: middle;
+            padding: 13px 16px;
+            border-top: 1px solid #f1f3ef;
+        }
+
+        .user-identity-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-initials {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #e5f1e8;
+            color: #315d42;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .user-initials.is-admin {
+            background: #213d30;
+            color: #f3cfa4;
+        }
+
+        .user-fullname {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #293c30;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .you-badge {
+            font-size: 10px;
+            font-weight: 600;
+            background: #eef4ef;
+            color: #315d42;
+            border: 1px solid #cfe0d4;
+            padding: 1px 7px;
+            border-radius: 10px;
+        }
+
+        .user-handle {
+            font-size: 11.5px;
+            color: #858d86;
+        }
+
+        .user-id-tag {
+            font-family: Consolas, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            background: #f1f4f1;
+            color: #4c5b50;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .role-pill.role-Admin {
+            background: #fdf3e4;
+            color: #9e6514;
+            border: 1px solid #f2dbb5;
+        }
+
+        .role-pill.role-Staff {
+            background: #e5f1e8;
+            color: #2b543b;
+            border: 1px solid #cbe0d0;
+        }
+
+        .access-summary {
+            font-size: 11.5px;
+            color: #6b766e;
+        }
+
+        .password-wrap {
+            position: relative;
+        }
+
+        .password-toggle-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #858d86;
+            cursor: pointer;
+            padding: 2px 4px;
+        }
+
+        .password-toggle-btn:hover {
+            color: #315d42;
+        }
+
+        .empty-state-box {
+            padding: 56px 24px;
+            text-align: center;
+            color: #858d86;
+        }
+
+        .empty-state-box i {
+            font-size: 30px;
+            color: #86a38f;
+            margin-bottom: 12px;
+        }
+
+        .empty-state-box h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #304437;
+            margin-bottom: 6px;
+        }
+
+        .empty-state-box p {
+            font-size: 12.5px;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed"
+      data-current-user-id="{{ user.get('user_id', '') }}">
+
+<div class="wrapper">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto align-items-center">
+
+            <li class="nav-item mr-3">
+                <span class="text-muted" style="font-size: 12px;">
+                    {{ user.get("username", "User") }}
+                </span>
+            </li>
+
+            <li class="nav-item">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt mr-1"></i>
+                    Logout
+                </button>
+            </li>
+
+        </ul>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-2">
+
+        <a href="/dashboard" class="brand-link">
+            <i class="fas fa-seedling ml-2 mr-2"
+               style="color: #d9a36b;"></i>
+            <span class="brand-text">MealFlow</span>
+        </a>
+
+        <div class="sidebar">
+
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+
+                <div class="image">
+                    <i class="fas fa-user-circle fa-2x"
+                       style="color: #d4e0d7;"></i>
+                </div>
+
+                <div class="info">
+                    <a href="#">
+                        {{ user.get("username", "User") }}
+                    </a>
+
+                    <small class="d-block" style="color: #a8c0ae;">
+                        {{ user.get("role", "Staff") }}
+                    </small>
+                </div>
+
+            </div>
+
+            <nav class="mt-2">
+
+                <ul class="nav nav-pills nav-sidebar flex-column"
+                    data-widget="treeview"
+                    role="menu">
+
+                    <li class="nav-header">MAIN MENU</li>
+
+                    <li class="nav-item">
+                        <a href="/dashboard" class="nav-link">
+                            <i class="nav-icon fas fa-th-large"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">INVENTORY</li>
+
+                    <li class="nav-item">
+                        <a href="/ingredients-page" class="nav-link">
+                            <i class="nav-icon fas fa-boxes"></i>
+                            <p>Ingredients</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/categories-page" class="nav-link">
+                            <i class="nav-icon fas fa-tags"></i>
+                            <p>Categories</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/packaging-materials-page" class="nav-link">
+                            <i class="nav-icon fas fa-box"></i>
+                            <p>Packaging Materials</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PROCUREMENT</li>
+
+                    <li class="nav-item">
+                        <a href="/suppliers-page" class="nav-link">
+                            <i class="nav-icon fas fa-truck"></i>
+                            <p>Suppliers</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/purchases-page" class="nav-link">
+                            <i class="nav-icon fas fa-shopping-cart"></i>
+                            <p>Purchases</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PRODUCTION</li>
+
+                    <li class="nav-item">
+                        <a href="/recipes-page" class="nav-link">
+                            <i class="nav-icon fas fa-utensils"></i>
+                            <p>Recipes</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/production-batches-page" class="nav-link">
+                            <i class="nav-icon fas fa-industry"></i>
+                            <p>Production Batches</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">ADMINISTRATION</li>
+
+                    <li class="nav-item">
+                        <a href="/user-management-page" class="nav-link active">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>User Management</p>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-wrapper">
+
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                    <div>
+                        <h1 class="mb-0">
+                            User Management
+                            <span class="count-pill" id="userCountPill">0 accounts</span>
+                        </h1>
+                        <p class="page-subtitle">
+                            Manage team accounts, system roles, and kitchen access credentials.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-mealflow mt-2 mt-sm-0" id="addUserBtn">
+                        <i class="fas fa-user-plus mr-1"></i>
+                        Add User
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <div id="messageArea"></div>
+
+                <!-- 3-CARD ROLE SUMMARY -->
+                <div class="role-summary-grid">
+                    <div class="role-stat-card">
+                        <div>
+                            <div class="role-stat-label">Total Accounts</div>
+                            <div class="role-stat-value" id="statTotalUsers">0</div>
+                            <div class="role-stat-desc">Registered MealFlow users</div>
+                        </div>
+                        <div class="role-stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+
+                    <div class="role-stat-card">
+                        <div>
+                            <div class="role-stat-label">Administrators</div>
+                            <div class="role-stat-value" id="statAdminUsers">0</div>
+                            <div class="role-stat-desc">Full procurement, recipe &amp; user control</div>
+                        </div>
+                        <div class="role-stat-icon gold">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                    </div>
+
+                    <div class="role-stat-card">
+                        <div>
+                            <div class="role-stat-label">Kitchen &amp; Operations Staff</div>
+                            <div class="role-stat-value" id="statStaffUsers">0</div>
+                            <div class="role-stat-desc">Inventory viewing &amp; production runs</div>
+                        </div>
+                        <div class="role-stat-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILTER & SEARCH TOOLBAR -->
+                <div class="users-toolbar">
+                    <div class="role-filter-pills" id="roleFilterGroup">
+                        <button type="button" class="filter-pill active" data-role="All">
+                            All Users <span class="pill-count" id="countAll">0</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-role="Admin">
+                            Admin <span class="pill-count" id="countAdmin">0</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-role="Staff">
+                            Staff <span class="pill-count" id="countStaff">0</span>
+                        </button>
+                    </div>
+
+                    <div class="search-wrap">
+                        <i class="fas fa-search"></i>
+                        <input type="text"
+                               class="form-control"
+                               id="userSearch"
+                               placeholder="Search name, username, or ID...">
+                    </div>
+                </div>
+
+                <!-- TEAM ROSTER TABLE -->
+                <div class="roster-panel">
+                    <div class="roster-panel-header">
+                        <h3 class="roster-panel-title">
+                            <i class="fas fa-id-badge mr-2" style="color: #547b60;"></i>
+                            System Accounts &amp; Permissions
+                        </h3>
+                        <span class="text-muted" style="font-size: 11.5px;" id="rosterResultCount">
+                            Loading accounts...
+                        </span>
+                    </div>
+
+                    <div id="rosterTableContainer">
+                        <div class="empty-state-box">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <h4>Loading team accounts...</h4>
+                            <p class="mb-0">Fetching registered users and role assignments.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer dashboard-footer">
+        <strong>MealFlow</strong> - Meal Production and Inventory Management System
+
+        <div class="float-right d-none d-sm-inline">
+            Version 1.0
+        </div>
+    </footer>
+
+</div>
+
+<!-- ADD / EDIT USER MODAL -->
+<div class="modal fade" id="userModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="userModalTitle">Add User Account</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <form id="userForm">
+                <input type="hidden" id="edit-user-id">
+
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label for="user-fullname">Full Name</label>
+                        <input type="text"
+                               class="form-control"
+                               id="user-fullname"
+                               placeholder="Example: Maria Santos"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-7">
+                            <label for="user-username">Username</label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="user-username"
+                                   placeholder="Example: msantos"
+                                   minlength="3"
+                                   maxlength="50"
+                                   required>
+                        </div>
+
+                        <div class="form-group col-md-5">
+                            <label for="user-role">System Role</label>
+                            <select class="form-control" id="user-role" required>
+                                <option value="Staff">Staff</option>
+                                <option value="Admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label for="user-password" id="passwordFieldLabel">Password</label>
+                        <div class="password-wrap">
+                            <input type="password"
+                                   class="form-control"
+                                   id="user-password"
+                                   placeholder="Minimum 6 characters"
+                                   minlength="6"
+                                   required>
+                            <button type="button"
+                                    class="password-toggle-btn"
+                                    id="togglePasswordBtn"
+                                    aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <small class="text-muted" id="passwordHelpText">
+                            Used with username to sign into MealFlow.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-mealflow btn-sm" id="saveUserBtn">
+                        Create Account
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="/static/plugins/jquery/jquery.min.js"></script>
+<script src="/static/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/adminlte.min.js"></script>
+
+<script>
+    const CURRENT_USER_ID = Number(document.body.dataset.currentUserId || 0);
+
+    let users = [];
+    let roleFilter = "All";
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
+
+    function formatUserCode(id) {
+        return "USR-" + String(id).padStart(3, "0");
+    }
+
+    function getInitials(name, fallback) {
+        const source = String(name || fallback || "U").trim();
+        const parts = source.split(/\s+/).filter(Boolean);
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+
+    function getRoleDescription(role) {
+        if (role === "Admin") {
+            return "Full access: Suppliers, Purchases, Recipes, Inventory & Users";
+        }
+        return "Operational access: View Inventory, Recipes & Log Production Batches";
+    }
+
+    function showMessage(message, type) {
+        document.getElementById("messageArea").innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                ${escapeHTML(message)}
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        `;
+    }
+
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...(options.headers || {})
+            }
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch (error) {
+            result = {};
+        }
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            throw new Error("Your session has expired. Please log in again.");
+        }
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Something went wrong.");
+        }
+
+        return result;
+    }
+
+    async function loadUsers() {
+        try {
+            users = await apiRequest("/users");
+            updateStatsAndCounts();
+            renderRosterTable();
+        } catch (error) {
+            console.error(error);
+            showMessage(error.message, "danger");
+        }
+    }
+
+    function updateStatsAndCounts() {
+        const adminCount = users.filter(u => u.role === "Admin").length;
+        const staffCount = users.filter(u => u.role === "Staff").length;
+
+        document.getElementById("userCountPill").textContent =
+            `${users.length} ${users.length === 1 ? "account" : "accounts"}`;
+
+        document.getElementById("statTotalUsers").textContent = users.length;
+        document.getElementById("statAdminUsers").textContent = adminCount;
+        document.getElementById("statStaffUsers").textContent = staffCount;
+
+        document.getElementById("countAll").textContent = users.length;
+        document.getElementById("countAdmin").textContent = adminCount;
+        document.getElementById("countStaff").textContent = staffCount;
+    }
+
+    function getFilteredUsers() {
+        const query = document.getElementById("userSearch").value.trim().toLowerCase();
+
+        return users.filter(u => {
+            if (roleFilter !== "All" && u.role !== roleFilter) {
+                return false;
+            }
+            if (!query) return true;
+
+            const haystack = [
+                formatUserCode(u.user_id),
+                u.user_id,
+                u.full_name,
+                u.username,
+                u.role
+            ].join(" ").toLowerCase();
+
+            return haystack.includes(query);
+        });
+    }
+
+    function renderRosterTable() {
+        const container = document.getElementById("rosterTableContainer");
+        const countLabel = document.getElementById("rosterResultCount");
+        const filtered = getFilteredUsers();
+
+        countLabel.textContent = `Showing ${filtered.length} of ${users.length} accounts`;
+
+        if (!filtered.length) {
+            container.innerHTML = `
+                <div class="empty-state-box">
+                    <i class="fas fa-users"></i>
+                    <h4>${users.length ? "No Matching Accounts" : "No User Accounts Found"}</h4>
+                    <p>
+                        ${users.length
+                            ? "Try a different role filter or search query."
+                            : "Create a user account for your kitchen or management team."}
+                    </p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="table-responsive">
+                <table class="table roster-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Team Member</th>
+                            <th>Role</th>
+                            <th>Access Scope</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filtered.map(u => {
+                            const id = Number(u.user_id);
+                            const isSelf = id === CURRENT_USER_ID;
+                            const isAdmin = u.role === "Admin";
+
+                            return `
+                                <tr>
+                                    <td>
+                                        <span class="user-id-tag">${escapeHTML(formatUserCode(id))}</span>
+                                    </td>
+                                    <td>
+                                        <div class="user-identity-cell">
+                                            <div class="user-initials ${isAdmin ? "is-admin" : ""}">
+                                                ${escapeHTML(getInitials(u.full_name, u.username))}
+                                            </div>
+                                            <div>
+                                                <div class="user-fullname">
+                                                    <span>${escapeHTML(u.full_name || u.username)}</span>
+                                                    ${isSelf ? '<span class="you-badge">You</span>' : ""}
+                                                </div>
+                                                <div class="user-handle">@${escapeHTML(u.username)}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="role-pill role-${escapeHTML(u.role)}">
+                                            <i class="fas ${isAdmin ? "fa-shield-alt" : "fa-user"}"></i>
+                                            ${escapeHTML(u.role)}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="access-summary">${escapeHTML(getRoleDescription(u.role))}</span>
+                                    </td>
+                                    <td class="text-right">
+                                        <button type="button"
+                                                class="btn btn-mealflow-outline btn-sm mr-1"
+                                                onclick="openEditUserModal(${id})">
+                                            <i class="fas fa-edit mr-1" style="color: #547b60;"></i> Edit
+                                        </button>
+                                        <button type="button"
+                                                class="btn btn-danger-soft btn-sm"
+                                                ${isSelf ? "disabled title='You cannot delete your own account'" : `title="Delete User" onclick="deleteUser(${id})"`}>
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    // OPEN ADD USER MODAL
+    function openAddUserModal() {
+        document.getElementById("userForm").reset();
+        document.getElementById("edit-user-id").value = "";
+        document.getElementById("user-role").value = "Staff";
+
+        const pwdInput = document.getElementById("user-password");
+        pwdInput.type = "password";
+        pwdInput.required = true;
+        pwdInput.placeholder = "Minimum 6 characters";
+
+        document.getElementById("togglePasswordBtn").innerHTML = '<i class="fas fa-eye"></i>';
+        document.getElementById("passwordFieldLabel").textContent = "Password";
+        document.getElementById("passwordHelpText").textContent =
+            "Used with username to sign into MealFlow.";
+
+        document.getElementById("userModalTitle").textContent = "Add User Account";
+        document.getElementById("saveUserBtn").textContent = "Create Account";
+
+        $("#userModal").modal("show");
+    }
+
+    document.getElementById("addUserBtn").addEventListener("click", openAddUserModal);
+
+    // OPEN EDIT USER MODAL
+    function openEditUserModal(userId) {
+        const target = users.find(u => Number(u.user_id) === Number(userId));
+        if (!target) return;
+
+        document.getElementById("userForm").reset();
+        document.getElementById("edit-user-id").value = target.user_id;
+        document.getElementById("user-fullname").value = target.full_name || "";
+        document.getElementById("user-username").value = target.username || "";
+        document.getElementById("user-role").value = target.role || "Staff";
+
+        const pwdInput = document.getElementById("user-password");
+        pwdInput.type = "password";
+        pwdInput.required = false;
+        pwdInput.value = "";
+        pwdInput.placeholder = "Leave blank to keep current password";
+
+        document.getElementById("togglePasswordBtn").innerHTML = '<i class="fas fa-eye"></i>';
+        document.getElementById("passwordFieldLabel").textContent = "Reset Password (Optional)";
+        document.getElementById("passwordHelpText").textContent =
+            "Enter a new password (min 6 characters) only if you want to change it.";
+
+        document.getElementById("userModalTitle").textContent =
+            `Edit Account (${formatUserCode(target.user_id)})`;
+        document.getElementById("saveUserBtn").textContent = "Update Account";
+
+        $("#userModal").modal("show");
+    }
+
+    // TOGGLE PASSWORD VISIBILITY
+    document.getElementById("togglePasswordBtn").addEventListener("click", function() {
+        const pwdInput = document.getElementById("user-password");
+        const isHidden = pwdInput.type === "password";
+        pwdInput.type = isHidden ? "text" : "password";
+        this.innerHTML = isHidden ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+    });
+
+    // SAVE USER (CREATE OR UPDATE)
+    document.getElementById("userForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const editId = document.getElementById("edit-user-id").value;
+        const fullName = document.getElementById("user-fullname").value.trim();
+        const username = document.getElementById("user-username").value.trim();
+        const role = document.getElementById("user-role").value;
+        const password = document.getElementById("user-password").value;
+
+        if (!fullName || username.length < 3) {
+            showMessage("Please enter a valid full name and username (at least 3 characters).", "danger");
+            return;
+        }
+
+        if (!editId && password.length < 6) {
+            showMessage("Password must be at least 6 characters long.", "danger");
+            return;
+        }
+
+        if (editId && password && password.length < 6) {
+            showMessage("New password must be at least 6 characters long.", "danger");
+            return;
+        }
+
+        const payload = {
+            full_name: fullName,
+            username: username,
+            role: role
+        };
+
+        if (!editId || password) {
+            payload.password = password;
+        }
+
+        const saveBtn = document.getElementById("saveUserBtn");
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+
+        try {
+            await apiRequest(
+                editId ? `/users/${editId}` : "/users",
+                {
+                    method: editId ? "PUT" : "POST",
+                    body: JSON.stringify(payload)
+                }
+            );
+
+            $("#userModal").modal("hide");
+            showMessage(
+                editId ? "User account updated successfully." : "User account created successfully.",
+                "success"
+            );
+            await loadUsers();
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = editId ? "Update Account" : "Create Account";
+        }
+    });
+
+    // DELETE USER
+    async function deleteUser(userId) {
+        if (Number(userId) === CURRENT_USER_ID) return;
+
+        const target = users.find(u => Number(u.user_id) === Number(userId));
+        const label = target ? `${target.full_name} (@${target.username})` : `User #${userId}`;
+
+        const confirmed = confirm(`Are you sure you want to delete ${label}?`);
+        if (!confirmed) return;
+
+        try {
+            await apiRequest(`/users/${userId}`, { method: "DELETE" });
+            showMessage("User account deleted successfully.", "success");
+            await loadUsers();
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    // FILTER & SEARCH LISTENERS
+    document.querySelectorAll("#roleFilterGroup .filter-pill").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.querySelectorAll("#roleFilterGroup .filter-pill")
+                .forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            roleFilter = this.dataset.role;
+            renderRosterTable();
+        });
+    });
+
+    document.getElementById("userSearch").addEventListener("input", renderRosterTable);
+
+    // LOGOUT
+    document.getElementById("logoutBtn").addEventListener("click", async function() {
+        try {
+            await fetch("/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } finally {
+            window.location.href = "/login";
+        }
+    });
+
+    // INITIALIZE PAGE
+    loadUsers();
+</script>
+
+</body>
+</html>

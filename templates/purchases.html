@@ -1,0 +1,1929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealFlow | Purchases</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/static/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="/static/css/adminlte.min.css">
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f3;
+        }
+
+        .main-sidebar {
+            background: #213d30 !important;
+        }
+
+        .brand-link {
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+            height: auto;
+            padding: 17px 15px;
+        }
+
+        .brand-link .brand-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 600 !important;
+        }
+
+        .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+            background: #426b50;
+            box-shadow: none;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link {
+            color: #d4e0d7;
+            font-size: 13px;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link:hover {
+            background: rgba(255,255,255,.08);
+            color: white;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .nav-sidebar .nav-header {
+            color: #a8c0ae;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 10px 15px;
+        }
+
+        .user-panel {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .user-panel .info a {
+            color: white;
+            font-size: 13px;
+        }
+
+        .content-wrapper {
+            background: #f5f6f3;
+        }
+
+        .content-header h1 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #293c30;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #858d86;
+            margin-top: 4px;
+            margin-bottom: 0;
+        }
+
+        .btn-mealflow {
+            background: #315d42;
+            border-color: #315d42;
+            color: white;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 8px 14px;
+        }
+
+        .btn-mealflow:hover {
+            background: #244832;
+            color: white;
+        }
+
+        .btn-mealflow:disabled {
+            background: #9bb0a2;
+            border-color: #9bb0a2;
+            cursor: not-allowed;
+        }
+
+        .btn-mealflow-outline {
+            background: white;
+            border: 1px solid #d5ded7;
+            color: #304437;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 6px 11px;
+        }
+
+        .btn-mealflow-outline:hover {
+            background: #f2f5f2;
+            color: #213d30;
+            border-color: #b9c9be;
+        }
+
+        .btn-danger-soft {
+            background: #fdf2f1;
+            border: 1px solid #f2d5d2;
+            color: #b95349;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 6px 10px;
+        }
+
+        .btn-danger-soft:hover {
+            background: #fae4e2;
+            color: #9e3f36;
+        }
+
+        .logout-btn {
+            border: 1px solid #dfe5df;
+            background: white;
+            border-radius: 5px;
+            padding: 6px 13px;
+            color: #526457;
+            font-size: 12px;
+        }
+
+        .dashboard-footer {
+            color: #929a93;
+            font-size: 11px;
+            padding: 15px 0;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            font-size: 13px;
+            border-color: #dfe5df;
+        }
+
+        .form-control:focus {
+            border-color: #547b60;
+            box-shadow: 0 0 0 2px rgba(84,123,96,.10);
+        }
+
+        .modal-header {
+            background: #f7f8f5;
+        }
+
+        .modal-title {
+            color: #304437;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* UNIFIED METRIC RIBBON */
+        .metric-ribbon {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .metric-cell {
+            padding: 16px 20px;
+            border-right: 1px solid #edf0eb;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .metric-cell:last-child {
+            border-right: none;
+        }
+
+        .metric-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #edf5ef;
+            color: #315d42;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .metric-icon.amber {
+            background: #fff4e2;
+            color: #b4741a;
+        }
+
+        .metric-label {
+            font-size: 11px;
+            color: #858d86;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            font-weight: 600;
+        }
+
+        .metric-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #293c30;
+            line-height: 1.2;
+            margin-top: 2px;
+        }
+
+        @media (max-width: 991.98px) {
+            .metric-ribbon {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .metric-cell:nth-child(2) {
+                border-right: none;
+            }
+            .metric-cell:nth-child(1),
+            .metric-cell:nth-child(2) {
+                border-bottom: 1px solid #edf0eb;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .metric-ribbon {
+                grid-template-columns: 1fr;
+            }
+            .metric-cell {
+                border-right: none;
+                border-bottom: 1px solid #edf0eb;
+            }
+            .metric-cell:last-child {
+                border-bottom: none;
+            }
+        }
+
+        /* FILTER & TAB BAR */
+        .control-bar {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .nav-tabs-pill {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tab-pill {
+            border: 1px solid transparent;
+            background: transparent;
+            color: #5c6b60;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all .15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tab-pill:hover {
+            background: #f2f5f2;
+            color: #293c30;
+        }
+
+        .tab-pill.active {
+            background: #213d30;
+            color: white;
+        }
+
+        .tab-pill .tab-badge {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: #e9efe9;
+            color: #395041;
+        }
+
+        .tab-pill.active .tab-badge {
+            background: rgba(255,255,255,.18);
+            color: white;
+        }
+
+        .tab-divider {
+            width: 1px;
+            height: 22px;
+            background: #e4e8e3;
+            align-self: center;
+            margin: 0 4px;
+        }
+
+        .toolbar-inputs {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a098;
+            font-size: 12px;
+        }
+
+        .search-box input {
+            padding-left: 30px;
+            height: 33px;
+            font-size: 12px;
+            width: 210px;
+        }
+
+        .toolbar-select {
+            height: 33px;
+            font-size: 12px;
+            padding: 4px 10px;
+            width: auto;
+            min-width: 145px;
+        }
+
+        /* EXPANDABLE PURCHASE ORDER CARDS */
+        .order-card {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-left: 4px solid #315d42;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            transition: box-shadow .15s ease;
+            overflow: hidden;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 3px 10px rgba(33, 61, 48, 0.06);
+        }
+
+        .order-card.accent-pending {
+            border-left-color: #d99b43;
+        }
+
+        .order-card.accent-received {
+            border-left-color: #315d42;
+        }
+
+        .order-card.accent-cancelled {
+            border-left-color: #c36a61;
+        }
+
+        .order-card-head {
+            padding: 15px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .order-card-head:hover {
+            background: #fafbf9;
+        }
+
+        .order-head-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 240px;
+            flex: 1;
+        }
+
+        .expand-chevron {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #f1f4f1;
+            color: #547b60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            transition: transform .2s ease, background .15s ease;
+            flex-shrink: 0;
+        }
+
+        .order-card.expanded .expand-chevron {
+            transform: rotate(90deg);
+            background: #315d42;
+            color: white;
+        }
+
+        .po-tag {
+            font-family: Consolas, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            background: #eef4ef;
+            color: #213d30;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+        }
+
+        .order-supplier-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #293c30;
+        }
+
+        .order-meta-line {
+            font-size: 11.5px;
+            color: #858d86;
+            margin-top: 3px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .order-head-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .order-cost-block {
+            text-align: right;
+            min-width: 100px;
+        }
+
+        .order-cost-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #8f9890;
+            letter-spacing: .4px;
+        }
+
+        .order-cost-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #293c30;
+        }
+
+        .inline-status-select {
+            height: 30px;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 5px;
+            border: 1px solid #d5ded7;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .inline-status-select.st-Received {
+            background: #e5f1e8;
+            color: #2a533a;
+            border-color: #c5decb;
+        }
+
+        .inline-status-select.st-Pending {
+            background: #fff3de;
+            color: #9e6514;
+            border-color: #f2d9af;
+        }
+
+        .inline-status-select.st-Cancelled {
+            background: #fce8e6;
+            color: #b04b41;
+            border-color: #f0cbc7;
+        }
+
+        /* ORDER EXPANDED BODY */
+        .order-card-drawer {
+            display: none;
+            border-top: 1px solid #edf0eb;
+            background: #fbfcfa;
+            padding: 16px 20px 18px 20px;
+        }
+
+        .order-card.expanded .order-card-drawer {
+            display: block;
+        }
+
+        .drawer-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .drawer-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            color: #7d8780;
+        }
+
+        .pending-strip {
+            background: #fff8eb;
+            border: 1px dashed #e9c98f;
+            color: #8f5c11;
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .ledger-table-box {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .ledger-table {
+            margin-bottom: 0;
+        }
+
+        .ledger-table thead th {
+            background: #f7f9f7;
+            border-top: none;
+            border-bottom: 1px solid #edf0eb;
+            color: #858d86;
+            font-size: 10.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: 10px 12px;
+            white-space: nowrap;
+        }
+
+        .ledger-table tbody td {
+            color: #46564a;
+            font-size: 12px;
+            vertical-align: middle;
+            padding: 11px 12px;
+            border-top: 1px solid #f1f3ef;
+        }
+
+        .lot-chip {
+            font-family: Consolas, monospace;
+            font-size: 11px;
+            background: #f0f3f0;
+            color: #324a3b;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .stock-bar-wrap {
+            min-width: 115px;
+        }
+
+        .stock-bar-text {
+            font-size: 11px;
+            color: #4c5b50;
+            margin-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stock-bar-track {
+            height: 5px;
+            background: #e9ece7;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .stock-bar-fill {
+            height: 100%;
+            background: #426b50;
+            border-radius: 4px;
+        }
+
+        .stock-bar-fill.low {
+            background: #d99b43;
+        }
+
+        .stock-bar-fill.empty {
+            background: #c36a61;
+        }
+
+        .expiry-tag {
+            display: inline-block;
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+        }
+
+        .expiry-expired {
+            background: #fce8e6;
+            color: #b95349;
+        }
+
+        .expiry-soon {
+            background: #fff0d9;
+            color: #a56b16;
+        }
+
+        .action-icon-btn {
+            border: none;
+            background: transparent;
+            padding: 4px 7px;
+            cursor: pointer;
+            color: #c36a61;
+        }
+
+        .action-icon-btn:hover {
+            opacity: .7;
+        }
+
+        /* LOTS LEDGER PANEL */
+        .lots-panel {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .lots-panel-header {
+            padding: 15px 20px;
+            border-bottom: 1px solid #edf0eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .lots-panel-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #293c30;
+            margin: 0;
+        }
+
+        .empty-state-box {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            padding: 56px 24px;
+            text-align: center;
+            color: #858d86;
+        }
+
+        .empty-state-box i {
+            font-size: 28px;
+            color: #86a38f;
+            margin-bottom: 12px;
+        }
+
+        .empty-state-box h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #304437;
+            margin-bottom: 6px;
+        }
+
+        .empty-state-box p {
+            font-size: 12.5px;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed"
+      data-is-admin="{{ 'true' if user.get('role') == 'Admin' else 'false' }}">
+
+<div class="wrapper">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto align-items-center">
+
+            <li class="nav-item mr-3">
+                <span class="text-muted" style="font-size: 12px;">
+                    {{ user.get("username", "User") }}
+                </span>
+            </li>
+
+            <li class="nav-item">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt mr-1"></i>
+                    Logout
+                </button>
+            </li>
+
+        </ul>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-2">
+
+        <a href="/dashboard" class="brand-link">
+            <i class="fas fa-seedling ml-2 mr-2"
+               style="color: #d9a36b;"></i>
+            <span class="brand-text">MealFlow</span>
+        </a>
+
+        <div class="sidebar">
+
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+
+                <div class="image">
+                    <i class="fas fa-user-circle fa-2x"
+                       style="color: #d4e0d7;"></i>
+                </div>
+
+                <div class="info">
+                    <a href="#">
+                        {{ user.get("username", "User") }}
+                    </a>
+
+                    <small class="d-block" style="color: #a8c0ae;">
+                        {{ user.get("role", "Staff") }}
+                    </small>
+                </div>
+
+            </div>
+
+            <nav class="mt-2">
+
+                <ul class="nav nav-pills nav-sidebar flex-column"
+                    data-widget="treeview"
+                    role="menu">
+
+                    <li class="nav-header">MAIN MENU</li>
+
+                    <li class="nav-item">
+                        <a href="/dashboard" class="nav-link">
+                            <i class="nav-icon fas fa-th-large"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">INVENTORY</li>
+
+                    <li class="nav-item">
+                        <a href="/ingredients-page" class="nav-link">
+                            <i class="nav-icon fas fa-boxes"></i>
+                            <p>Ingredients</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/categories-page" class="nav-link">
+                            <i class="nav-icon fas fa-tags"></i>
+                            <p>Categories</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/packaging-materials-page" class="nav-link">
+                            <i class="nav-icon fas fa-box"></i>
+                            <p>Packaging Materials</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PROCUREMENT</li>
+
+                    <li class="nav-item">
+                        <a href="/suppliers-page" class="nav-link">
+                            <i class="nav-icon fas fa-truck"></i>
+                            <p>Suppliers</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/purchases-page" class="nav-link active">
+                            <i class="nav-icon fas fa-shopping-cart"></i>
+                            <p>Purchases</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PRODUCTION</li>
+
+                    <li class="nav-item">
+                        <a href="/recipes-page" class="nav-link">
+                            <i class="nav-icon fas fa-utensils"></i>
+                            <p>Recipes</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/production-batches-page" class="nav-link">
+                            <i class="nav-icon fas fa-industry"></i>
+                            <p>Production Batches</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">ADMINISTRATION</li>
+
+                    <li class="nav-item">
+                        <a href="/user-management-page" class="nav-link">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>User Management</p>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-wrapper">
+
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                    <div>
+                        <h1 class="mb-0">Purchases &amp; Receiving</h1>
+                        <p class="page-subtitle">
+                            Manage supplier orders, receive deliveries, and monitor incoming ingredient lots.
+                        </p>
+                    </div>
+
+                    <div class="d-flex align-items-center mt-2 mt-sm-0" style="gap: 8px;">
+                        <button type="button" class="btn btn-mealflow-outline" id="toggleAllBtn">
+                            <i class="fas fa-expand-alt mr-1"></i> Expand All
+                        </button>
+                        {% if user.get("role") == "Admin" %}
+                        <button class="btn btn-mealflow" id="addPurchaseBtn">
+                            <i class="fas fa-plus mr-1"></i> New Purchase Order
+                        </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <div id="messageArea"></div>
+
+                <!-- UNIFIED 4-METRIC RIBBON -->
+                <div class="metric-ribbon">
+                    <div class="metric-cell">
+                        <div class="metric-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div>
+                            <div class="metric-label">Total Orders</div>
+                            <div class="metric-value" id="metricOrders">0</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-cell">
+                        <div class="metric-icon amber">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <div class="metric-label">Pending Delivery</div>
+                            <div class="metric-value" id="metricPending">0</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-cell">
+                        <div class="metric-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div>
+                            <div class="metric-label">Total Spend</div>
+                            <div class="metric-value" id="metricSpend">&#8369;0.00</div>
+                        </div>
+                    </div>
+
+                    <div class="metric-cell">
+                        <div class="metric-icon">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <div class="metric-label">Active Stock Lots</div>
+                            <div class="metric-value" id="metricLots">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TABS & FILTER BAR -->
+                <div class="control-bar">
+                    <div class="nav-tabs-pill" id="viewTabs">
+                        <button type="button" class="tab-pill active" data-view="All">
+                            All Orders <span class="tab-badge" id="tabCountAll">0</span>
+                        </button>
+                        <button type="button" class="tab-pill" data-view="Pending">
+                            Pending <span class="tab-badge" id="tabCountPending">0</span>
+                        </button>
+                        <button type="button" class="tab-pill" data-view="Received">
+                            Received <span class="tab-badge" id="tabCountReceived">0</span>
+                        </button>
+                        <button type="button" class="tab-pill" data-view="Cancelled">
+                            Cancelled <span class="tab-badge" id="tabCountCancelled">0</span>
+                        </button>
+                        <span class="tab-divider"></span>
+                        <button type="button" class="tab-pill" data-view="Lots">
+                            <i class="fas fa-cubes"></i>
+                            All Stock Lots <span class="tab-badge" id="tabCountLots">0</span>
+                        </button>
+                    </div>
+
+                    <div class="toolbar-inputs">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text"
+                                   class="form-control"
+                                   id="searchInput"
+                                   placeholder="Search PO, supplier, lot...">
+                        </div>
+
+                        <select id="supplierFilter" class="form-control toolbar-select" aria-label="Filter by supplier">
+                            <option value="All">All Suppliers</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- MAIN WORKSPACE AREA -->
+                <div id="ordersLedgerContainer">
+                    <div class="empty-state-box">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <h4>Loading purchases...</h4>
+                        <p class="mb-0">Fetching purchase orders and stock lots.</p>
+                    </div>
+                </div>
+
+                <div id="lotsLedgerContainer" class="d-none"></div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer dashboard-footer">
+        <strong>MealFlow</strong> - Meal Production and Inventory Management System
+
+        <div class="float-right d-none d-sm-inline">
+            Version 1.0
+        </div>
+    </footer>
+
+</div>
+
+<!-- NEW PURCHASE MODAL -->
+<div class="modal fade" id="purchaseModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">New Purchase Order</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <form id="purchaseForm">
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label for="purchase-supplier">Supplier</label>
+                        <select class="form-control" id="purchase-supplier" required>
+                            <option value="">Select a supplier...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label for="purchase-status">Initial Status</label>
+                        <select class="form-control" id="purchase-status" required>
+                            <option value="Pending">Pending</option>
+                            <option value="Received">Received</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                        <small class="text-muted">
+                            Mark as Received once the delivery arrives to log ingredient lots.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-mealflow btn-sm" id="savePurchaseBtn">
+                        Create Order
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- ADD PURCHASE ITEM MODAL -->
+<div class="modal fade" id="purchaseItemModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="itemModalTitle">Add Received Stock Lot</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <form id="purchaseItemForm">
+                <input type="hidden" id="item-purchase-id">
+
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label for="item-ingredient">Ingredient</label>
+                        <select class="form-control" id="item-ingredient" required>
+                            <option value="">Select an ingredient...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="item-lot-code">Lot Code</label>
+                        <input type="text"
+                               class="form-control"
+                               id="item-lot-code"
+                               placeholder="Example: CHICKEN-LOT-002"
+                               maxlength="100">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="item-quantity">Quantity Received</label>
+                            <input type="number"
+                                   class="form-control"
+                                   id="item-quantity"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="0.00"
+                                   required>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="item-unit-cost">Unit Cost (&#8369;)</label>
+                            <input type="number"
+                                   class="form-control"
+                                   id="item-unit-cost"
+                                   min="0"
+                                   step="0.01"
+                                   placeholder="0.00"
+                                   required>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label for="item-expiration">Expiration Date</label>
+                        <input type="date"
+                               class="form-control"
+                               id="item-expiration">
+                        <small class="text-muted">
+                            Optional. Helps flag expiring stock lots before production.
+                        </small>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-mealflow btn-sm" id="saveItemBtn">
+                        Save Stock Lot
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="/static/plugins/jquery/jquery.min.js"></script>
+<script src="/static/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/adminlte.min.js"></script>
+
+<script>
+    const IS_ADMIN = document.body.dataset.isAdmin === "true";
+
+    let purchases = [];
+    let purchaseItems = [];
+    let suppliers = [];
+    let ingredients = [];
+
+    let activeView = "All"; // "All", "Pending", "Received", "Cancelled", "Lots"
+    let expandedIds = new Set();
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
+
+    function formatOrderCode(id) {
+        return "PO-" + String(id).padStart(3, "0");
+    }
+
+    function formatCurrency(amount) {
+        return "₱" + Number(amount || 0).toLocaleString("en-PH", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function formatDate(dateVal) {
+        if (!dateVal || dateVal === "0000-00-00") return "Not recorded";
+        return String(dateVal);
+    }
+
+    function getSupplierName(supplierId) {
+        const s = suppliers.find(item => Number(item.supplier_id) === Number(supplierId));
+        return s ? s.supplier_name : `Supplier #${supplierId}`;
+    }
+
+    function getIngredientInfo(ingredientId) {
+        const ing = ingredients.find(item => Number(item.ingredient_id) === Number(ingredientId));
+        return ing || { ingredient_name: `Ingredient #${ingredientId}`, unit: "" };
+    }
+
+    function getItemsForPurchase(purchaseId) {
+        return purchaseItems.filter(item => Number(item.purchase_id) === Number(purchaseId));
+    }
+
+    function getExpiryTag(expirationDate) {
+        if (!expirationDate || expirationDate === "0000-00-00") return "";
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const exp = new Date(expirationDate + "T00:00:00");
+        if (isNaN(exp.getTime())) return "";
+
+        const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+
+        if (diffDays < 0) {
+            return '<span class="expiry-tag expiry-expired">Expired</span>';
+        }
+        if (diffDays <= 7) {
+            return '<span class="expiry-tag expiry-soon">Expiring Soon</span>';
+        }
+        return "";
+    }
+
+    function renderStockBar(remaining, received, unit) {
+        const rec = Number(received || 0);
+        const rem = Number(remaining || 0);
+        const pct = rec > 0 ? Math.min(100, Math.max(0, (rem / rec) * 100)) : 0;
+        const barClass = pct === 0 ? "empty" : (pct <= 25 ? "low" : "");
+        const u = unit ? ` ${escapeHTML(unit)}` : "";
+
+        return `
+            <div class="stock-bar-wrap">
+                <div class="stock-bar-text">
+                    <span><strong>${rem.toFixed(2)}</strong> / ${rec.toFixed(2)}${u}</span>
+                    <span>${Math.round(pct)}%</span>
+                </div>
+                <div class="stock-bar-track">
+                    <div class="stock-bar-fill ${barClass}" style="width: ${pct}%;"></div>
+                </div>
+            </div>
+        `;
+    }
+
+    function showMessage(message, type) {
+        const messageArea = document.getElementById("messageArea");
+
+        messageArea.innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                ${escapeHTML(message)}
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        `;
+    }
+
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...(options.headers || {})
+            }
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch (error) {
+            result = {};
+        }
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            throw new Error("Your session has expired. Please log in again.");
+        }
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Something went wrong.");
+        }
+
+        return result;
+    }
+
+    function populateDropdowns() {
+        const supplierModalSelect = document.getElementById("purchase-supplier");
+        supplierModalSelect.innerHTML = '<option value="">Select a supplier...</option>' +
+            suppliers.map(s =>
+                `<option value="${Number(s.supplier_id)}">${escapeHTML(s.supplier_name)}</option>`
+            ).join("");
+
+        const supplierFilter = document.getElementById("supplierFilter");
+        const prevFilter = supplierFilter.value || "All";
+        supplierFilter.innerHTML = '<option value="All">All Suppliers</option>' +
+            suppliers.map(s =>
+                `<option value="${Number(s.supplier_id)}">${escapeHTML(s.supplier_name)}</option>`
+            ).join("");
+        supplierFilter.value = prevFilter;
+
+        const ingredientSelect = document.getElementById("item-ingredient");
+        ingredientSelect.innerHTML = '<option value="">Select an ingredient...</option>' +
+            ingredients.map(i =>
+                `<option value="${Number(i.ingredient_id)}">${escapeHTML(i.ingredient_name)} (${escapeHTML(i.unit)})</option>`
+            ).join("");
+    }
+
+    function updateMetricsAndBadges() {
+        const pendingCount = purchases.filter(p => p.status === "Pending").length;
+        const receivedCount = purchases.filter(p => p.status === "Received").length;
+        const cancelledCount = purchases.filter(p => p.status === "Cancelled").length;
+
+        const totalSpend = purchaseItems.reduce(
+            (sum, i) => sum + (Number(i.quantity_received) * Number(i.unit_cost)), 0
+        );
+        const activeLots = purchaseItems.filter(i => Number(i.quantity_remaining) > 0).length;
+
+        document.getElementById("metricOrders").textContent = purchases.length;
+        document.getElementById("metricPending").textContent = pendingCount;
+        document.getElementById("metricSpend").textContent = formatCurrency(totalSpend);
+        document.getElementById("metricLots").textContent = activeLots;
+
+        document.getElementById("tabCountAll").textContent = purchases.length;
+        document.getElementById("tabCountPending").textContent = pendingCount;
+        document.getElementById("tabCountReceived").textContent = receivedCount;
+        document.getElementById("tabCountCancelled").textContent = cancelledCount;
+        document.getElementById("tabCountLots").textContent = purchaseItems.length;
+    }
+
+    function getFilteredOrders() {
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const supplierIdFilter = document.getElementById("supplierFilter").value;
+
+        return purchases
+            .filter(order => {
+                if (activeView !== "All" && activeView !== "Lots" && order.status !== activeView) {
+                    return false;
+                }
+                if (supplierIdFilter !== "All" && Number(order.supplier_id) !== Number(supplierIdFilter)) {
+                    return false;
+                }
+                if (!query) return true;
+
+                const items = getItemsForPurchase(order.purchase_id);
+                const itemText = items.map(i => {
+                    const ing = getIngredientInfo(i.ingredient_id);
+                    return `${i.lot_code || ""} ${ing.ingredient_name}`;
+                }).join(" ");
+
+                const haystack = [
+                    formatOrderCode(order.purchase_id),
+                    order.purchase_id,
+                    getSupplierName(order.supplier_id),
+                    order.purchase_date,
+                    order.status,
+                    itemText
+                ].join(" ").toLowerCase();
+
+                return haystack.includes(query);
+            })
+            .sort((a, b) => Number(b.purchase_id) - Number(a.purchase_id));
+    }
+
+    function renderOrdersLedger() {
+        const container = document.getElementById("ordersLedgerContainer");
+        const filtered = getFilteredOrders();
+
+        if (!filtered.length) {
+            container.innerHTML = `
+                <div class="empty-state-box">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h4>${purchases.length ? "No Matching Purchase Orders" : "No Purchase Orders Yet"}</h4>
+                    <p>
+                        ${purchases.length
+                            ? "Try adjusting your status tab, supplier filter, or search query."
+                            : "Create your first purchase order to begin tracking deliveries and lots."}
+                    </p>
+                    ${IS_ADMIN && !purchases.length
+                        ? `<button class="btn btn-mealflow" onclick="openPurchaseModal()">
+                               <i class="fas fa-plus mr-1"></i> New Purchase Order
+                           </button>`
+                        : ""}
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = filtered.map(order => {
+            const id = Number(order.purchase_id);
+            const isExpanded = expandedIds.has(id);
+            const supplierName = getSupplierName(order.supplier_id);
+            const items = getItemsForPurchase(id);
+            const totalCost = items.reduce(
+                (sum, i) => sum + (Number(i.quantity_received) * Number(i.unit_cost)), 0
+            );
+            const accentClass = `accent-${order.status.toLowerCase()}`;
+            const canAddItems = order.status === "Received";
+
+            const pendingNotice = !canAddItems
+                ? `
+                    <div class="pending-strip">
+                        <span>
+                            <i class="fas fa-info-circle mr-1"></i>
+                            Change order status to <strong>Received</strong> before logging incoming ingredient lots.
+                        </span>
+                        ${IS_ADMIN && order.status === "Pending"
+                            ? `<button type="button" class="btn btn-mealflow btn-sm"
+                                       onclick="updatePurchaseStatus(${id}, 'Received')">
+                                   <i class="fas fa-check mr-1"></i> Mark Received
+                               </button>`
+                            : ""}
+                    </div>
+                  `
+                : "";
+
+            const itemsTableHtml = items.length
+                ? `
+                    <div class="ledger-table-box">
+                        <div class="table-responsive">
+                            <table class="table ledger-table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Ingredient</th>
+                                        <th>Lot Code</th>
+                                        <th>Stock Remaining</th>
+                                        <th>Unit Cost</th>
+                                        <th>Subtotal</th>
+                                        <th>Expiration</th>
+                                        ${IS_ADMIN ? '<th class="text-right">Remove</th>' : ""}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${items.map(item => {
+                                        const ing = getIngredientInfo(item.ingredient_id);
+                                        const subtotal = Number(item.quantity_received) * Number(item.unit_cost);
+                                        return `
+                                            <tr>
+                                                <td><strong>${escapeHTML(ing.ingredient_name)}</strong></td>
+                                                <td>
+                                                    ${item.lot_code
+                                                        ? `<span class="lot-chip">${escapeHTML(item.lot_code)}</span>`
+                                                        : '<span class="text-muted">-</span>'}
+                                                </td>
+                                                <td>${renderStockBar(item.quantity_remaining, item.quantity_received, ing.unit)}</td>
+                                                <td>${escapeHTML(formatCurrency(item.unit_cost))}</td>
+                                                <td><strong>${escapeHTML(formatCurrency(subtotal))}</strong></td>
+                                                <td>
+                                                    ${escapeHTML(formatDate(item.expiration_date))}
+                                                    ${getExpiryTag(item.expiration_date)}
+                                                </td>
+                                                ${IS_ADMIN
+                                                    ? `<td class="text-right">
+                                                           <button type="button"
+                                                                   class="action-icon-btn"
+                                                                   onclick="deletePurchaseItem(${Number(item.purchase_item_id)})"
+                                                                   title="Delete Stock Lot">
+                                                               <i class="fas fa-trash"></i>
+                                                           </button>
+                                                       </td>`
+                                                    : ""}
+                                            </tr>
+                                        `;
+                                    }).join("")}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                  `
+                : `
+                    <div class="text-center text-muted py-3" style="font-size: 12px; background: white; border: 1px dashed #dfe5df; border-radius: 6px;">
+                        No received ingredient lots recorded for this order yet.
+                    </div>
+                  `;
+
+            return `
+                <div class="order-card ${accentClass} ${isExpanded ? "expanded" : ""}" id="order-card-${id}">
+                    <div class="order-card-head" onclick="toggleOrderCard(${id})">
+                        <div class="order-head-left">
+                            <span class="expand-chevron">
+                                <i class="fas fa-chevron-right"></i>
+                            </span>
+                            <div>
+                                <div>
+                                    <span class="po-tag">${escapeHTML(formatOrderCode(id))}</span>
+                                    <span class="order-supplier-name">${escapeHTML(supplierName)}</span>
+                                </div>
+                                <div class="order-meta-line">
+                                    <span><i class="far fa-calendar-alt mr-1"></i>${escapeHTML(formatDate(order.purchase_date))}</span>
+                                    <span><i class="fas fa-boxes mr-1"></i>${items.length} ${items.length === 1 ? "lot" : "lots"}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="order-head-right" onclick="event.stopPropagation()">
+                            <div class="order-cost-block">
+                                <div class="order-cost-label">Order Total</div>
+                                <div class="order-cost-value">${escapeHTML(formatCurrency(totalCost))}</div>
+                            </div>
+
+                            <select class="inline-status-select st-${escapeHTML(order.status)}"
+                                    ${IS_ADMIN ? "" : "disabled"}
+                                    aria-label="Purchase status"
+                                    onchange="updatePurchaseStatus(${id}, this.value)">
+                                <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
+                                <option value="Received" ${order.status === "Received" ? "selected" : ""}>Received</option>
+                                <option value="Cancelled" ${order.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                            </select>
+
+                            ${IS_ADMIN
+                                ? `
+                                    <button type="button"
+                                            class="btn btn-mealflow btn-sm"
+                                            ${canAddItems ? "" : "disabled"}
+                                            title="${canAddItems ? "Add stock lot" : "Mark order as Received first"}"
+                                            onclick="openAddItemModal(${id})">
+                                        <i class="fas fa-plus mr-1"></i> Add Lot
+                                    </button>
+                                    <button type="button"
+                                            class="btn btn-danger-soft btn-sm"
+                                            title="Delete Purchase Order"
+                                            onclick="deletePurchase(${id})">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                  `
+                                : ""}
+                        </div>
+                    </div>
+
+                    <div class="order-card-drawer">
+                        <div class="drawer-header">
+                            <span class="drawer-title">
+                                <i class="fas fa-cubes mr-1"></i> Received Ingredient Lots (${items.length})
+                            </span>
+                        </div>
+                        ${pendingNotice}
+                        ${itemsTableHtml}
+                    </div>
+                </div>
+            `;
+        }).join("");
+
+        updateExpandAllButton();
+    }
+
+    function renderLotsLedger() {
+        const container = document.getElementById("lotsLedgerContainer");
+        const query = document.getElementById("searchInput").value.trim().toLowerCase();
+        const supplierIdFilter = document.getElementById("supplierFilter").value;
+
+        const filteredLots = purchaseItems.filter(item => {
+            const parentOrder = purchases.find(p => Number(p.purchase_id) === Number(item.purchase_id));
+            if (
+                supplierIdFilter !== "All" &&
+                (!parentOrder || Number(parentOrder.supplier_id) !== Number(supplierIdFilter))
+            ) {
+                return false;
+            }
+            if (!query) return true;
+
+            const ing = getIngredientInfo(item.ingredient_id);
+            const supplierName = parentOrder ? getSupplierName(parentOrder.supplier_id) : "";
+
+            const haystack = [
+                formatOrderCode(item.purchase_id),
+                item.lot_code,
+                ing.ingredient_name,
+                supplierName,
+                item.expiration_date
+            ].join(" ").toLowerCase();
+
+            return haystack.includes(query);
+        }).sort((a, b) => Number(b.purchase_item_id) - Number(a.purchase_item_id));
+
+        if (!filteredLots.length) {
+            container.innerHTML = `
+                <div class="empty-state-box">
+                    <i class="fas fa-cubes"></i>
+                    <h4>No Stock Lots Found</h4>
+                    <p class="mb-0">
+                        ${purchaseItems.length
+                            ? "No stock lots match your current search or supplier filter."
+                            : "Mark a purchase order as Received and add lots to see them tracked here."}
+                    </p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="lots-panel">
+                <div class="lots-panel-header">
+                    <h3><i class="fas fa-cubes mr-2" style="color: #547b60;"></i>All Received Stock Lots</h3>
+                    <span class="text-muted" style="font-size: 12px;">
+                        Showing ${filteredLots.length} of ${purchaseItems.length} lots
+                    </span>
+                </div>
+                <div class="table-responsive">
+                    <table class="table ledger-table table-hover">
+                        <thead>
+                            <tr>
+                                <th>PO #</th>
+                                <th>Supplier</th>
+                                <th>Ingredient</th>
+                                <th>Lot Code</th>
+                                <th>Stock Remaining</th>
+                                <th>Unit Cost</th>
+                                <th>Subtotal</th>
+                                <th>Expiration</th>
+                                ${IS_ADMIN ? '<th class="text-right">Remove</th>' : ""}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filteredLots.map(item => {
+                                const parentOrder = purchases.find(p => Number(p.purchase_id) === Number(item.purchase_id));
+                                const supplierName = parentOrder ? getSupplierName(parentOrder.supplier_id) : "-";
+                                const ing = getIngredientInfo(item.ingredient_id);
+                                const subtotal = Number(item.quantity_received) * Number(item.unit_cost);
+
+                                return `
+                                    <tr>
+                                        <td><span class="po-tag">${escapeHTML(formatOrderCode(item.purchase_id))}</span></td>
+                                        <td>${escapeHTML(supplierName)}</td>
+                                        <td><strong>${escapeHTML(ing.ingredient_name)}</strong></td>
+                                        <td>
+                                            ${item.lot_code
+                                                ? `<span class="lot-chip">${escapeHTML(item.lot_code)}</span>`
+                                                : '<span class="text-muted">-</span>'}
+                                        </td>
+                                        <td>${renderStockBar(item.quantity_remaining, item.quantity_received, ing.unit)}</td>
+                                        <td>${escapeHTML(formatCurrency(item.unit_cost))}</td>
+                                        <td><strong>${escapeHTML(formatCurrency(subtotal))}</strong></td>
+                                        <td>
+                                            ${escapeHTML(formatDate(item.expiration_date))}
+                                            ${getExpiryTag(item.expiration_date)}
+                                        </td>
+                                        ${IS_ADMIN
+                                            ? `<td class="text-right">
+                                                   <button type="button"
+                                                           class="action-icon-btn"
+                                                           onclick="deletePurchaseItem(${Number(item.purchase_item_id)})"
+                                                           title="Delete Stock Lot">
+                                                       <i class="fas fa-trash"></i>
+                                                   </button>
+                                               </td>`
+                                            : ""}
+                                    </tr>
+                                `;
+                            }).join("")}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderWorkspace() {
+        const ordersEl = document.getElementById("ordersLedgerContainer");
+        const lotsEl = document.getElementById("lotsLedgerContainer");
+        const toggleBtn = document.getElementById("toggleAllBtn");
+
+        if (activeView === "Lots") {
+            ordersEl.classList.add("d-none");
+            lotsEl.classList.remove("d-none");
+            toggleBtn.classList.add("d-none");
+            renderLotsLedger();
+        } else {
+            lotsEl.classList.add("d-none");
+            ordersEl.classList.remove("d-none");
+            toggleBtn.classList.remove("d-none");
+            renderOrdersLedger();
+        }
+    }
+
+    function toggleOrderCard(id) {
+        const numId = Number(id);
+        if (expandedIds.has(numId)) {
+            expandedIds.delete(numId);
+        } else {
+            expandedIds.add(numId);
+        }
+
+        const card = document.getElementById(`order-card-${numId}`);
+        if (card) {
+            card.classList.toggle("expanded", expandedIds.has(numId));
+        }
+        updateExpandAllButton();
+    }
+
+    function updateExpandAllButton() {
+        const btn = document.getElementById("toggleAllBtn");
+        const filtered = getFilteredOrders();
+        const allExpanded = filtered.length > 0 && filtered.every(o => expandedIds.has(Number(o.purchase_id)));
+
+        btn.innerHTML = allExpanded
+            ? '<i class="fas fa-compress-alt mr-1"></i> Collapse All'
+            : '<i class="fas fa-expand-alt mr-1"></i> Expand All';
+    }
+
+    document.getElementById("toggleAllBtn").addEventListener("click", function() {
+        const filtered = getFilteredOrders();
+        const allExpanded = filtered.length > 0 && filtered.every(o => expandedIds.has(Number(o.purchase_id)));
+
+        if (allExpanded) {
+            filtered.forEach(o => expandedIds.delete(Number(o.purchase_id)));
+        } else {
+            filtered.forEach(o => expandedIds.add(Number(o.purchase_id)));
+        }
+        renderOrdersLedger();
+    });
+
+    // LOAD ALL DATA
+    async function loadAllData(expandPurchaseId = null) {
+        try {
+            const [purchaseData, itemData, supplierData, ingredientData] = await Promise.all([
+                apiRequest("/purchases"),
+                apiRequest("/purchase-items"),
+                apiRequest("/suppliers"),
+                apiRequest("/ingredients")
+            ]);
+
+            purchases = purchaseData;
+            purchaseItems = itemData;
+            suppliers = supplierData;
+            ingredients = ingredientData;
+
+            populateDropdowns();
+            updateMetricsAndBadges();
+
+            if (expandPurchaseId !== null) {
+                expandedIds.add(Number(expandPurchaseId));
+            } else if (expandedIds.size === 0 && purchases.length > 0) {
+                const newest = [...purchases].sort((a, b) => Number(b.purchase_id) - Number(a.purchase_id))[0];
+                expandedIds.add(Number(newest.purchase_id));
+            }
+
+            renderWorkspace();
+
+        } catch (error) {
+            console.error(error);
+            showMessage(error.message, "danger");
+        }
+    }
+
+    // VIEW TABS
+    document.querySelectorAll("#viewTabs .tab-pill").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.querySelectorAll("#viewTabs .tab-pill").forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            activeView = this.dataset.view;
+            renderWorkspace();
+        });
+    });
+
+    // SEARCH & SUPPLIER FILTER
+    document.getElementById("searchInput").addEventListener("input", renderWorkspace);
+    document.getElementById("supplierFilter").addEventListener("change", renderWorkspace);
+
+    // OPEN NEW PURCHASE MODAL
+    function openPurchaseModal() {
+        if (!IS_ADMIN) return;
+        document.getElementById("purchaseForm").reset();
+        document.getElementById("purchase-status").value = "Pending";
+        $("#purchaseModal").modal("show");
+    }
+
+    const addPurchaseBtn = document.getElementById("addPurchaseBtn");
+    if (addPurchaseBtn) {
+        addPurchaseBtn.addEventListener("click", openPurchaseModal);
+    }
+
+    // CREATE PURCHASE
+    document.getElementById("purchaseForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (!IS_ADMIN) return;
+
+        const supplierId = Number(document.getElementById("purchase-supplier").value);
+        const status = document.getElementById("purchase-status").value;
+
+        if (!supplierId) {
+            showMessage("Please select a supplier.", "danger");
+            return;
+        }
+
+        const saveBtn = document.getElementById("savePurchaseBtn");
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Creating...";
+
+        try {
+            const created = await apiRequest("/purchases", {
+                method: "POST",
+                body: JSON.stringify({
+                    supplier_id: supplierId,
+                    status: status
+                })
+            });
+
+            $("#purchaseModal").modal("hide");
+            showMessage(`${formatOrderCode(created.purchase_id)} created successfully.`, "success");
+            await loadAllData(created.purchase_id);
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "Create Order";
+        }
+    });
+
+    // UPDATE PURCHASE STATUS
+    async function updatePurchaseStatus(purchaseId, newStatus) {
+        if (!IS_ADMIN) return;
+
+        try {
+            await apiRequest(`/purchases/${purchaseId}`, {
+                method: "PUT",
+                body: JSON.stringify({ status: newStatus })
+            });
+
+            showMessage(`${formatOrderCode(purchaseId)} status updated to ${newStatus}.`, "success");
+            await loadAllData(purchaseId);
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+            renderWorkspace();
+        }
+    }
+
+    // DELETE PURCHASE
+    async function deletePurchase(purchaseId) {
+        if (!IS_ADMIN) return;
+
+        const confirmed = confirm(`Are you sure you want to delete ${formatOrderCode(purchaseId)}?`);
+        if (!confirmed) return;
+
+        try {
+            await apiRequest(`/purchases/${purchaseId}`, { method: "DELETE" });
+            expandedIds.delete(Number(purchaseId));
+            showMessage("Purchase order deleted successfully.", "success");
+            await loadAllData();
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    // OPEN ADD ITEM MODAL
+    function openAddItemModal(purchaseId) {
+        if (!IS_ADMIN) return;
+
+        document.getElementById("purchaseItemForm").reset();
+        document.getElementById("item-purchase-id").value = purchaseId;
+        document.getElementById("itemModalTitle").textContent =
+            `Add Stock Lot (${formatOrderCode(purchaseId)})`;
+
+        $("#purchaseItemModal").modal("show");
+    }
+
+    // CREATE PURCHASE ITEM
+    document.getElementById("purchaseItemForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (!IS_ADMIN) return;
+
+        const purchaseId = Number(document.getElementById("item-purchase-id").value);
+        const ingredientId = Number(document.getElementById("item-ingredient").value);
+        const lotCode = document.getElementById("item-lot-code").value.trim() || null;
+        const quantityReceived = Number(document.getElementById("item-quantity").value);
+        const unitCost = Number(document.getElementById("item-unit-cost").value);
+        const expirationDate = document.getElementById("item-expiration").value || null;
+
+        if (
+            !ingredientId ||
+            !Number.isFinite(quantityReceived) ||
+            quantityReceived <= 0 ||
+            !Number.isFinite(unitCost) ||
+            unitCost < 0
+        ) {
+            showMessage("Please enter valid stock lot details.", "danger");
+            return;
+        }
+
+        const saveBtn = document.getElementById("saveItemBtn");
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+
+        try {
+            await apiRequest("/purchase-items", {
+                method: "POST",
+                body: JSON.stringify({
+                    purchase_id: purchaseId,
+                    ingredient_id: ingredientId,
+                    lot_code: lotCode,
+                    quantity_received: quantityReceived,
+                    unit_cost: unitCost,
+                    expiration_date: expirationDate
+                })
+            });
+
+            $("#purchaseItemModal").modal("hide");
+            showMessage("Stock lot added successfully.", "success");
+            await loadAllData(purchaseId);
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "Save Stock Lot";
+        }
+    });
+
+    // DELETE PURCHASE ITEM
+    async function deletePurchaseItem(itemId) {
+        if (!IS_ADMIN) return;
+
+        const confirmed = confirm("Are you sure you want to remove this stock lot?");
+        if (!confirmed) return;
+
+        try {
+            await apiRequest(`/purchase-items/${itemId}`, { method: "DELETE" });
+            showMessage("Stock lot deleted successfully.", "success");
+            await loadAllData();
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    // LOGOUT
+    document.getElementById("logoutBtn").addEventListener("click", async function() {
+        try {
+            await fetch("/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } finally {
+            window.location.href = "/login";
+        }
+    });
+
+    // INITIALIZE PAGE
+    loadAllData();
+</script>
+
+</body>
+</html>

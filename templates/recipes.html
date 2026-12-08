@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealFlow | Recipes</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/static/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="/static/css/adminlte.min.css">
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f3;
+        }
+
+        .main-sidebar {
+            background: #213d30 !important;
+        }
+
+        .brand-link {
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+            height: auto;
+            padding: 17px 15px;
+        }
+
+        .brand-link .brand-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 600 !important;
+        }
+
+        .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+            background: #426b50;
+            box-shadow: none;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link {
+            color: #d4e0d7;
+            font-size: 13px;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link:hover {
+            background: rgba(255,255,255,.08);
+            color: white;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .nav-sidebar .nav-header {
+            color: #a8c0ae;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 10px 15px;
+        }
+
+        .user-panel {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .user-panel .info a {
+            color: white;
+            font-size: 13px;
+        }
+
+        .content-wrapper {
+            background: #f5f6f3;
+        }
+
+        .content-header h1 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #293c30;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #858d86;
+            margin-top: 4px;
+            margin-bottom: 0;
+        }
+
+        .count-pill {
+            display: inline-block;
+            background: #e5f1e8;
+            color: #315d42;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .btn-mealflow {
+            background: #315d42;
+            border-color: #315d42;
+            color: white;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 8px 14px;
+        }
+
+        .btn-mealflow:hover {
+            background: #244832;
+            color: white;
+        }
+
+        .btn-mealflow:disabled {
+            background: #9bb0a2;
+            border-color: #9bb0a2;
+            cursor: not-allowed;
+        }
+
+        .btn-mealflow-outline {
+            background: white;
+            border: 1px solid #d5ded7;
+            color: #304437;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 6px 12px;
+        }
+
+        .btn-mealflow-outline:hover {
+            background: #f2f5f2;
+            color: #213d30;
+            border-color: #b9c9be;
+        }
+
+        .logout-btn {
+            border: 1px solid #dfe5df;
+            background: white;
+            border-radius: 5px;
+            padding: 6px 13px;
+            color: #526457;
+            font-size: 12px;
+        }
+
+        .dashboard-footer {
+            color: #929a93;
+            font-size: 11px;
+            padding: 15px 0;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            font-size: 13px;
+            border-color: #dfe5df;
+        }
+
+        .form-control:focus {
+            border-color: #547b60;
+            box-shadow: 0 0 0 2px rgba(84,123,96,.10);
+        }
+
+        .modal-header {
+            background: #f7f8f5;
+        }
+
+        .modal-title {
+            color: #304437;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* FILTER BAR */
+        .recipe-toolbar {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .status-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-pill {
+            border: 1px solid #e4e8e3;
+            background: #fafbf9;
+            color: #5c6b60;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all .15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-pill:hover {
+            background: #eef4ef;
+            color: #293c30;
+        }
+
+        .filter-pill.active {
+            background: #213d30;
+            border-color: #213d30;
+            color: white;
+        }
+
+        .filter-pill .pill-count {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: #e5ece6;
+            color: #395041;
+        }
+
+        .filter-pill.active .pill-count {
+            background: rgba(255,255,255,.18);
+            color: white;
+        }
+
+        .toolbar-right {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a098;
+            font-size: 12px;
+        }
+
+        .search-wrap input {
+            padding-left: 31px;
+            height: 34px;
+            font-size: 12px;
+            width: 230px;
+        }
+
+        .sort-select {
+            height: 34px;
+            font-size: 12px;
+            padding: 4px 10px;
+            width: auto;
+        }
+
+        /* CULINARY CARD GRID */
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 1199.98px) {
+            .recipe-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .recipe-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .recipe-card {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-top: 4px solid #315d42;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            transition: transform .15s ease, box-shadow .15s ease;
+            overflow: hidden;
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(33, 61, 48, 0.08);
+        }
+
+        .recipe-card.is-inactive {
+            border-top-color: #aeb8b0;
+        }
+
+        .recipe-card-body {
+            padding: 18px 18px 14px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recipe-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+        .recipe-code {
+            font-family: Consolas, monospace;
+            font-size: 11px;
+            font-weight: 700;
+            color: #547b60;
+            background: #eef5f0;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .recipe-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 20px;
+        }
+
+        .recipe-status.active {
+            background: #e5f1e8;
+            color: #2b543b;
+        }
+
+        .recipe-status.inactive {
+            background: #eff1ef;
+            color: #707a73;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .recipe-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #293c30;
+            margin: 0 0 6px 0;
+            line-height: 1.3;
+        }
+
+        .recipe-desc {
+            font-size: 12px;
+            color: #7c867f;
+            line-height: 1.5;
+            margin-bottom: 14px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 36px;
+        }
+
+        .recipe-metrics {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .recipe-metric-chip {
+            flex: 1;
+            background: #f8faf8;
+            border: 1px solid #edf0eb;
+            border-radius: 6px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recipe-metric-chip i {
+            color: #d9a36b;
+            font-size: 14px;
+        }
+
+        .recipe-metric-chip.ing-chip i {
+            color: #547b60;
+        }
+
+        .recipe-metric-val {
+            font-size: 13px;
+            font-weight: 700;
+            color: #293c30;
+            line-height: 1.1;
+        }
+
+        .recipe-metric-lbl {
+            font-size: 10px;
+            color: #858d86;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+        }
+
+        .ingredient-preview-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+        }
+
+        .ing-tag {
+            font-size: 11px;
+            background: #f3f6f3;
+            color: #46564a;
+            border: 1px solid #e6ece6;
+            border-radius: 4px;
+            padding: 3px 8px;
+        }
+
+        .ing-tag strong {
+            color: #293c30;
+        }
+
+        .ing-tag.more-tag {
+            background: #eef4ef;
+            color: #315d42;
+            font-weight: 600;
+        }
+
+        .ing-tag.empty-tag {
+            background: #fff8eb;
+            border-color: #f3dfb8;
+            color: #966013;
+        }
+
+        .recipe-card-footer {
+            padding: 12px 18px;
+            border-top: 1px solid #edf0eb;
+            background: #fafbf9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .icon-action-btn {
+            border: 1px solid #e2e7e2;
+            background: white;
+            border-radius: 5px;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all .15s ease;
+        }
+
+        .icon-action-btn.edit {
+            color: #4c7358;
+        }
+
+        .icon-action-btn.edit:hover {
+            background: #eef5f0;
+            border-color: #bfd1c4;
+        }
+
+        .icon-action-btn.del {
+            color: #c36a61;
+        }
+
+        .icon-action-btn.del:hover {
+            background: #fdf2f1;
+            border-color: #f0cbc7;
+        }
+
+        /* FORMULA SHEET MODAL */
+        .formula-banner {
+            background: linear-gradient(135deg, #213d30 0%, #315d42 100%);
+            color: white;
+            padding: 20px 24px;
+            position: relative;
+        }
+
+        .formula-banner .close {
+            color: white;
+            opacity: .85;
+            text-shadow: none;
+        }
+
+        .formula-banner .close:hover {
+            opacity: 1;
+        }
+
+        .formula-code-badge {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            background: rgba(217,163,107,.22);
+            color: #f3cfa4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .formula-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 6px 0;
+        }
+
+        .formula-desc {
+            font-size: 12.5px;
+            color: #d4e0d7;
+            margin: 0;
+        }
+
+        .scaler-bar {
+            background: #fafbf9;
+            border-bottom: 1px solid #edf0eb;
+            padding: 12px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .scaler-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #4c5b50;
+        }
+
+        .scaler-presets {
+            display: flex;
+            gap: 4px;
+        }
+
+        .scale-btn {
+            border: 1px solid #d7e0d9;
+            background: white;
+            color: #304437;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .scale-btn.active,
+        .scale-btn:hover {
+            background: #315d42;
+            border-color: #315d42;
+            color: white;
+        }
+
+        .scale-input {
+            width: 68px;
+            height: 29px;
+            font-size: 12px;
+            text-align: center;
+            padding: 2px 6px;
+        }
+
+        .yield-readout {
+            font-size: 12px;
+            font-weight: 600;
+            color: #315d42;
+            background: #e5f1e8;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        .formula-body {
+            padding: 20px 24px;
+        }
+
+        .add-ing-panel {
+            background: #f8faf8;
+            border: 1px solid #e4ebe5;
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 18px;
+        }
+
+        .add-ing-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            color: #547b60;
+            margin-bottom: 10px;
+        }
+
+        .bom-table {
+            border: 1px solid #edf0eb;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .bom-table table {
+            margin-bottom: 0;
+        }
+
+        .bom-table thead th {
+            background: #fafbf9;
+            border-top: none;
+            border-bottom: 1px solid #edf0eb;
+            color: #858d86;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 10px 14px;
+        }
+
+        .bom-table tbody td {
+            font-size: 12.5px;
+            color: #3d4d42;
+            vertical-align: middle;
+            padding: 11px 14px;
+            border-top: 1px solid #f1f3ef;
+        }
+
+        .scaled-qty {
+            font-weight: 700;
+            color: #213d30;
+            background: #edf5ef;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .empty-state-box {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            padding: 56px 24px;
+            text-align: center;
+            color: #858d86;
+        }
+
+        .empty-state-box i {
+            font-size: 30px;
+            color: #86a38f;
+            margin-bottom: 12px;
+        }
+
+        .empty-state-box h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #304437;
+            margin-bottom: 6px;
+        }
+
+        .empty-state-box p {
+            font-size: 12.5px;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed"
+      data-is-admin="{{ 'true' if user.get('role') == 'Admin' else 'false' }}">
+
+<div class="wrapper">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto align-items-center">
+
+            <li class="nav-item mr-3">
+                <span class="text-muted" style="font-size: 12px;">
+                    {{ user.get("username", "User") }}
+                </span>
+            </li>
+
+            <li class="nav-item">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt mr-1"></i>
+                    Logout
+                </button>
+            </li>
+
+        </ul>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-2">
+
+        <a href="/dashboard" class="brand-link">
+            <i class="fas fa-seedling ml-2 mr-2"
+               style="color: #d9a36b;"></i>
+            <span class="brand-text">MealFlow</span>
+        </a>
+
+        <div class="sidebar">
+
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+
+                <div class="image">
+                    <i class="fas fa-user-circle fa-2x"
+                       style="color: #d4e0d7;"></i>
+                </div>
+
+                <div class="info">
+                    <a href="#">
+                        {{ user.get("username", "User") }}
+                    </a>
+
+                    <small class="d-block" style="color: #a8c0ae;">
+                        {{ user.get("role", "Staff") }}
+                    </small>
+                </div>
+
+            </div>
+
+            <nav class="mt-2">
+
+                <ul class="nav nav-pills nav-sidebar flex-column"
+                    data-widget="treeview"
+                    role="menu">
+
+                    <li class="nav-header">MAIN MENU</li>
+
+                    <li class="nav-item">
+                        <a href="/dashboard" class="nav-link">
+                            <i class="nav-icon fas fa-th-large"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">INVENTORY</li>
+
+                    <li class="nav-item">
+                        <a href="/ingredients-page" class="nav-link">
+                            <i class="nav-icon fas fa-boxes"></i>
+                            <p>Ingredients</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/categories-page" class="nav-link">
+                            <i class="nav-icon fas fa-tags"></i>
+                            <p>Categories</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/packaging-materials-page" class="nav-link">
+                            <i class="nav-icon fas fa-box"></i>
+                            <p>Packaging Materials</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PROCUREMENT</li>
+
+                    <li class="nav-item">
+                        <a href="/suppliers-page" class="nav-link">
+                            <i class="nav-icon fas fa-truck"></i>
+                            <p>Suppliers</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/purchases-page" class="nav-link">
+                            <i class="nav-icon fas fa-shopping-cart"></i>
+                            <p>Purchases</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PRODUCTION</li>
+
+                    <li class="nav-item">
+                        <a href="/recipes-page" class="nav-link active">
+                            <i class="nav-icon fas fa-utensils"></i>
+                            <p>Recipes</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/production-batches-page" class="nav-link">
+                            <i class="nav-icon fas fa-industry"></i>
+                            <p>Production Batches</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">ADMINISTRATION</li>
+
+                    <li class="nav-item">
+                        <a href="/user-management-page" class="nav-link">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>User Management</p>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-wrapper">
+
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                    <div>
+                        <h1 class="mb-0">
+                            Recipes &amp; Formulas
+                            <span class="count-pill" id="recipeCountPill">0 recipes</span>
+                        </h1>
+                        <p class="page-subtitle">
+                            Standardize meal recipes, serving yields, and exact ingredient requirements.
+                        </p>
+                    </div>
+
+                    {% if user.get("role") == "Admin" %}
+                    <button class="btn btn-mealflow mt-2 mt-sm-0" id="addRecipeBtn">
+                        <i class="fas fa-plus mr-1"></i>
+                        New Recipe
+                    </button>
+                    {% endif %}
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <div id="messageArea"></div>
+
+                <!-- FILTER & SEARCH TOOLBAR -->
+                <div class="recipe-toolbar">
+                    <div class="status-pills" id="statusFilterGroup">
+                        <button type="button" class="filter-pill active" data-status="All">
+                            All Recipes <span class="pill-count" id="countAll">0</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-status="Active">
+                            Active <span class="pill-count" id="countActive">0</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-status="Inactive">
+                            Inactive <span class="pill-count" id="countInactive">0</span>
+                        </button>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <div class="search-wrap">
+                            <i class="fas fa-search"></i>
+                            <input type="text"
+                                   class="form-control"
+                                   id="recipeSearch"
+                                   placeholder="Search recipe or ingredient...">
+                        </div>
+
+                        <select id="recipeSort" class="form-control sort-select" aria-label="Sort recipes">
+                            <option value="id-desc">Sort: Newest</option>
+                            <option value="name-asc">Sort: Name (A-Z)</option>
+                            <option value="servings-desc">Sort: Servings (High-Low)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- RECIPE CARD GRID -->
+                <div id="recipeGridContainer">
+                    <div class="empty-state-box">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <h4>Loading recipes...</h4>
+                        <p class="mb-0">Fetching meal formulas and ingredient lists.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer dashboard-footer">
+        <strong>MealFlow</strong> - Meal Production and Inventory Management System
+
+        <div class="float-right d-none d-sm-inline">
+            Version 1.0
+        </div>
+    </footer>
+
+</div>
+
+<!-- ADD / EDIT RECIPE MODAL -->
+<div class="modal fade" id="recipeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="recipeModalTitle">New Recipe</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <form id="recipeForm">
+                <input type="hidden" id="recipe-id">
+
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label for="recipe-name">Recipe Name</label>
+                        <input type="text"
+                               class="form-control"
+                               id="recipe-name"
+                               placeholder="Example: Creamy Cheesy Chicken Bowl"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="recipe-serving-size">Serving Size (Portions)</label>
+                            <input type="number"
+                                   class="form-control"
+                                   id="recipe-serving-size"
+                                   min="1"
+                                   step="1"
+                                   value="1"
+                                   required>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="recipe-status">Status</label>
+                            <select class="form-control" id="recipe-status" required>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label for="recipe-description">Description / Prep Notes</label>
+                        <textarea class="form-control"
+                                  id="recipe-description"
+                                  rows="3"
+                                  placeholder="Brief dish description or production notes"></textarea>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-mealflow btn-sm" id="saveRecipeBtn">
+                        Save Recipe
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- RECIPE FORMULA / BILL OF MATERIALS MODAL -->
+<div class="modal fade" id="formulaModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border: none; overflow: hidden;">
+
+            <div class="formula-banner">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span>&times;</span>
+                </button>
+                <span class="formula-code-badge" id="formulaCode">RCP-001</span>
+                <h4 class="formula-title" id="formulaTitle">Recipe Name</h4>
+                <p class="formula-desc" id="formulaDesc"></p>
+            </div>
+
+            <!-- BATCH YIELD SCALER -->
+            <div class="scaler-bar">
+                <div class="scaler-controls">
+                    <span class="font-weight-bold"><i class="fas fa-balance-scale mr-1" style="color:#547b60;"></i>Batch Scale:</span>
+                    <div class="scaler-presets" id="scalePresets">
+                        <button type="button" class="scale-btn active" data-mult="1">1x</button>
+                        <button type="button" class="scale-btn" data-mult="2">2x</button>
+                        <button type="button" class="scale-btn" data-mult="5">5x</button>
+                        <button type="button" class="scale-btn" data-mult="10">10x</button>
+                    </div>
+                    <input type="number"
+                           id="customMultiplier"
+                           class="form-control scale-input"
+                           min="1"
+                           step="1"
+                           value="1"
+                           aria-label="Custom batch multiplier">
+                </div>
+
+                <span class="yield-readout" id="yieldReadout">Yields 1 serving</span>
+            </div>
+
+            <div class="formula-body">
+                <div id="formulaAlertArea"></div>
+
+                {% if user.get("role") == "Admin" %}
+                <!-- INLINE ADD INGREDIENT TO RECIPE -->
+                <div class="add-ing-panel">
+                    <div class="add-ing-title">
+                        <i class="fas fa-plus-circle mr-1"></i> Add Ingredient to Formula (Per 1x Base Recipe)
+                    </div>
+                    <form id="addIngredientForm" class="form-row align-items-end">
+                        <div class="form-group col-md-6 mb-2 mb-md-0">
+                            <label class="small text-muted mb-1" for="formula-ingredient-select">Ingredient</label>
+                            <select class="form-control form-control-sm" id="formula-ingredient-select" required>
+                                <option value="">Select ingredient...</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group col-md-3 mb-2 mb-md-0">
+                            <label class="small text-muted mb-1" for="formula-qty-input">Quantity Required</label>
+                            <input type="number"
+                                   class="form-control form-control-sm"
+                                   id="formula-qty-input"
+                                   min="0.01"
+                                   step="0.01"
+                                   placeholder="0.00"
+                                   required>
+                        </div>
+
+                        <div class="form-group col-md-3 mb-0">
+                            <button type="submit" class="btn btn-mealflow btn-block btn-sm" id="addFormulaIngBtn">
+                                <i class="fas fa-plus mr-1"></i> Add
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                {% endif %}
+
+                <!-- INGREDIENTS TABLE -->
+                <div class="bom-table">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Ingredient</th>
+                                    <th>Base Qty (1x)</th>
+                                    <th id="scaledColHeader">Required (1x)</th>
+                                    {% if user.get("role") == "Admin" %}
+                                    <th class="text-right">Remove</th>
+                                    {% endif %}
+                                </tr>
+                            </thead>
+                            <tbody id="formulaIngredientsBody">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">Loading ingredients...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer bg-light">
+                {% if user.get("role") == "Admin" %}
+                <button type="button" class="btn btn-mealflow-outline btn-sm mr-auto" id="editFromFormulaBtn">
+                    <i class="fas fa-edit mr-1"></i> Edit Recipe Details
+                </button>
+                {% endif %}
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="/static/plugins/jquery/jquery.min.js"></script>
+<script src="/static/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/adminlte.min.js"></script>
+
+<script>
+    const IS_ADMIN = document.body.dataset.isAdmin === "true";
+
+    let recipes = [];
+    let allIngredients = [];
+    let recipeIngredientsMap = {}; // { recipe_id: [...] }
+
+    let statusFilter = "All";
+    let activeFormulaRecipeId = null;
+    let currentMultiplier = 1;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
+
+    function formatRecipeCode(id) {
+        return "RCP-" + String(id).padStart(3, "0");
+    }
+
+    function formatQty(val) {
+        return Number(val || 0).toFixed(2);
+    }
+
+    function showMessage(message, type) {
+        document.getElementById("messageArea").innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                ${escapeHTML(message)}
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        `;
+    }
+
+    function showFormulaAlert(message, type) {
+        document.getElementById("formulaAlertArea").innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show py-2" style="font-size: 12px;" role="alert">
+                ${escapeHTML(message)}
+                <button type="button" class="close py-2" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        `;
+    }
+
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...(options.headers || {})
+            }
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch (error) {
+            result = {};
+        }
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            throw new Error("Your session has expired. Please log in again.");
+        }
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Something went wrong.");
+        }
+
+        return result;
+    }
+
+    async function loadAllData() {
+        try {
+            const [recipesData, ingredientsData] = await Promise.all([
+                apiRequest("/recipes"),
+                apiRequest("/ingredients")
+            ]);
+
+            recipes = recipesData;
+            allIngredients = ingredientsData;
+
+            const bomEntries = await Promise.all(
+                recipes.map(async recipe => {
+                    try {
+                        const items = await apiRequest(`/recipes/${recipe.recipe_id}/ingredients`);
+                        return [recipe.recipe_id, items];
+                    } catch (err) {
+                        return [recipe.recipe_id, []];
+                    }
+                })
+            );
+
+            recipeIngredientsMap = {};
+            bomEntries.forEach(([id, items]) => {
+                recipeIngredientsMap[id] = items;
+            });
+
+            updateFilterCounts();
+            renderRecipeGrid();
+
+            if (activeFormulaRecipeId !== null && $("#formulaModal").hasClass("show")) {
+                if (recipes.some(r => Number(r.recipe_id) === Number(activeFormulaRecipeId))) {
+                    renderFormulaModalContent();
+                } else {
+                    $("#formulaModal").modal("hide");
+                }
+            }
+
+        } catch (error) {
+            console.error(error);
+            showMessage(error.message, "danger");
+        }
+    }
+
+    function updateFilterCounts() {
+        const activeCount = recipes.filter(r => r.status === "Active").length;
+        const inactiveCount = recipes.filter(r => r.status === "Inactive").length;
+
+        document.getElementById("recipeCountPill").textContent =
+            `${recipes.length} ${recipes.length === 1 ? "recipe" : "recipes"}`;
+        document.getElementById("countAll").textContent = recipes.length;
+        document.getElementById("countActive").textContent = activeCount;
+        document.getElementById("countInactive").textContent = inactiveCount;
+    }
+
+    function getFilteredRecipes() {
+        const query = document.getElementById("recipeSearch").value.trim().toLowerCase();
+        const sortBy = document.getElementById("recipeSort").value;
+
+        let filtered = recipes.filter(recipe => {
+            if (statusFilter !== "All" && recipe.status !== statusFilter) {
+                return false;
+            }
+            if (!query) return true;
+
+            const bom = recipeIngredientsMap[recipe.recipe_id] || [];
+            const ingNames = bom.map(i => i.ingredient_name).join(" ");
+
+            const haystack = [
+                formatRecipeCode(recipe.recipe_id),
+                recipe.recipe_name,
+                recipe.description || "",
+                ingNames
+            ].join(" ").toLowerCase();
+
+            return haystack.includes(query);
+        });
+
+        filtered.sort((a, b) => {
+            if (sortBy === "name-asc") {
+                return (a.recipe_name || "").localeCompare(b.recipe_name || "");
+            }
+            if (sortBy === "servings-desc") {
+                return Number(b.serving_size) - Number(a.serving_size);
+            }
+            return Number(b.recipe_id) - Number(a.recipe_id);
+        });
+
+        return filtered;
+    }
+
+    function renderRecipeGrid() {
+        const container = document.getElementById("recipeGridContainer");
+        const filtered = getFilteredRecipes();
+
+        if (!filtered.length) {
+            container.innerHTML = `
+                <div class="empty-state-box">
+                    <i class="fas fa-utensils"></i>
+                    <h4>${recipes.length ? "No Matching Recipes" : "No Recipes Created Yet"}</h4>
+                    <p>
+                        ${recipes.length
+                            ? "Try a different search keyword or status filter."
+                            : "Create your first standardized meal recipe and attach its required ingredients."}
+                    </p>
+                    ${IS_ADMIN && !recipes.length
+                        ? `<button class="btn btn-mealflow" onclick="openAddRecipeModal()">
+                               <i class="fas fa-plus mr-1"></i> Create First Recipe
+                           </button>`
+                        : ""}
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = `<div class="recipe-grid">` + filtered.map(recipe => {
+            const id = Number(recipe.recipe_id);
+            const bom = recipeIngredientsMap[id] || [];
+            const isInactive = recipe.status !== "Active";
+
+            let previewChips = "";
+            if (!bom.length) {
+                previewChips = `<span class="ing-tag empty-tag"><i class="fas fa-exclamation-circle mr-1"></i>No ingredients linked</span>`;
+            } else {
+                const topThree = bom.slice(0, 3).map(ing => `
+                    <span class="ing-tag">
+                        <strong>${escapeHTML(ing.ingredient_name)}</strong> &middot; ${formatQty(ing.quantity_required)} ${escapeHTML(ing.unit)}
+                    </span>
+                `).join("");
+                const extra = bom.length > 3
+                    ? `<span class="ing-tag more-tag">+${bom.length - 3} more</span>`
+                    : "";
+                previewChips = topThree + extra;
+            }
+
+            const adminActions = IS_ADMIN
+                ? `
+                    <div class="d-flex" style="gap: 6px;">
+                        <button type="button"
+                                class="icon-action-btn edit"
+                                title="Edit Recipe"
+                                onclick="openEditRecipeModal(${id})">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button type="button"
+                                class="icon-action-btn del"
+                                title="Delete Recipe"
+                                onclick="deleteRecipe(${id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                  `
+                : "";
+
+            return `
+                <div class="recipe-card ${isInactive ? "is-inactive" : ""}">
+                    <div class="recipe-card-body">
+                        <div class="recipe-card-top">
+                            <span class="recipe-code">${escapeHTML(formatRecipeCode(id))}</span>
+                            <span class="recipe-status ${isInactive ? "inactive" : "active"}">
+                                <span class="status-dot"></span>
+                                ${escapeHTML(recipe.status)}
+                            </span>
+                        </div>
+
+                        <h3 class="recipe-title">${escapeHTML(recipe.recipe_name)}</h3>
+                        <p class="recipe-desc">${escapeHTML(recipe.description || "No description provided.")}</p>
+
+                        <div class="recipe-metrics">
+                            <div class="recipe-metric-chip">
+                                <i class="fas fa-concierge-bell"></i>
+                                <div>
+                                    <div class="recipe-metric-val">${Number(recipe.serving_size)}</div>
+                                    <div class="recipe-metric-lbl">${Number(recipe.serving_size) === 1 ? "Serving" : "Servings"}</div>
+                                </div>
+                            </div>
+
+                            <div class="recipe-metric-chip ing-chip">
+                                <i class="fas fa-carrot"></i>
+                                <div>
+                                    <div class="recipe-metric-val">${bom.length}</div>
+                                    <div class="recipe-metric-lbl">${bom.length === 1 ? "Ingredient" : "Ingredients"}</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ingredient-preview-list">
+                            ${previewChips}
+                        </div>
+                    </div>
+
+                    <div class="recipe-card-footer">
+                        <button type="button"
+                                class="btn btn-mealflow-outline btn-sm"
+                                onclick="openFormulaModal(${id})">
+                            <i class="fas fa-list-ul mr-1" style="color: #547b60;"></i>
+                            ${IS_ADMIN ? "Manage Formula" : "View Formula"}
+                        </button>
+                        ${adminActions}
+                    </div>
+                </div>
+            `;
+        }).join("") + `</div>`;
+    }
+
+    // OPEN FORMULA MODAL
+    function openFormulaModal(recipeId) {
+        activeFormulaRecipeId = Number(recipeId);
+        currentMultiplier = 1;
+        document.getElementById("customMultiplier").value = 1;
+        document.getElementById("formulaAlertArea").innerHTML = "";
+        syncScalePresetButtons();
+        renderFormulaModalContent();
+        $("#formulaModal").modal("show");
+    }
+
+    function syncScalePresetButtons() {
+        document.querySelectorAll("#scalePresets .scale-btn").forEach(btn => {
+            btn.classList.toggle("active", Number(btn.dataset.mult) === Number(currentMultiplier));
+        });
+    }
+
+    function renderFormulaModalContent() {
+        const recipe = recipes.find(r => Number(r.recipe_id) === Number(activeFormulaRecipeId));
+        if (!recipe) return;
+
+        const bom = recipeIngredientsMap[recipe.recipe_id] || [];
+        const totalServings = Number(recipe.serving_size) * currentMultiplier;
+
+        document.getElementById("formulaCode").textContent =
+            `${formatRecipeCode(recipe.recipe_id)} • ${recipe.status}`;
+        document.getElementById("formulaTitle").textContent = recipe.recipe_name;
+        document.getElementById("formulaDesc").textContent =
+            recipe.description || "No preparation description recorded.";
+
+        document.getElementById("yieldReadout").textContent =
+            `Yields ${totalServings} ${totalServings === 1 ? "serving" : "servings"}`;
+        document.getElementById("scaledColHeader").textContent =
+            `Required (${currentMultiplier}x)`;
+
+        // Populate ingredient select excluding already linked ingredients
+        if (IS_ADMIN) {
+            const selectEl = document.getElementById("formula-ingredient-select");
+            const usedIds = new Set(bom.map(i => Number(i.ingredient_id)));
+            const available = allIngredients.filter(i => !usedIds.has(Number(i.ingredient_id)));
+
+            if (available.length) {
+                selectEl.disabled = false;
+                selectEl.innerHTML = '<option value="">Select ingredient...</option>' +
+                    available.map(i =>
+                        `<option value="${Number(i.ingredient_id)}">${escapeHTML(i.ingredient_name)} (${escapeHTML(i.unit)})</option>`
+                    ).join("");
+            } else {
+                selectEl.disabled = true;
+                selectEl.innerHTML = '<option value="">All available ingredients added</option>';
+            }
+        }
+
+        const tbody = document.getElementById("formulaIngredientsBody");
+        if (!bom.length) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="${IS_ADMIN ? 4 : 3}" class="text-center text-muted py-4">
+                        No ingredients have been added to this recipe yet.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = bom.map(item => {
+            const baseQty = Number(item.quantity_required);
+            const scaled = baseQty * currentMultiplier;
+
+            return `
+                <tr>
+                    <td><strong>${escapeHTML(item.ingredient_name)}</strong></td>
+                    <td>${formatQty(baseQty)} ${escapeHTML(item.unit)}</td>
+                    <td>
+                        <span class="scaled-qty">${formatQty(scaled)} ${escapeHTML(item.unit)}</span>
+                    </td>
+                    ${IS_ADMIN
+                        ? `<td class="text-right">
+                               <button type="button"
+                                       class="icon-action-btn del"
+                                       title="Remove Ingredient"
+                                       onclick="removeRecipeIngredient(${Number(item.recipe_ingredient_id)})">
+                                   <i class="fas fa-times"></i>
+                               </button>
+                           </td>`
+                        : ""}
+                </tr>
+            `;
+        }).join("");
+    }
+
+    // BATCH SCALER EVENTS
+    document.querySelectorAll("#scalePresets .scale-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            currentMultiplier = Number(this.dataset.mult) || 1;
+            document.getElementById("customMultiplier").value = currentMultiplier;
+            syncScalePresetButtons();
+            renderFormulaModalContent();
+        });
+    });
+
+    document.getElementById("customMultiplier").addEventListener("input", function() {
+        const val = parseInt(this.value, 10);
+        currentMultiplier = Number.isFinite(val) && val >= 1 ? val : 1;
+        syncScalePresetButtons();
+        renderFormulaModalContent();
+    });
+
+    // ADD INGREDIENT TO RECIPE
+    const addIngForm = document.getElementById("addIngredientForm");
+    if (addIngForm) {
+        addIngForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            if (!IS_ADMIN || activeFormulaRecipeId === null) return;
+
+            const ingredientId = Number(document.getElementById("formula-ingredient-select").value);
+            const qty = Number(document.getElementById("formula-qty-input").value);
+
+            if (!ingredientId || !Number.isFinite(qty) || qty <= 0) {
+                showFormulaAlert("Select an ingredient and enter a quantity greater than 0.", "danger");
+                return;
+            }
+
+            const btn = document.getElementById("addFormulaIngBtn");
+            btn.disabled = true;
+            btn.textContent = "Adding...";
+
+            try {
+                await apiRequest("/recipe-ingredients", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        recipe_id: activeFormulaRecipeId,
+                        ingredient_id: ingredientId,
+                        quantity_required: qty
+                    })
+                });
+
+                document.getElementById("formula-qty-input").value = "";
+                showFormulaAlert("Ingredient added to recipe.", "success");
+                await loadAllData();
+
+            } catch (error) {
+                showFormulaAlert(error.message, "danger");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-plus mr-1"></i> Add';
+            }
+        });
+    }
+
+    // REMOVE INGREDIENT FROM RECIPE
+    async function removeRecipeIngredient(recipeIngredientId) {
+        if (!IS_ADMIN) return;
+
+        try {
+            await apiRequest(`/recipe-ingredients/${recipeIngredientId}`, {
+                method: "DELETE"
+            });
+
+            showFormulaAlert("Ingredient removed from recipe.", "success");
+            await loadAllData();
+
+        } catch (error) {
+            showFormulaAlert(error.message, "danger");
+        }
+    }
+
+    // ADD / EDIT RECIPE MODAL
+    function openAddRecipeModal() {
+        if (!IS_ADMIN) return;
+        document.getElementById("recipeForm").reset();
+        document.getElementById("recipe-id").value = "";
+        document.getElementById("recipe-serving-size").value = 1;
+        document.getElementById("recipe-status").value = "Active";
+        document.getElementById("recipeModalTitle").textContent = "New Recipe";
+        document.getElementById("saveRecipeBtn").textContent = "Save Recipe";
+        $("#recipeModal").modal("show");
+    }
+
+    function openEditRecipeModal(recipeId) {
+        if (!IS_ADMIN) return;
+        const recipe = recipes.find(r => Number(r.recipe_id) === Number(recipeId));
+        if (!recipe) return;
+
+        document.getElementById("recipe-id").value = recipe.recipe_id;
+        document.getElementById("recipe-name").value = recipe.recipe_name || "";
+        document.getElementById("recipe-serving-size").value = recipe.serving_size || 1;
+        document.getElementById("recipe-status").value = recipe.status || "Active";
+        document.getElementById("recipe-description").value = recipe.description || "";
+
+        document.getElementById("recipeModalTitle").textContent = "Edit Recipe";
+        document.getElementById("saveRecipeBtn").textContent = "Update Recipe";
+        $("#recipeModal").modal("show");
+    }
+
+    const addRecipeBtn = document.getElementById("addRecipeBtn");
+    if (addRecipeBtn) {
+        addRecipeBtn.addEventListener("click", openAddRecipeModal);
+    }
+
+    const editFromFormulaBtn = document.getElementById("editFromFormulaBtn");
+    if (editFromFormulaBtn) {
+        editFromFormulaBtn.addEventListener("click", function() {
+            if (activeFormulaRecipeId === null) return;
+            $("#formulaModal").modal("hide");
+            setTimeout(() => openEditRecipeModal(activeFormulaRecipeId), 200);
+        });
+    }
+
+    // SAVE RECIPE
+    document.getElementById("recipeForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (!IS_ADMIN) return;
+
+        const id = document.getElementById("recipe-id").value;
+        const recipeName = document.getElementById("recipe-name").value.trim();
+        const servingSize = parseInt(document.getElementById("recipe-serving-size").value, 10);
+        const status = document.getElementById("recipe-status").value;
+        const description = document.getElementById("recipe-description").value.trim();
+
+        if (!recipeName || !Number.isFinite(servingSize) || servingSize <= 0) {
+            showMessage("Please enter a valid recipe name and serving size.", "danger");
+            return;
+        }
+
+        // Send empty string instead of null on update to satisfy PUT /recipes/{id} validation
+        const payload = {
+            recipe_name: recipeName,
+            description: description,
+            serving_size: servingSize,
+            status: status
+        };
+
+        const saveBtn = document.getElementById("saveRecipeBtn");
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
+
+        try {
+            const saved = await apiRequest(
+                id ? `/recipes/${id}` : "/recipes",
+                {
+                    method: id ? "PUT" : "POST",
+                    body: JSON.stringify(payload)
+                }
+            );
+
+            $("#recipeModal").modal("hide");
+            showMessage(
+                id ? "Recipe updated successfully." : "Recipe created successfully. Open Manage Formula to add ingredients.",
+                "success"
+            );
+
+            await loadAllData();
+
+            if (!id && saved && saved.recipe_id) {
+                openFormulaModal(saved.recipe_id);
+            }
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = id ? "Update Recipe" : "Save Recipe";
+        }
+    });
+
+    // DELETE RECIPE
+    async function deleteRecipe(recipeId) {
+        if (!IS_ADMIN) return;
+
+        const confirmed = confirm("Are you sure you want to delete this recipe?");
+        if (!confirmed) return;
+
+        try {
+            await apiRequest(`/recipes/${recipeId}`, { method: "DELETE" });
+            showMessage("Recipe deleted successfully.", "success");
+            await loadAllData();
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    // FILTER & SEARCH LISTENERS
+    document.querySelectorAll("#statusFilterGroup .filter-pill").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.querySelectorAll("#statusFilterGroup .filter-pill")
+                .forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            statusFilter = this.dataset.status;
+            renderRecipeGrid();
+        });
+    });
+
+    document.getElementById("recipeSearch").addEventListener("input", renderRecipeGrid);
+    document.getElementById("recipeSort").addEventListener("change", renderRecipeGrid);
+
+    // LOGOUT
+    document.getElementById("logoutBtn").addEventListener("click", async function() {
+        try {
+            await fetch("/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } finally {
+            window.location.href = "/login";
+        }
+    });
+
+    // INITIALIZE PAGE
+    loadAllData();
+</script>
+
+</body>
+</html>

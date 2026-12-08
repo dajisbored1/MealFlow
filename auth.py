@@ -1,5 +1,4 @@
 import os
-from datetime import datetime, timedelta, timezone
 
 from jose import jwt, JWTError
 from passlib.context import CryptContext
@@ -8,9 +7,9 @@ from fastapi import Request, HTTPException, status
 
 SECRET_KEY = os.getenv("JWT_SECRET_KEY", "mealflow-development-secret-change-this")
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
 COOKIE_NAME = "access_token"
+COOKIE_MAX_AGE = 60 * 60 * 24 * 400  # 400 days (browser maximum)
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
@@ -25,13 +24,6 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 
 def create_access_token(data: dict) -> str:
     to_encode = data.copy()
-
-    expire = datetime.now(timezone.utc) + timedelta(
-        minutes=ACCESS_TOKEN_EXPIRE_MINUTES
-    )
-
-    to_encode.update({"exp": expire})
-
     return jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)
 
 
@@ -42,7 +34,7 @@ def set_auth_cookie(response, token: str):
         httponly=True,
         secure=os.getenv("COOKIE_SECURE", "false").lower() == "true",
         samesite="lax",
-        max_age=ACCESS_TOKEN_EXPIRE_MINUTES * 60,
+        max_age=COOKIE_MAX_AGE,
         path="/"
     )
 

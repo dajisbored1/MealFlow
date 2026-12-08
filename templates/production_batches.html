@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealFlow | Production Batches</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/static/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet" href="/static/css/adminlte.min.css">
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f3;
+        }
+
+        .main-sidebar {
+            background: #213d30 !important;
+        }
+
+        .brand-link {
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+            height: auto;
+            padding: 17px 15px;
+        }
+
+        .brand-link .brand-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 600 !important;
+        }
+
+        .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+            background: #426b50;
+            box-shadow: none;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link {
+            color: #d4e0d7;
+            font-size: 13px;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link:hover {
+            background: rgba(255,255,255,.08);
+            color: white;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link p {
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .nav-sidebar .nav-header {
+            color: #a8c0ae;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: 600;
+            padding: 10px 15px;
+        }
+
+        .user-panel {
+            padding: 10px 15px;
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .user-panel .info a {
+            color: white;
+            font-size: 13px;
+        }
+
+        .content-wrapper {
+            background: #f5f6f3;
+        }
+
+        .content-header h1 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #293c30;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #858d86;
+            margin-top: 4px;
+            margin-bottom: 0;
+        }
+
+        .count-pill {
+            display: inline-block;
+            background: #e5f1e8;
+            color: #315d42;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        .btn-mealflow {
+            background: #315d42;
+            border-color: #315d42;
+            color: white;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 8px 14px;
+        }
+
+        .btn-mealflow:hover {
+            background: #244832;
+            color: white;
+        }
+
+        .btn-mealflow:disabled {
+            background: #9bb0a2;
+            border-color: #9bb0a2;
+            cursor: not-allowed;
+        }
+
+        .btn-mealflow-outline {
+            background: white;
+            border: 1px solid #d5ded7;
+            color: #304437;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 6px 12px;
+        }
+
+        .btn-mealflow-outline:hover {
+            background: #f2f5f2;
+            color: #213d30;
+            border-color: #b9c9be;
+        }
+
+        .btn-danger-soft {
+            background: #fdf2f1;
+            border: 1px solid #f2d5d2;
+            color: #b95349;
+            font-size: 12px;
+            border-radius: 5px;
+            padding: 6px 10px;
+        }
+
+        .btn-danger-soft:hover {
+            background: #fae4e2;
+            color: #9e3f36;
+        }
+
+        .logout-btn {
+            border: 1px solid #dfe5df;
+            background: white;
+            border-radius: 5px;
+            padding: 6px 13px;
+            color: #526457;
+            font-size: 12px;
+        }
+
+        .dashboard-footer {
+            color: #929a93;
+            font-size: 11px;
+            padding: 15px 0;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            font-size: 13px;
+            border-color: #dfe5df;
+        }
+
+        .form-control:focus {
+            border-color: #547b60;
+            box-shadow: 0 0 0 2px rgba(84,123,96,.10);
+        }
+
+        .modal-header {
+            background: #f7f8f5;
+        }
+
+        .modal-title {
+            color: #304437;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* PRODUCTION KPI CARDS */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 991.98px) {
+            .kpi-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .kpi-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .kpi-card {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #858d86;
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            font-weight: 700;
+            color: #293c30;
+            margin-top: 3px;
+            line-height: 1.15;
+        }
+
+        .kpi-sub {
+            font-size: 11px;
+            color: #7d8780;
+            margin-top: 3px;
+        }
+
+        .kpi-badge-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #eef5f0;
+            color: #315d42;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .kpi-badge-icon.amber {
+            background: #fff4e2;
+            color: #b4741a;
+        }
+
+        .kpi-badge-icon.emerald {
+            background: #e3f3e8;
+            color: #26593a;
+        }
+
+        /* FILTER & SEARCH BAR */
+        .batch-toolbar {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .status-filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-pill {
+            border: 1px solid #e4e8e3;
+            background: #fafbf9;
+            color: #5c6b60;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all .15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-pill:hover {
+            background: #eef4ef;
+            color: #293c30;
+        }
+
+        .filter-pill.active {
+            background: #213d30;
+            border-color: #213d30;
+            color: white;
+        }
+
+        .filter-pill .pill-count {
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: 10px;
+            background: #e5ece6;
+            color: #395041;
+        }
+
+        .filter-pill.active .pill-count {
+            background: rgba(255,255,255,.18);
+            color: white;
+        }
+
+        .toolbar-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-wrap i {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #95a098;
+            font-size: 12px;
+        }
+
+        .search-wrap input {
+            padding-left: 31px;
+            height: 34px;
+            font-size: 12px;
+            width: 220px;
+        }
+
+        .toolbar-select {
+            height: 34px;
+            font-size: 12px;
+            padding: 4px 10px;
+            width: auto;
+        }
+
+        /* PRODUCTION BATCH TABLE PANEL */
+        .batch-panel {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .batch-panel-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid #edf0eb;
+            background: #fafbf9;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .batch-panel-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #293c30;
+            margin: 0;
+        }
+
+        .batch-table {
+            margin-bottom: 0;
+        }
+
+        .batch-table thead th {
+            background: #fafbf9;
+            border-top: none;
+            border-bottom: 1px solid #edf0eb;
+            color: #858d86;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            padding: 12px 16px;
+            white-space: nowrap;
+        }
+
+        .batch-table tbody tr {
+            cursor: pointer;
+            transition: background .12s ease;
+        }
+
+        .batch-table tbody tr:hover {
+            background: #f6faf7;
+        }
+
+        .batch-table tbody td {
+            font-size: 12.5px;
+            color: #3d4d42;
+            vertical-align: middle;
+            padding: 13px 16px;
+            border-top: 1px solid #f1f3ef;
+        }
+
+        .batch-code-tag {
+            font-family: Consolas, monospace;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: #eef4ef;
+            color: #213d30;
+            padding: 3px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .recipe-cell-name {
+            font-weight: 600;
+            color: #293c30;
+            font-size: 13px;
+        }
+
+        .recipe-cell-sub {
+            font-size: 11px;
+            color: #858d86;
+        }
+
+        .yield-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f4f7f4;
+            border: 1px solid #e3eae4;
+            color: #304437;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 5px;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        .st-Completed {
+            background: #e5f1e8;
+            color: #2a533a;
+        }
+
+        .st-InProgress,
+        .st-Planned,
+        .st-Pending {
+            background: #fff3de;
+            color: #9e6514;
+        }
+
+        .st-Cancelled {
+            background: #fce8e6;
+            color: #b04b41;
+        }
+
+        .inline-status-select {
+            height: 29px;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 5px;
+            border: 1px solid #d5ded7;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* PREVIEW BOX IN CREATE MODAL */
+        .formula-preview-box {
+            background: #f7faf7;
+            border: 1px solid #e1ebe3;
+            border-radius: 6px;
+            padding: 12px 14px;
+            margin-top: 12px;
+        }
+
+        .formula-preview-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #315d42;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .preview-ing-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .preview-ing-chip {
+            font-size: 11px;
+            background: white;
+            border: 1px solid #dce5de;
+            border-radius: 4px;
+            padding: 3px 8px;
+            color: #395041;
+        }
+
+        /* BATCH INSPECTOR MODAL */
+        .inspector-banner {
+            background: linear-gradient(135deg, #213d30 0%, #315d42 100%);
+            color: white;
+            padding: 20px 24px;
+        }
+
+        .inspector-banner .close {
+            color: white;
+            opacity: .85;
+            text-shadow: none;
+        }
+
+        .inspector-code {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+            background: rgba(217,163,107,.22);
+            color: #f3cfa4;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .inspector-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 4px 0;
+        }
+
+        .inspector-meta {
+            font-size: 12px;
+            color: #d4e0d7;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .inspector-tabs {
+            background: #fafbf9;
+            border-bottom: 1px solid #edf0eb;
+            padding: 10px 24px 0 24px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .insp-tab-btn {
+            border: 1px solid transparent;
+            border-bottom: none;
+            background: transparent;
+            color: #5c6b60;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 9px 15px;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer;
+            margin-bottom: -1px;
+        }
+
+        .insp-tab-btn.active {
+            background: white;
+            color: #213d30;
+            border-color: #edf0eb;
+            border-bottom-color: white;
+        }
+
+        .inspector-body {
+            padding: 20px 24px;
+        }
+
+        .log-form-card {
+            background: #f8faf8;
+            border: 1px solid #e4ebe5;
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+
+        .log-form-title {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #547b60;
+            margin-bottom: 10px;
+        }
+
+        .sub-table-wrap {
+            border: 1px solid #edf0eb;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .sub-table-wrap table {
+            margin-bottom: 0;
+        }
+
+        .sub-table-wrap thead th {
+            background: #fafbf9;
+            border-top: none;
+            border-bottom: 1px solid #edf0eb;
+            color: #858d86;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 10px 12px;
+        }
+
+        .sub-table-wrap tbody td {
+            font-size: 12px;
+            color: #3d4d42;
+            vertical-align: middle;
+            padding: 10px 12px;
+            border-top: 1px solid #f1f3ef;
+        }
+
+        .empty-state-box {
+            padding: 56px 24px;
+            text-align: center;
+            color: #858d86;
+        }
+
+        .empty-state-box i {
+            font-size: 30px;
+            color: #86a38f;
+            margin-bottom: 12px;
+        }
+
+        .empty-state-box h4 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #304437;
+            margin-bottom: 6px;
+        }
+
+        .empty-state-box p {
+            font-size: 12.5px;
+            margin-bottom: 14px;
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed"
+      data-is-admin="{{ 'true' if user.get('role') == 'Admin' else 'false' }}">
+
+<div class="wrapper">
+
+    <!-- TOP NAVIGATION -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto align-items-center">
+
+            <li class="nav-item mr-3">
+                <span class="text-muted" style="font-size: 12px;">
+                    {{ user.get("username", "User") }}
+                </span>
+            </li>
+
+            <li class="nav-item">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt mr-1"></i>
+                    Logout
+                </button>
+            </li>
+
+        </ul>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-2">
+
+        <a href="/dashboard" class="brand-link">
+            <i class="fas fa-seedling ml-2 mr-2"
+               style="color: #d9a36b;"></i>
+            <span class="brand-text">MealFlow</span>
+        </a>
+
+        <div class="sidebar">
+
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+
+                <div class="image">
+                    <i class="fas fa-user-circle fa-2x"
+                       style="color: #d4e0d7;"></i>
+                </div>
+
+                <div class="info">
+                    <a href="#">
+                        {{ user.get("username", "User") }}
+                    </a>
+
+                    <small class="d-block" style="color: #a8c0ae;">
+                        {{ user.get("role", "Staff") }}
+                    </small>
+                </div>
+
+            </div>
+
+            <nav class="mt-2">
+
+                <ul class="nav nav-pills nav-sidebar flex-column"
+                    data-widget="treeview"
+                    role="menu">
+
+                    <li class="nav-header">MAIN MENU</li>
+
+                    <li class="nav-item">
+                        <a href="/dashboard" class="nav-link">
+                            <i class="nav-icon fas fa-th-large"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">INVENTORY</li>
+
+                    <li class="nav-item">
+                        <a href="/ingredients-page" class="nav-link">
+                            <i class="nav-icon fas fa-boxes"></i>
+                            <p>Ingredients</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/categories-page" class="nav-link">
+                            <i class="nav-icon fas fa-tags"></i>
+                            <p>Categories</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/packaging-materials-page" class="nav-link">
+                            <i class="nav-icon fas fa-box"></i>
+                            <p>Packaging Materials</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PROCUREMENT</li>
+
+                    <li class="nav-item">
+                        <a href="/suppliers-page" class="nav-link">
+                            <i class="nav-icon fas fa-truck"></i>
+                            <p>Suppliers</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/purchases-page" class="nav-link">
+                            <i class="nav-icon fas fa-shopping-cart"></i>
+                            <p>Purchases</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PRODUCTION</li>
+
+                    <li class="nav-item">
+                        <a href="/recipes-page" class="nav-link">
+                            <i class="nav-icon fas fa-utensils"></i>
+                            <p>Recipes</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="/production-batches-page" class="nav-link active">
+                            <i class="nav-icon fas fa-industry"></i>
+                            <p>Production Batches</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">ADMINISTRATION</li>
+
+                    <li class="nav-item">
+                        <a href="/user-management-page" class="nav-link">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>User Management</p>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-wrapper">
+
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                    <div>
+                        <h1 class="mb-0">
+                            Production Batches
+                            <span class="count-pill" id="batchCountPill">0 batches</span>
+                        </h1>
+                        <p class="page-subtitle">
+                            Schedule kitchen production runs, track ingredient consumption, and log packaging usage.
+                        </p>
+                    </div>
+
+                    <button class="btn btn-mealflow mt-2 mt-sm-0" id="newBatchBtn">
+                        <i class="fas fa-plus mr-1"></i>
+                        New Production Batch
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="content">
+            <div class="container-fluid">
+
+                <div id="messageArea"></div>
+
+                <!-- 4-CARD KPI STRIP -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">Total Runs</div>
+                            <div class="kpi-value" id="kpiTotalBatches">0</div>
+                            <div class="kpi-sub">All recorded batches</div>
+                        </div>
+                        <div class="kpi-badge-icon">
+                            <i class="fas fa-industry"></i>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">In Progress / Planned</div>
+                            <div class="kpi-value" id="kpiActiveBatches">0</div>
+                            <div class="kpi-sub">Awaiting completion</div>
+                        </div>
+                        <div class="kpi-badge-icon amber">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">Completed Runs</div>
+                            <div class="kpi-value" id="kpiCompletedBatches">0</div>
+                            <div class="kpi-sub">Finished kitchen batches</div>
+                        </div>
+                        <div class="kpi-badge-icon emerald">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div>
+                            <div class="kpi-label">Portions Produced</div>
+                            <div class="kpi-value" id="kpiTotalServings">0</div>
+                            <div class="kpi-sub">From completed runs</div>
+                        </div>
+                        <div class="kpi-badge-icon">
+                            <i class="fas fa-concierge-bell"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILTER & SEARCH TOOLBAR -->
+                <div class="batch-toolbar">
+                    <div class="status-filter-pills" id="statusFilterGroup">
+                        <button type="button" class="filter-pill active" data-status="All">
+                            All Runs <span class="pill-count" id="countAll">0</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-status="Active">
+                            Planned / In Progress <span class="pill-count" id="countActive">0</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-status="Completed">
+                            Completed <span class="pill-count" id="countCompleted">0</span>
+                        </button>
+                        <button type="button" class="filter-pill" data-status="Cancelled">
+                            Cancelled <span class="pill-count" id="countCancelled">0</span>
+                        </button>
+                    </div>
+
+                    <div class="toolbar-controls">
+                        <div class="search-wrap">
+                            <i class="fas fa-search"></i>
+                            <input type="text"
+                                   class="form-control"
+                                   id="batchSearch"
+                                   placeholder="Search batch #, recipe, date...">
+                        </div>
+
+                        <select id="recipeFilter" class="form-control toolbar-select" aria-label="Filter by recipe">
+                            <option value="All">All Recipes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- PRODUCTION LEDGER TABLE -->
+                <div class="batch-panel">
+                    <div class="batch-panel-header">
+                        <h3 class="batch-panel-title">
+                            <i class="fas fa-clipboard-list mr-2" style="color: #547b60;"></i>
+                            Kitchen Production Log
+                        </h3>
+                        <span class="text-muted" style="font-size: 11.5px;" id="tableResultCount">
+                            Loading batches...
+                        </span>
+                    </div>
+
+                    <div id="batchTableContainer">
+                        <div class="empty-state-box">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <h4>Loading production batches...</h4>
+                            <p class="mb-0">Fetching kitchen run history and recipe formulas.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="main-footer dashboard-footer">
+        <strong>MealFlow</strong> - Meal Production and Inventory Management System
+
+        <div class="float-right d-none d-sm-inline">
+            Version 1.0
+        </div>
+    </footer>
+
+</div>
+
+<!-- NEW PRODUCTION BATCH MODAL -->
+<div class="modal fade" id="newBatchModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Start New Production Batch</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+
+            <form id="newBatchForm">
+                <div class="modal-body">
+
+                    <div class="form-group">
+                        <label for="batch-recipe">Recipe</label>
+                        <select class="form-control" id="batch-recipe" required>
+                            <option value="">Select an active recipe...</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="batch-quantity">Batch Multiplier / Units</label>
+                            <input type="number"
+                                   class="form-control"
+                                   id="batch-quantity"
+                                   min="1"
+                                   step="1"
+                                   value="1"
+                                   required>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="batch-status">Initial Status</label>
+                            <select class="form-control" id="batch-status" required>
+                                <option value="Planned">Planned</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label for="batch-prod-date">Production Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   id="batch-prod-date"
+                                   required>
+                        </div>
+
+                        <div class="form-group col-md-6">
+                            <label for="batch-exp-date">Best Before / Expiry</label>
+                            <input type="date"
+                                   class="form-control"
+                                   id="batch-exp-date">
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-0">
+                        <label for="batch-notes">Kitchen Notes (Optional)</label>
+                        <textarea class="form-control"
+                                  id="batch-notes"
+                                  rows="2"
+                                  placeholder="Shift details, prep notes, or target meal prep plan"></textarea>
+                    </div>
+
+                    <!-- LIVE RECIPE REQUIREMENT PREVIEW -->
+                    <div class="formula-preview-box d-none" id="batchFormulaPreview">
+                        <div class="formula-preview-title">
+                            <span>Formula Requirements</span>
+                            <span id="previewYieldLabel">0 portions</span>
+                        </div>
+                        <div class="preview-ing-list" id="previewIngList"></div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn btn-mealflow btn-sm" id="saveBatchBtn">
+                        Create Batch
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<!-- BATCH INSPECTOR MODAL (CONSUMPTION & PACKAGING) -->
+<div class="modal fade" id="inspectorModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content" style="border: none; overflow: hidden;">
+
+            <div class="inspector-banner">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span>&times;</span>
+                </button>
+                <span class="inspector-code" id="inspCode">BATCH-001</span>
+                <h4 class="inspector-title" id="inspRecipeName">Recipe Name</h4>
+                <div class="inspector-meta" id="inspMeta"></div>
+            </div>
+
+            <div class="inspector-tabs">
+                <button type="button" class="insp-tab-btn active" data-tab="ingredients">
+                    <i class="fas fa-carrot mr-1"></i> Ingredient Consumption
+                </button>
+                <button type="button" class="insp-tab-btn" data-tab="packaging">
+                    <i class="fas fa-box-open mr-1"></i> Packaging Usage
+                </button>
+            </div>
+
+            <div class="inspector-body">
+                <div id="inspectorAlertArea"></div>
+
+                <!-- TAB 1: INGREDIENT CONSUMPTION -->
+                <div id="inspTabIngredients">
+                    <div class="log-form-card">
+                        <div class="log-form-title">
+                            <i class="fas fa-plus-circle mr-1"></i> Log Ingredient Stock Lot Used
+                        </div>
+                        <form id="logIngredientForm" class="form-row align-items-end">
+                            <div class="form-group col-md-6 mb-2 mb-md-0">
+                                <label class="small text-muted mb-1" for="log-lot-select">Available Stock Lot</label>
+                                <select class="form-control form-control-sm" id="log-lot-select" required>
+                                    <option value="">Select ingredient lot...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-3 mb-2 mb-md-0">
+                                <label class="small text-muted mb-1" for="log-ing-qty">Quantity Used</label>
+                                <input type="number"
+                                       class="form-control form-control-sm"
+                                       id="log-ing-qty"
+                                       min="0.01"
+                                       step="0.01"
+                                       placeholder="0.00"
+                                       required>
+                            </div>
+
+                            <div class="form-group col-md-3 mb-0">
+                                <button type="submit" class="btn btn-mealflow btn-block btn-sm" id="logIngBtn">
+                                    <i class="fas fa-check mr-1"></i> Record
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="sub-table-wrap">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Ingredient</th>
+                                        <th>Lot Code</th>
+                                        <th>Quantity Used</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inspIngredientsBody">
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted py-3">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PACKAGING USAGE -->
+                <div id="inspTabPackaging" class="d-none">
+                    <div class="log-form-card">
+                        <div class="log-form-title">
+                            <i class="fas fa-plus-circle mr-1"></i> Log Packaging Material Used
+                        </div>
+                        <form id="logPackagingForm" class="form-row align-items-end">
+                            <div class="form-group col-md-6 mb-2 mb-md-0">
+                                <label class="small text-muted mb-1" for="log-pkg-select">Packaging Material</label>
+                                <select class="form-control form-control-sm" id="log-pkg-select" required>
+                                    <option value="">Select packaging...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-3 mb-2 mb-md-0">
+                                <label class="small text-muted mb-1" for="log-pkg-qty">Quantity Used</label>
+                                <input type="number"
+                                       class="form-control form-control-sm"
+                                       id="log-pkg-qty"
+                                       min="1"
+                                       step="1"
+                                       placeholder="0"
+                                       required>
+                            </div>
+
+                            <div class="form-group col-md-3 mb-0">
+                                <button type="submit" class="btn btn-mealflow btn-block btn-sm" id="logPkgBtn">
+                                    <i class="fas fa-check mr-1"></i> Record
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="sub-table-wrap">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Packaging Material</th>
+                                        <th>Quantity Used</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inspPackagingBody">
+                                    <tr>
+                                        <td colspan="2" class="text-center text-muted py-3">Loading...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer bg-light">
+                <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">
+                    Close
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT FILES -->
+<script src="/static/plugins/jquery/jquery.min.js"></script>
+<script src="/static/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/adminlte.min.js"></script>
+
+<script>
+    const IS_ADMIN = document.body.dataset.isAdmin === "true";
+
+    let batches = [];
+    let recipes = [];
+    let ingredients = [];
+    let packagingMaterials = [];
+    let purchaseItems = [];
+    let batchIngredients = [];
+    let batchPackaging = [];
+    let recipeBomMap = {};
+
+    let activeStatusFilter = "All";
+    let inspectedBatchId = null;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(character) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[character];
+        });
+    }
+
+    function formatBatchCode(batch) {
+        if (batch && batch.batch_code) return batch.batch_code;
+        return "BATCH-" + String(batch.batch_id).padStart(3, "0");
+    }
+
+    function formatDate(dateVal) {
+        if (!dateVal || dateVal === "0000-00-00") return "Not set";
+        return String(dateVal);
+    }
+
+    function getBatchMultiplier(batch) {
+        return Number(
+            batch.quantity_produced ??
+            batch.batches_produced ??
+            batch.batch_size ??
+            1
+        );
+    }
+
+    function getRecipe(recipeId) {
+        return recipes.find(r => Number(r.recipe_id) === Number(recipeId)) || null;
+    }
+
+    function getIngredient(ingredientId) {
+        return ingredients.find(i => Number(i.ingredient_id) === Number(ingredientId)) || {
+            ingredient_name: `Ingredient #${ingredientId}`,
+            unit: ""
+        };
+    }
+
+    function getPackaging(pkgId) {
+        return packagingMaterials.find(
+            p => Number(p.packaging_id ?? p.material_id) === Number(pkgId)
+        ) || {
+            material_name: `Packaging #${pkgId}`,
+            unit: "pcs"
+        };
+    }
+
+    function normalizeStatusGroup(status) {
+        const s = String(status || "Planned").toLowerCase();
+        if (s === "completed") return "Completed";
+        if (s === "cancelled") return "Cancelled";
+        return "Active"; // Planned, In Progress, Pending
+    }
+
+    function getStatusBadgeClass(status) {
+        const s = String(status || "Planned").toLowerCase();
+        if (s === "completed") return "st-Completed";
+        if (s === "cancelled") return "st-Cancelled";
+        return "st-InProgress";
+    }
+
+    function showMessage(message, type) {
+        document.getElementById("messageArea").innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                ${escapeHTML(message)}
+                <button type="button" class="close" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        `;
+    }
+
+    function showInspectorAlert(message, type) {
+        document.getElementById("inspectorAlertArea").innerHTML = `
+            <div class="alert alert-${type} alert-dismissible fade show py-2" style="font-size: 12px;" role="alert">
+                ${escapeHTML(message)}
+                <button type="button" class="close py-2" data-dismiss="alert">
+                    <span>&times;</span>
+                </button>
+            </div>
+        `;
+    }
+
+    async function apiRequest(url, options = {}) {
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            ...options,
+            headers: {
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...(options.headers || {})
+            }
+        });
+
+        let result = {};
+
+        try {
+            result = await response.json();
+        } catch (error) {
+            result = {};
+        }
+
+        if (response.status === 401) {
+            window.location.href = "/login";
+            throw new Error("Your session has expired. Please log in again.");
+        }
+
+        if (!response.ok) {
+            throw new Error(result.detail || "Something went wrong.");
+        }
+
+        return result;
+    }
+
+    async function loadAllData() {
+        try {
+            const [
+                batchData,
+                recipeData,
+                ingredientData,
+                packagingData,
+                lotData,
+                batchIngData,
+                batchPkgData
+            ] = await Promise.all([
+                apiRequest("/production-batches"),
+                apiRequest("/recipes"),
+                apiRequest("/ingredients"),
+                apiRequest("/packaging-materials").catch(() => []),
+                apiRequest("/purchase-items").catch(() => []),
+                apiRequest("/batch-ingredients").catch(() => []),
+                apiRequest("/batch-packaging").catch(() => [])
+            ]);
+
+            batches = batchData;
+            recipes = recipeData;
+            ingredients = ingredientData;
+            packagingMaterials = packagingData;
+            purchaseItems = lotData;
+            batchIngredients = batchIngData;
+            batchPackaging = batchPkgData;
+
+            // Load recipe formulas for live preview
+            const bomEntries = await Promise.all(
+                recipes.map(async r => {
+                    try {
+                        const items = await apiRequest(`/recipes/${r.recipe_id}/ingredients`);
+                        return [r.recipe_id, items];
+                    } catch (err) {
+                        return [r.recipe_id, []];
+                    }
+                })
+            );
+            recipeBomMap = {};
+            bomEntries.forEach(([id, items]) => {
+                recipeBomMap[id] = items;
+            });
+
+            populateDropdowns();
+            updateKpisAndCounts();
+            renderBatchTable();
+
+            if (inspectedBatchId !== null && $("#inspectorModal").hasClass("show")) {
+                renderInspectorContent();
+            }
+
+        } catch (error) {
+            console.error(error);
+            showMessage(error.message, "danger");
+        }
+    }
+
+    function populateDropdowns() {
+        // Recipe filter dropdown
+        const recipeFilter = document.getElementById("recipeFilter");
+        const currentFilter = recipeFilter.value || "All";
+        recipeFilter.innerHTML = '<option value="All">All Recipes</option>' +
+            recipes.map(r =>
+                `<option value="${Number(r.recipe_id)}">${escapeHTML(r.recipe_name)}</option>`
+            ).join("");
+        recipeFilter.value = currentFilter;
+
+        // New batch recipe select (Active recipes first)
+        const batchRecipeSelect = document.getElementById("batch-recipe");
+        const activeRecipes = recipes.filter(r => r.status === "Active");
+        const listToUse = activeRecipes.length ? activeRecipes : recipes;
+
+        batchRecipeSelect.innerHTML = '<option value="">Select an active recipe...</option>' +
+            listToUse.map(r =>
+                `<option value="${Number(r.recipe_id)}">${escapeHTML(r.recipe_name)} (${Number(r.serving_size)} servings/batch)</option>`
+            ).join("");
+
+        // Available stock lots for consumption logging
+        const lotSelect = document.getElementById("log-lot-select");
+        const availableLots = purchaseItems.filter(item => Number(item.quantity_remaining) > 0);
+        lotSelect.innerHTML = '<option value="">Select ingredient lot...</option>' +
+            availableLots.map(lot => {
+                const ing = getIngredient(lot.ingredient_id);
+                const code = lot.lot_code ? ` [${lot.lot_code}]` : "";
+                return `<option value="${Number(lot.purchase_item_id)}">${escapeHTML(ing.ingredient_name)}${escapeHTML(code)} — ${Number(lot.quantity_remaining).toFixed(2)} ${escapeHTML(ing.unit)} left</option>`;
+            }).join("");
+
+        // Packaging materials select
+        const pkgSelect = document.getElementById("log-pkg-select");
+        pkgSelect.innerHTML = '<option value="">Select packaging...</option>' +
+            packagingMaterials.map(p => {
+                const id = Number(p.packaging_id ?? p.material_id);
+                const name = p.material_name ?? p.packaging_name ?? `Material #${id}`;
+                const stock = p.quantity_in_stock ?? p.stock_quantity ?? 0;
+                const unit = p.unit ?? "pcs";
+                return `<option value="${id}">${escapeHTML(name)} (${Number(stock)} ${escapeHTML(unit)} in stock)</option>`;
+            }).join("");
+    }
+
+    function updateKpisAndCounts() {
+        const activeCount = batches.filter(b => normalizeStatusGroup(b.status) === "Active").length;
+        const completedBatches = batches.filter(b => normalizeStatusGroup(b.status) === "Completed");
+        const cancelledCount = batches.filter(b => normalizeStatusGroup(b.status) === "Cancelled").length;
+
+        const totalServings = completedBatches.reduce((sum, b) => {
+            const recipe = getRecipe(b.recipe_id);
+            const servingSize = recipe ? Number(recipe.serving_size) : 1;
+            return sum + (getBatchMultiplier(b) * servingSize);
+        }, 0);
+
+        document.getElementById("batchCountPill").textContent =
+            `${batches.length} ${batches.length === 1 ? "batch" : "batches"}`;
+
+        document.getElementById("kpiTotalBatches").textContent = batches.length;
+        document.getElementById("kpiActiveBatches").textContent = activeCount;
+        document.getElementById("kpiCompletedBatches").textContent = completedBatches.length;
+        document.getElementById("kpiTotalServings").textContent = totalServings.toLocaleString();
+
+        document.getElementById("countAll").textContent = batches.length;
+        document.getElementById("countActive").textContent = activeCount;
+        document.getElementById("countCompleted").textContent = completedBatches.length;
+        document.getElementById("countCancelled").textContent = cancelledCount;
+    }
+
+    function getFilteredBatches() {
+        const query = document.getElementById("batchSearch").value.trim().toLowerCase();
+        const recipeIdFilter = document.getElementById("recipeFilter").value;
+
+        return batches
+            .filter(batch => {
+                if (activeStatusFilter !== "All" && normalizeStatusGroup(batch.status) !== activeStatusFilter) {
+                    return false;
+                }
+                if (recipeIdFilter !== "All" && Number(batch.recipe_id) !== Number(recipeIdFilter)) {
+                    return false;
+                }
+                if (!query) return true;
+
+                const recipe = getRecipe(batch.recipe_id);
+                const haystack = [
+                    formatBatchCode(batch),
+                    batch.batch_id,
+                    recipe ? recipe.recipe_name : "",
+                    batch.production_date,
+                    batch.status,
+                    batch.notes || ""
+                ].join(" ").toLowerCase();
+
+                return haystack.includes(query);
+            })
+            .sort((a, b) => Number(b.batch_id) - Number(a.batch_id));
+    }
+
+    function renderBatchTable() {
+        const container = document.getElementById("batchTableContainer");
+        const countLabel = document.getElementById("tableResultCount");
+        const filtered = getFilteredBatches();
+
+        countLabel.textContent = `Showing ${filtered.length} of ${batches.length} runs`;
+
+        if (!filtered.length) {
+            container.innerHTML = `
+                <div class="empty-state-box">
+                    <i class="fas fa-industry"></i>
+                    <h4>${batches.length ? "No Matching Production Runs" : "No Production Batches Yet"}</h4>
+                    <p>
+                        ${batches.length
+                            ? "Try adjusting your status filter, recipe filter, or search term."
+                            : "Start your first kitchen production run to track meals produced and inventory used."}
+                    </p>
+                    ${!batches.length
+                        ? `<button class="btn btn-mealflow" onclick="openNewBatchModal()">
+                               <i class="fas fa-plus mr-1"></i> Start First Batch
+                           </button>`
+                        : ""}
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = `
+            <div class="table-responsive">
+                <table class="table batch-table">
+                    <thead>
+                        <tr>
+                            <th>Batch #</th>
+                            <th>Recipe</th>
+                            <th>Output Yield</th>
+                            <th>Production Date</th>
+                            <th>Best Before</th>
+                            <th>Status</th>
+                            <th class="text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filtered.map(batch => {
+                            const id = Number(batch.batch_id);
+                            const recipe = getRecipe(batch.recipe_id);
+                            const recipeName = recipe ? recipe.recipe_name : `Recipe #${batch.recipe_id}`;
+                            const mult = getBatchMultiplier(batch);
+                            const totalPortions = mult * (recipe ? Number(recipe.serving_size) : 1);
+
+                            return `
+                                <tr onclick="openInspectorModal(${id})">
+                                    <td>
+                                        <span class="batch-code-tag">${escapeHTML(formatBatchCode(batch))}</span>
+                                    </td>
+                                    <td>
+                                        <div class="recipe-cell-name">${escapeHTML(recipeName)}</div>
+                                        <div class="recipe-cell-sub">${escapeHTML(batch.notes || `${mult}x batch multiplier`)}</div>
+                                    </td>
+                                    <td>
+                                        <span class="yield-pill">
+                                            <i class="fas fa-concierge-bell" style="color: #d9a36b;"></i>
+                                            ${totalPortions} ${totalPortions === 1 ? "portion" : "portions"}
+                                        </span>
+                                    </td>
+                                    <td>${escapeHTML(formatDate(batch.production_date))}</td>
+                                    <td>${escapeHTML(formatDate(batch.expiration_date))}</td>
+                                    <td onclick="event.stopPropagation()">
+                                        <select class="inline-status-select ${getStatusBadgeClass(batch.status)}"
+                                                aria-label="Update batch status"
+                                                onchange="updateBatchStatus(${id}, this.value)">
+                                            <option value="Planned" ${batch.status === "Planned" ? "selected" : ""}>Planned</option>
+                                            <option value="In Progress" ${batch.status === "In Progress" ? "selected" : ""}>In Progress</option>
+                                            <option value="Completed" ${batch.status === "Completed" ? "selected" : ""}>Completed</option>
+                                            <option value="Cancelled" ${batch.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
+                                        </select>
+                                    </td>
+                                    <td class="text-right" onclick="event.stopPropagation()">
+                                        <button type="button"
+                                                class="btn btn-mealflow-outline btn-sm mr-1"
+                                                onclick="openInspectorModal(${id})">
+                                            <i class="fas fa-clipboard-check mr-1" style="color:#547b60;"></i> Details
+                                        </button>
+                                        ${IS_ADMIN
+                                            ? `<button type="button"
+                                                       class="btn btn-danger-soft btn-sm"
+                                                       title="Delete Batch"
+                                                       onclick="deleteBatch(${id})">
+                                                   <i class="fas fa-trash"></i>
+                                               </button>`
+                                            : ""}
+                                    </td>
+                                </tr>
+                            `;
+                        }).join("")}
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    // LIVE FORMULA PREVIEW IN NEW BATCH MODAL
+    function updateBatchPreview() {
+        const recipeId = Number(document.getElementById("batch-recipe").value);
+        const mult = Math.max(1, parseInt(document.getElementById("batch-quantity").value, 10) || 1);
+        const previewBox = document.getElementById("batchFormulaPreview");
+
+        if (!recipeId) {
+            previewBox.classList.add("d-none");
+            return;
+        }
+
+        const recipe = getRecipe(recipeId);
+        const bom = recipeBomMap[recipeId] || [];
+        const totalYield = (recipe ? Number(recipe.serving_size) : 1) * mult;
+
+        document.getElementById("previewYieldLabel").textContent =
+            `${totalYield} total ${totalYield === 1 ? "portion" : "portions"}`;
+
+        const listEl = document.getElementById("previewIngList");
+        if (!bom.length) {
+            listEl.innerHTML = `<span class="text-muted" style="font-size: 11.5px;">No formula ingredients linked to this recipe yet.</span>`;
+        } else {
+            listEl.innerHTML = bom.map(item => {
+                const req = (Number(item.quantity_required) * mult).toFixed(2);
+                return `<span class="preview-ing-chip"><strong>${escapeHTML(item.ingredient_name)}</strong>: ${req} ${escapeHTML(item.unit)}</span>`;
+            }).join("");
+        }
+
+        previewBox.classList.remove("d-none");
+    }
+
+    document.getElementById("batch-recipe").addEventListener("change", updateBatchPreview);
+    document.getElementById("batch-quantity").addEventListener("input", updateBatchPreview);
+
+    // OPEN NEW BATCH MODAL
+    function openNewBatchModal() {
+        document.getElementById("newBatchForm").reset();
+        document.getElementById("batch-quantity").value = 1;
+        document.getElementById("batch-status").value = "Planned";
+        document.getElementById("batch-prod-date").value = new Date().toISOString().split("T")[0];
+        document.getElementById("batchFormulaPreview").classList.add("d-none");
+        $("#newBatchModal").modal("show");
+    }
+
+    document.getElementById("newBatchBtn").addEventListener("click", openNewBatchModal);
+
+    // CREATE BATCH
+    document.getElementById("newBatchForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const recipeId = Number(document.getElementById("batch-recipe").value);
+        const quantityProduced = parseInt(document.getElementById("batch-quantity").value, 10);
+        const status = document.getElementById("batch-status").value;
+        const productionDate = document.getElementById("batch-prod-date").value;
+        const expirationDate = document.getElementById("batch-exp-date").value || null;
+        const notes = document.getElementById("batch-notes").value.trim() || null;
+
+        if (!recipeId || !Number.isFinite(quantityProduced) || quantityProduced <= 0) {
+            showMessage("Please select a recipe and enter a valid batch multiplier.", "danger");
+            return;
+        }
+
+        const btn = document.getElementById("saveBatchBtn");
+        btn.disabled = true;
+        btn.textContent = "Creating...";
+
+        try {
+            const created = await apiRequest("/production-batches", {
+                method: "POST",
+                body: JSON.stringify({
+                    recipe_id: recipeId,
+                    quantity_produced: quantityProduced,
+                    batches_produced: quantityProduced,
+                    production_date: productionDate,
+                    expiration_date: expirationDate,
+                    status: status,
+                    notes: notes
+                })
+            });
+
+            $("#newBatchModal").modal("hide");
+            showMessage("Production batch created successfully.", "success");
+            await loadAllData();
+
+            if (created && created.batch_id) {
+                openInspectorModal(created.batch_id);
+            }
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Create Batch";
+        }
+    });
+
+    // UPDATE BATCH STATUS
+    async function updateBatchStatus(batchId, newStatus) {
+        try {
+            await apiRequest(`/production-batches/${batchId}`, {
+                method: "PUT",
+                body: JSON.stringify({ status: newStatus })
+            });
+
+            showMessage(`Batch #${batchId} updated to ${newStatus}.`, "success");
+            await loadAllData();
+
+        } catch (error) {
+            showMessage(error.message, "danger");
+            renderBatchTable();
+        }
+    }
+
+    // DELETE BATCH
+    async function deleteBatch(batchId) {
+        if (!IS_ADMIN) return;
+
+        const confirmed = confirm(`Are you sure you want to delete Batch #${batchId}?`);
+        if (!confirmed) return;
+
+        try {
+            await apiRequest(`/production-batches/${batchId}`, { method: "DELETE" });
+            showMessage("Production batch deleted successfully.", "success");
+            await loadAllData();
+        } catch (error) {
+            showMessage(error.message, "danger");
+        }
+    }
+
+    // INSPECTOR MODAL
+    function openInspectorModal(batchId) {
+        inspectedBatchId = Number(batchId);
+        document.getElementById("inspectorAlertArea").innerHTML = "";
+        switchInspectorTab("ingredients");
+        renderInspectorContent();
+        $("#inspectorModal").modal("show");
+    }
+
+    function switchInspectorTab(tabName) {
+        document.querySelectorAll(".insp-tab-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        document.getElementById("inspTabIngredients").classList.toggle("d-none", tabName !== "ingredients");
+        document.getElementById("inspTabPackaging").classList.toggle("d-none", tabName !== "packaging");
+    }
+
+    document.querySelectorAll(".insp-tab-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            switchInspectorTab(this.dataset.tab);
+        });
+    });
+
+    function renderInspectorContent() {
+        const batch = batches.find(b => Number(b.batch_id) === Number(inspectedBatchId));
+        if (!batch) return;
+
+        const recipe = getRecipe(batch.recipe_id);
+        const recipeName = recipe ? recipe.recipe_name : `Recipe #${batch.recipe_id}`;
+        const mult = getBatchMultiplier(batch);
+        const totalPortions = mult * (recipe ? Number(recipe.serving_size) : 1);
+
+        document.getElementById("inspCode").textContent =
+            `${formatBatchCode(batch)} • ${batch.status}`;
+        document.getElementById("inspRecipeName").textContent = recipeName;
+        document.getElementById("inspMeta").innerHTML = `
+            <span><i class="fas fa-concierge-bell mr-1"></i>Yield: ${totalPortions} portions (${mult}x)</span>
+            <span><i class="far fa-calendar-alt mr-1"></i>Produced: ${escapeHTML(formatDate(batch.production_date))}</span>
+            <span><i class="far fa-clock mr-1"></i>Best Before: ${escapeHTML(formatDate(batch.expiration_date))}</span>
+        `;
+
+        // Render Ingredient Consumption rows
+        const usedIngs = batchIngredients.filter(item => Number(item.batch_id) === Number(batch.batch_id));
+        const ingBody = document.getElementById("inspIngredientsBody");
+
+        if (!usedIngs.length) {
+            ingBody.innerHTML = `
+                <tr>
+                    <td colspan="3" class="text-center text-muted py-4">
+                        No ingredient stock lots logged for this batch yet.
+                    </td>
+                </tr>
+            `;
+        } else {
+            ingBody.innerHTML = usedIngs.map(item => {
+                const lot = purchaseItems.find(l => Number(l.purchase_item_id) === Number(item.purchase_item_id));
+                const ingId = item.ingredient_id ?? (lot ? lot.ingredient_id : null);
+                const ing = getIngredient(ingId);
+                const lotCode = item.lot_code ?? (lot ? lot.lot_code : "-");
+
+                return `
+                    <tr>
+                        <td><strong>${escapeHTML(ing.ingredient_name)}</strong></td>
+                        <td><span class="batch-code-tag">${escapeHTML(lotCode || "-")}</span></td>
+                        <td>${Number(item.quantity_used).toFixed(2)} ${escapeHTML(ing.unit)}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // Render Packaging Usage rows
+        const usedPkgs = batchPackaging.filter(item => Number(item.batch_id) === Number(batch.batch_id));
+        const pkgBody = document.getElementById("inspPackagingBody");
+
+        if (!usedPkgs.length) {
+            pkgBody.innerHTML = `
+                <tr>
+                    <td colspan="2" class="text-center text-muted py-4">
+                        No packaging materials logged for this batch yet.
+                    </td>
+                </tr>
+            `;
+        } else {
+            pkgBody.innerHTML = usedPkgs.map(item => {
+                const pkgId = item.packaging_id ?? item.material_id;
+                const pkg = getPackaging(pkgId);
+                const name = pkg.material_name ?? pkg.packaging_name ?? `Material #${pkgId}`;
+                const unit = pkg.unit ?? "pcs";
+
+                return `
+                    <tr>
+                        <td><strong>${escapeHTML(name)}</strong></td>
+                        <td>${Number(item.quantity_used)} ${escapeHTML(unit)}</td>
+                    </tr>
+                `;
+            }).join("");
+        }
+    }
+
+    // LOG INGREDIENT CONSUMPTION
+    document.getElementById("logIngredientForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (inspectedBatchId === null) return;
+
+        const purchaseItemId = Number(document.getElementById("log-lot-select").value);
+        const qtyUsed = Number(document.getElementById("log-ing-qty").value);
+
+        if (!purchaseItemId || !Number.isFinite(qtyUsed) || qtyUsed <= 0) {
+            showInspectorAlert("Select a stock lot and enter a valid quantity.", "danger");
+            return;
+        }
+
+        const btn = document.getElementById("logIngBtn");
+        btn.disabled = true;
+
+        try {
+            await apiRequest("/batch-ingredients", {
+                method: "POST",
+                body: JSON.stringify({
+                    batch_id: inspectedBatchId,
+                    purchase_item_id: purchaseItemId,
+                    quantity_used: qtyUsed
+                })
+            });
+
+            document.getElementById("log-ing-qty").value = "";
+            showInspectorAlert("Ingredient consumption recorded.", "success");
+            await loadAllData();
+
+        } catch (error) {
+            showInspectorAlert(error.message, "danger");
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    // LOG PACKAGING USAGE
+    document.getElementById("logPackagingForm").addEventListener("submit", async function(event) {
+        event.preventDefault();
+        if (inspectedBatchId === null) return;
+
+        const packagingId = Number(document.getElementById("log-pkg-select").value);
+        const qtyUsed = Number(document.getElementById("log-pkg-qty").value);
+
+        if (!packagingId || !Number.isFinite(qtyUsed) || qtyUsed <= 0) {
+            showInspectorAlert("Select a packaging material and enter a valid quantity.", "danger");
+            return;
+        }
+
+        const btn = document.getElementById("logPkgBtn");
+        btn.disabled = true;
+
+        try {
+            await apiRequest("/batch-packaging", {
+                method: "POST",
+                body: JSON.stringify({
+                    batch_id: inspectedBatchId,
+                    packaging_id: packagingId,
+                    material_id: packagingId,
+                    quantity_used: qtyUsed
+                })
+            });
+
+            document.getElementById("log-pkg-qty").value = "";
+            showInspectorAlert("Packaging usage recorded.", "success");
+            await loadAllData();
+
+        } catch (error) {
+            showInspectorAlert(error.message, "danger");
+        } finally {
+            btn.disabled = false;
+        }
+    });
+
+    // FILTER & SEARCH LISTENERS
+    document.querySelectorAll("#statusFilterGroup .filter-pill").forEach(btn => {
+        btn.addEventListener("click", function() {
+            document.querySelectorAll("#statusFilterGroup .filter-pill")
+                .forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            activeStatusFilter = this.dataset.status;
+            renderBatchTable();
+        });
+    });
+
+    document.getElementById("batchSearch").addEventListener("input", renderBatchTable);
+    document.getElementById("recipeFilter").addEventListener("change", renderBatchTable);
+
+    // LOGOUT
+    document.getElementById("logoutBtn").addEventListener("click", async function() {
+        try {
+            await fetch("/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } finally {
+            window.location.href = "/login";
+        }
+    });
+
+    // INITIALIZE PAGE
+    loadAllData();
+</script>
+
+</body>
+</html>
