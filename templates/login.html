@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealFlow | Sign In</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="/static/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE CSS -->
+    <link rel="stylesheet"
+          href="/static/css/adminlte.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #F5F6F1;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #26352C;
+        }
+
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #FFFFFF;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 18px 55px rgba(28, 54, 39, 0.10);
+        }
+
+        /* LEFT BRANDING PANEL */
+
+        .brand-panel {
+            background: #173F32;
+            color: white;
+            padding: 55px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 50%;
+            right: -180px;
+            top: 100px;
+        }
+
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.035);
+            border-radius: 50%;
+            left: -130px;
+            bottom: -120px;
+        }
+
+        .brand-content,
+        .brand-header,
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            background: #D99554;
+            color: #173F32;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+
+        .brand-name {
+            font-size: 25px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-content {
+            margin: 55px 0;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            color: #E8BD90;
+            background: rgba(255,255,255,0.09);
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+        }
+
+        .brand-content h1 {
+            font-size: 39px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .brand-content p {
+            color: #C2D5C9;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 370px;
+        }
+
+        .feature-list {
+            margin-top: 35px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 18px;
+            color: #E2EDE5;
+            font-size: 13px;
+        }
+
+        .feature-item i {
+            color: #E8BD90;
+            width: 18px;
+        }
+
+        .brand-footer {
+            color: #AFC6B7;
+            font-size: 11px;
+        }
+
+        /* RIGHT LOGIN PANEL */
+
+        .form-panel {
+            padding: 65px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-heading {
+            margin-bottom: 35px;
+        }
+
+        .form-heading .welcome {
+            color: #C3844A;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .form-heading h2 {
+            font-size: 30px;
+            color: #20382B;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            font-size: 13px;
+            color: #858D86;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #374B3D;
+            margin-bottom: 9px;
+        }
+
+        .custom-input {
+            height: 50px;
+            border: 1px solid #E2E8E1;
+            border-radius: 9px;
+            background: #FBFCFA;
+            padding: 10px 15px;
+            font-size: 13px;
+            box-shadow: none !important;
+        }
+
+        .custom-input:focus {
+            border-color: #547F65;
+            background: #FFFFFF;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 45px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #89938B;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        .sign-in-btn {
+            height: 51px;
+            width: 100%;
+            border: none;
+            border-radius: 9px;
+            background: #244D39;
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            transition: 0.2s ease;
+            margin-top: 12px;
+        }
+
+        .sign-in-btn:hover {
+            background: #173F32;
+            color: white;
+            box-shadow: 0 7px 18px rgba(36,77,57,0.2);
+        }
+
+        .sign-in-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            display: none;
+            font-size: 12px;
+            padding: 11px 13px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .form-message.error {
+            display: block;
+            color: #A33D3D;
+            background: #FFF0EF;
+        }
+
+        .form-message.success {
+            display: block;
+            color: #24613D;
+            background: #EAF6EE;
+        }
+
+        .security-note {
+            margin-top: 30px;
+            text-align: center;
+            color: #929B93;
+            font-size: 11px;
+        }
+
+        .security-note i {
+            color: #548063;
+            margin-right: 5px;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 45px;
+            font-size: 11px;
+            color: #A0A7A0;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 470px;
+            }
+
+            .brand-panel {
+                padding: 30px;
+                min-height: 300px;
+            }
+
+            .brand-content {
+                margin: 35px 0;
+            }
+
+            .brand-content h1 {
+                font-size: 29px;
+            }
+
+            .feature-list {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-wrapper">
+
+    <div class="login-container">
+
+        <!-- LEFT BRANDING SECTION -->
+
+        <div class="brand-panel">
+
+            <div class="brand-header">
+
+                <div class="brand-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+
+                <div class="brand-name">
+                    MealFlow
+                </div>
+
+            </div>
+
+            <div class="brand-content">
+
+                <span class="brand-tag">
+                    MEAL PRODUCTION MANAGEMENT
+                </span>
+
+                <h1>
+                    Smarter inventory.
+                    Better production.
+                </h1>
+
+                <p>
+                    Manage your ingredients, recipes, suppliers,
+                    and production operations in one organized
+                    platform.
+                </p>
+
+                <div class="feature-list">
+
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        Organized ingredient inventory
+                    </div>
+
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        Efficient meal production tracking
+                    </div>
+
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        Simplified supply management
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="brand-footer">
+                © 2026 MealFlow Management System
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT LOGIN SECTION -->
+
+        <div class="form-panel">
+
+            <div class="form-heading">
+
+                <div class="welcome">
+                    Welcome Back
+                </div>
+
+                <h2>Sign in to MealFlow</h2>
+
+                <p>
+                    Enter your account details to access
+                    your management dashboard.
+                </p>
+
+            </div>
+
+
+            <!-- ERROR / SUCCESS MESSAGE -->
+
+            <div id="form-message" class="form-message"></div>
+
+
+            <!-- LOGIN FORM -->
+
+            <form id="login-form">
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        class="form-control custom-input"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            class="form-control custom-input"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="toggle-password"
+                            aria-label="Show password"
+                        >
+                            <i class="fas fa-eye"></i>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="btn sign-in-btn"
+                    id="login-button"
+                >
+                    <span id="button-text">
+                        SIGN IN
+                    </span>
+
+                    <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+
+            </form>
+
+
+            <div class="security-note">
+                <i class="fas fa-shield-alt"></i>
+                Secure access to your MealFlow account
+            </div>
+
+
+            <div class="form-footer">
+                MealFlow | Meal Production & Inventory Management
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+    // Show or hide password
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("toggle-password");
+
+    togglePassword.addEventListener("click", function () {
+
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+
+        this.innerHTML = isPassword
+            ? '<i class="fas fa-eye-slash"></i>'
+            : '<i class="fas fa-eye"></i>';
+
+        this.setAttribute(
+            "aria-label",
+            isPassword ? "Hide password" : "Show password"
+        );
+
+    });
+
+
+    // Login form submission
+    const loginForm = document.getElementById("login-form");
+    const loginButton = document.getElementById("login-button");
+    const buttonText = document.getElementById("button-text");
+    const formMessage = document.getElementById("form-message");
+
+    loginForm.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        formMessage.style.display = "none";
+        formMessage.className = "form-message";
+
+        const username = document.getElementById("username").value.trim();
+        const password = passwordInput.value;
+
+        loginButton.disabled = true;
+        buttonText.textContent = "SIGNING IN...";
+
+        try {
+
+            const response = await fetch("/login", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                credentials: "same-origin",
+
+                body: JSON.stringify({
+                    username: username,
+                    password: password
+                })
+
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.detail || "Invalid username or password."
+                );
+            }
+
+            formMessage.textContent = "Login successful! Redirecting...";
+            formMessage.className = "form-message success";
+
+            // Open the dashboard after successful authentication
+            window.location.href = "/dashboard";
+
+        } catch (error) {
+
+            formMessage.textContent = error.message;
+            formMessage.className = "form-message error";
+
+            loginButton.disabled = false;
+            buttonText.textContent = "SIGN IN";
+
+        }
+
+    });
+</script>
+
+</body>
+</html>

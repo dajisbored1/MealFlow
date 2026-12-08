@@ -41,6 +41,11 @@ from auth import (
     require_role
 )
 from db_manager import DBManager
+from pathlib import Path
+from fastapi import Request
+from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
+from fastapi.templating import Jinja2Templates
 
 
 app = FastAPI(
@@ -48,6 +53,17 @@ app = FastAPI(
     description="Meal Production and Ingredient Inventory Management System",
     version="1.0.0"
 )
+
+# Frontend Configuration
+BASE_DIR = Path(__file__).resolve().parent
+
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR / "static"),
+    name="static"
+)
+
+templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
 
 db = DBManager()
@@ -202,6 +218,14 @@ def create_user(
     finally:
         connection.close()
 
+# FRONTEND LOGIN PAGE
+@app.get("/login", response_class=HTMLResponse)
+def login_page(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="login.html",
+        context={}
+    )
 
 @app.post("/login")
 def login_user(user: UserLogin, response: Response):
@@ -266,6 +290,18 @@ def get_user_profile(current_user: dict = Depends(get_current_user)):
         "message": "Authenticated successfully",
         "user": current_user
     }
+
+# FRONTEND DASHBOARD PAGE
+@app.get("/dashboard", response_class=HTMLResponse)
+def dashboard_page(
+    request: Request,
+    current_user: dict = Depends(get_current_user)
+):
+    return templates.TemplateResponse(
+        request=request,
+        name="dashboard.html",
+        context={"user": current_user}
+    )
 
 
 @app.post("/categories", response_model=CategoryResponse)

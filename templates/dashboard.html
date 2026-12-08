@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MealFlow | Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="/static/plugins/fontawesome-free/css/all.min.css">
+
+    <!-- AdminLTE -->
+    <link rel="stylesheet"
+          href="/static/css/adminlte.min.css">
+
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f6f3;
+        }
+
+        /* SIDEBAR */
+
+        .main-sidebar {
+            background: #213d30 !important;
+        }
+
+        .brand-link {
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+            padding: 17px;
+        }
+
+        .brand-link .brand-text {
+            color: #ffffff;
+            font-weight: 600 !important;
+        }
+
+        .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+            background: #426b50;
+            color: #ffffff;
+            box-shadow: none;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link {
+            color: #d4e0d7;
+            font-size: 13px;
+            padding: 11px 15px;
+        }
+
+        .sidebar-dark-primary .nav-sidebar .nav-link:hover {
+            background: rgba(255,255,255,.08);
+            color: white;
+        }
+
+        .nav-sidebar .nav-header {
+            color: #a8c0ae;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding-top: 20px;
+        }
+
+        .user-panel {
+            border-bottom: 1px solid rgba(255,255,255,.1) !important;
+        }
+
+        .user-panel .info a {
+            color: white;
+            font-size: 13px;
+        }
+
+        /* MAIN CONTENT */
+
+        .content-wrapper {
+            background: #f5f6f3;
+        }
+
+        .content-header h1 {
+            font-size: 23px;
+            font-weight: 600;
+            color: #293c30;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: #858d86;
+            margin-top: 5px;
+        }
+
+        /* SUMMARY CARDS */
+
+        .summary-card {
+            background: white;
+            border-radius: 7px;
+            padding: 20px;
+            border: 1px solid #e9ece7;
+            height: 125px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .summary-card h3 {
+            font-size: 26px;
+            font-weight: 600;
+            color: #293e31;
+            margin-bottom: 5px;
+        }
+
+        .summary-card p {
+            color: #828b83;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .summary-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .icon-green {
+            background: #e6f0e8;
+            color: #3d704d;
+        }
+
+        .icon-orange {
+            background: #fff0df;
+            color: #c18443;
+        }
+
+        .icon-blue {
+            background: #e8eef5;
+            color: #587b9b;
+        }
+
+        .icon-purple {
+            background: #eeeaf5;
+            color: #8170a0;
+        }
+
+        /* CONTENT CARDS */
+
+        .content-card {
+            background: white;
+            border: 1px solid #e9ece7;
+            border-radius: 7px;
+            margin-bottom: 20px;
+        }
+
+        .content-card-header {
+            padding: 17px 20px;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .content-card-header h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #304437;
+            margin: 0;
+        }
+
+        .content-card-body {
+            padding: 20px;
+        }
+
+        /* TABLE */
+
+        .table thead th {
+            border-top: none;
+            color: #858d86;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+            white-space: nowrap;
+        }
+
+        .table tbody td {
+            color: #4c5b50;
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        .table td, .table th {
+            padding: 13px 10px;
+        }
+
+        .badge {
+            font-weight: 500;
+            padding: 6px 9px;
+            font-size: 10px;
+        }
+
+        /* PRODUCTION STATUS */
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .status-label {
+            color: #59675c;
+        }
+
+        .status-value {
+            font-weight: 600;
+            color: #304437;
+        }
+
+        .status-note {
+            font-size: 11px;
+            color: #929a93;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        .dashboard-footer {
+            color: #929a93;
+            font-size: 11px;
+            padding: 15px 0;
+        }
+
+        .logout-btn {
+            border: 1px solid #dfe5df;
+            background: white;
+            border-radius: 5px;
+            padding: 6px 13px;
+            color: #526457;
+            font-size: 12px;
+        }
+
+        .logout-btn:hover {
+            background: #f1f5f1;
+        }
+
+        @media (max-width: 576px) {
+            .content-header h1 {
+                font-size: 20px;
+            }
+
+            .summary-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body class="hold-transition sidebar-mini layout-fixed">
+
+<div class="wrapper">
+
+    <!-- TOP NAVIGATION -->
+
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#">
+                    <i class="fas fa-bars"></i>
+                </a>
+            </li>
+        </ul>
+
+        <ul class="navbar-nav ml-auto align-items-center">
+
+            <li class="nav-item mr-3">
+                <span class="text-muted" style="font-size: 12px;">
+                    {{ user.get("username", "User") }}
+                </span>
+            </li>
+
+            <li class="nav-item">
+                <button class="logout-btn" id="logout-button">
+                    <i class="fas fa-sign-out-alt mr-1"></i>
+                    Logout
+                </button>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="main-sidebar sidebar-dark-primary elevation-2">
+
+        <a href="/dashboard" class="brand-link">
+            <i class="fas fa-seedling ml-2 mr-2"
+               style="color: #d9a36b;"></i>
+
+            <span class="brand-text">MealFlow</span>
+        </a>
+
+        <div class="sidebar">
+
+            <!-- USER INFORMATION -->
+
+            <div class="user-panel mt-3 pb-3 mb-3 d-flex">
+
+                <div class="image">
+                    <i class="fas fa-user-circle fa-2x"
+                       style="color: #d4e0d7;"></i>
+                </div>
+
+                <div class="info">
+                    <a href="#">
+                        {{ user.get("username", "User") }}
+                    </a>
+                    <small class="d-block"
+                           style="color: #a8c0ae;">
+                        {{ user.get("role", "Staff") }}
+                    </small>
+                </div>
+
+            </div>
+
+
+            <!-- SIDEBAR MENU -->
+
+            <nav class="mt-2">
+
+                <ul class="nav nav-pills nav-sidebar flex-column"
+                    data-widget="treeview"
+                    role="menu">
+
+                    <li class="nav-header">MAIN MENU</li>
+
+                    <li class="nav-item">
+                        <a href="/dashboard" class="nav-link active">
+                            <i class="nav-icon fas fa-th-large"></i>
+                            <p>Dashboard</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">INVENTORY</li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-boxes"></i>
+                            <p>Ingredients</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-tags"></i>
+                            <p>Categories</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-box"></i>
+                            <p>Packaging Materials</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PROCUREMENT</li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-truck"></i>
+                            <p>Suppliers</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-shopping-cart"></i>
+                            <p>Purchases</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">PRODUCTION</li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-utensils"></i>
+                            <p>Recipes</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-industry"></i>
+                            <p>Production Batches</p>
+                        </a>
+                    </li>
+
+                    <li class="nav-header">ADMINISTRATION</li>
+
+                    <li class="nav-item">
+                        <a href="#" class="nav-link">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>User Management</p>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="content-wrapper">
+
+        <!-- PAGE HEADER -->
+
+        <section class="content-header">
+
+            <div class="container-fluid">
+
+                <h1>Dashboard</h1>
+
+                <p class="page-subtitle">
+                    Welcome back, {{ user.get("username", "User") }}!
+                    Here's an overview of your MealFlow system.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="content">
+
+            <div class="container-fluid">
+
+                <!-- SUMMARY CARDS -->
+
+                <div class="row">
+
+                    <div class="col-lg-3 col-6">
+
+                        <div class="summary-card">
+
+                            <div>
+                                <h3 id="ingredient-count">—</h3>
+                                <p>Total Ingredients</p>
+                            </div>
+
+                            <div class="summary-icon icon-green">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-6">
+
+                        <div class="summary-card">
+
+                            <div>
+                                <h3 id="recipe-count">—</h3>
+                                <p>Active Recipes</p>
+                            </div>
+
+                            <div class="summary-icon icon-orange">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-6">
+
+                        <div class="summary-card">
+
+                            <div>
+                                <h3 id="batch-count">—</h3>
+                                <p>Production Batches</p>
+                            </div>
+
+                            <div class="summary-icon icon-blue">
+                                <i class="fas fa-industry"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-6">
+
+                        <div class="summary-card">
+
+                            <div>
+                                <h3 id="packaging-count">—</h3>
+                                <p>Packaging Materials</p>
+                            </div>
+
+                            <div class="summary-icon icon-purple">
+                                <i class="fas fa-box"></i>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRODUCTION TABLE AND STATUS -->
+
+                <div class="row">
+
+                    <div class="col-lg-8">
+
+                        <div class="content-card">
+
+                            <div class="content-card-header d-flex justify-content-between align-items-center">
+
+                                <h3>Recent Production</h3>
+
+                                <span class="text-muted"
+                                      style="font-size: 11px;">
+                                    Latest records
+                                </span>
+
+                            </div>
+
+                            <div class="table-responsive">
+
+                                <table class="table mb-0">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Batch ID</th>
+                                            <th>Recipe</th>
+                                            <th>Planned</th>
+                                            <th>Produced</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="production-table">
+
+                                        <tr>
+                                            <td colspan="5"
+                                                class="text-center text-muted">
+                                                Loading production records...
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+
+                                </table>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PRODUCTION STATUS -->
+
+                    <div class="col-lg-4">
+
+                        <div class="content-card">
+
+                            <div class="content-card-header">
+                                <h3>Production Overview</h3>
+                            </div>
+
+                            <div class="content-card-body">
+
+                                <div class="status-row">
+                                    <span class="status-label">
+                                        <i class="fas fa-circle text-secondary mr-2"
+                                           style="font-size: 8px;"></i>
+                                        Planned
+                                    </span>
+
+                                    <span class="status-value"
+                                          id="planned-count">—</span>
+                                </div>
+
+
+                                <div class="status-row">
+                                    <span class="status-label">
+                                        <i class="fas fa-circle text-warning mr-2"
+                                           style="font-size: 8px;"></i>
+                                        In Progress
+                                    </span>
+
+                                    <span class="status-value"
+                                          id="progress-count">—</span>
+                                </div>
+
+
+                                <div class="status-row mb-0">
+                                    <span class="status-label">
+                                        <i class="fas fa-circle text-success mr-2"
+                                           style="font-size: 8px;"></i>
+                                        Completed
+                                    </span>
+
+                                    <span class="status-value"
+                                          id="completed-count">—</span>
+                                </div>
+
+
+                                <p class="status-note">
+                                    Production statistics are based on
+                                    your recorded production batches.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INFORMATION NOTE -->
+
+                <div class="content-card">
+
+                    <div class="content-card-body">
+
+                        <div class="d-flex align-items-center">
+
+                            <i class="fas fa-info-circle mr-3"
+                               style="font-size: 22px; color: #477453;"></i>
+
+                            <div>
+                                <strong style="font-size: 13px; color: #304437;">
+                                    MealFlow Management System
+                                </strong>
+
+                                <p class="mb-0 text-muted"
+                                   style="font-size: 11px;">
+                                    Manage your ingredients, purchases,
+                                    recipes and production activities
+                                    using the navigation menu.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="main-footer dashboard-footer">
+        <strong>MealFlow</strong> - Meal Production and Inventory Management System
+        <div class="float-right d-none d-sm-inline">
+            Version 1.0
+        </div>
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script src="/static/plugins/jquery/jquery.min.js"></script>
+
+<script src="/static/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="/static/js/adminlte.min.js"></script>
+
+
+<script>
+
+    // Convert database values to safe text
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+
+    // Request information from MealFlow API
+    async function getData(endpoint) {
+
+        const response = await fetch(endpoint, {
+            method: "GET",
+            credentials: "same-origin"
+        });
+
+        if (response.status === 401 || response.status === 403) {
+            window.location.href = "/login";
+            throw new Error("Please log in again.");
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to retrieve " + endpoint);
+        }
+
+        return await response.json();
+    }
+
+
+    // Format production status
+    function getStatusBadge(status) {
+
+        const styles = {
+            "Planned": "badge-secondary",
+            "In Progress": "badge-warning",
+            "Completed": "badge-success",
+            "Cancelled": "badge-danger"
+        };
+
+        const badgeClass = styles[status] || "badge-secondary";
+
+        return `<span class="badge ${badgeClass}">
+                    ${escapeHTML(status)}
+                </span>`;
+    }
+
+
+    // Display recent production records
+    function displayProduction(records) {
+
+        const table = document.getElementById("production-table");
+
+        if (!records.length) {
+
+            table.innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center text-muted">
+                        No production records found.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        table.innerHTML = records.slice(0, 5).map(batch => `
+
+            <tr>
+
+                <td>#${escapeHTML(batch.batch_id)}</td>
+
+                <td>${escapeHTML(batch.recipe_name)}</td>
+
+                <td>${escapeHTML(batch.planned_quantity)}</td>
+
+                <td>${escapeHTML(batch.produced_quantity)}</td>
+
+                <td>${getStatusBadge(batch.status)}</td>
+
+            </tr>
+
+        `).join("");
+
+    }
+
+
+    // Load dashboard information
+    async function loadDashboard() {
+
+        try {
+
+            const [
+                ingredients,
+                recipes,
+                batches,
+                packaging
+            ] = await Promise.all([
+
+                getData("/ingredients"),
+                getData("/recipes"),
+                getData("/production-batches"),
+                getData("/packaging-materials")
+
+            ]);
+
+
+            // Update summary cards
+
+            document.getElementById("ingredient-count").textContent =
+                ingredients.length;
+
+            document.getElementById("recipe-count").textContent =
+                recipes.filter(recipe => recipe.status === "Active").length;
+
+            document.getElementById("batch-count").textContent =
+                batches.length;
+
+            document.getElementById("packaging-count").textContent =
+                packaging.length;
+
+
+            // Production status counts
+
+            document.getElementById("planned-count").textContent =
+                batches.filter(batch => batch.status === "Planned").length;
+
+            document.getElementById("progress-count").textContent =
+                batches.filter(batch => batch.status === "In Progress").length;
+
+            document.getElementById("completed-count").textContent =
+                batches.filter(batch => batch.status === "Completed").length;
+
+
+            // Recent production table
+
+            displayProduction(batches);
+
+        } catch (error) {
+
+            console.error("Dashboard loading error:", error);
+
+            document.getElementById("production-table").innerHTML = `
+                <tr>
+                    <td colspan="5" class="text-center text-danger">
+                        Unable to load production records.
+                    </td>
+                </tr>
+            `;
+
+        }
+
+    }
+
+
+    // Logout function
+    document.getElementById("logout-button").addEventListener("click", async function () {
+
+        try {
+
+            await fetch("/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+
+        } finally {
+
+            window.location.href = "/login";
+
+        }
+
+    });
+
+
+    // Start dashboard
+    loadDashboard();
+
+</script>
+
+</body>
+</html>
