@@ -235,6 +235,9 @@
             color: #315d42;
         }
     </style>
+
+    <!-- MealFlow Custom Theme & Animations -->
+    <link rel="stylesheet" href="/static/css/mealflow-ui.css">
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -344,6 +347,7 @@
                         </a>
                     </li>
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">PROCUREMENT</li>
 
                     <li class="nav-item">
@@ -359,6 +363,7 @@
                             <p>Purchases</p>
                         </a>
                     </li>
+{% endif %}
 
                     <li class="nav-header">PRODUCTION</li>
 
@@ -376,6 +381,7 @@
                         </a>
                     </li>
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">ADMINISTRATION</li>
 
                     <li class="nav-item">
@@ -384,6 +390,7 @@
                             <p>User Management</p>
                         </a>
                     </li>
+{% endif %}
 
                 </ul>
 
@@ -782,11 +789,17 @@
 
         try {
 
-            ingredients = await apiRequest("/ingredients");
+            ingredients = await apiRequest(`/ingredients?_t=${Date.now()}`);
 
             const tableBody = document.getElementById(
                 "ingredients-table-body"
             );
+
+            if (!$.fn.DataTable.isDataTable('#ingredientsTable')) {
+                $('#ingredientsTable').DataTable({
+                    pageLength: 10
+                });
+            }
 
             tableBody.innerHTML = ingredients.map(ingredient => {
 
@@ -850,10 +863,10 @@
             }).join("");
 
 
-            // Initialize DataTables
+            // Re-initialize DataTables cleanly after DOM rows are updated
             if ($.fn.DataTable.isDataTable("#ingredients-table")) {
 
-                $("#ingredients-table").DataTable().destroy();
+                $("#ingredients-table").DataTable().clear().destroy();
 
             }
 
@@ -871,6 +884,10 @@
                 }
 
             });
+
+            if (ingredientTable && typeof ingredientTable.draw === "function") {
+                ingredientTable.draw(false);
+            }
 
 
         } catch (error) {
@@ -1167,5 +1184,7 @@
 
 </script>
 
+
+<script src="/static/js/mealflow-ui.js"></script>
 </body>
 </html>

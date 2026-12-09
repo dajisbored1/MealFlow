@@ -1386,10 +1386,10 @@ def create_purchase_item(
                     detail="Purchase not found"
                 )
 
-            if purchase["status"] != "Received":
+            if purchase["status"] == "Cancelled":
                 raise HTTPException(
                     status_code=400,
-                    detail="Purchase must be marked as Received before adding items"
+                    detail="Cannot add items to a Cancelled purchase order"
                 )
 
             cursor.execute(

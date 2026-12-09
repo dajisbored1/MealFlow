@@ -679,6 +679,9 @@
             margin-bottom: 14px;
         }
     </style>
+
+    <!-- MealFlow Custom Theme & Animations -->
+    <link rel="stylesheet" href="/static/css/mealflow-ui.css">
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed"
@@ -783,6 +786,7 @@
                         </a>
                     </li>
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">PROCUREMENT</li>
 
                     <li class="nav-item">
@@ -798,6 +802,7 @@
                             <p>Purchases</p>
                         </a>
                     </li>
+{% endif %}
 
                     <li class="nav-header">PRODUCTION</li>
 
@@ -815,6 +820,7 @@
                         </a>
                     </li>
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">ADMINISTRATION</li>
 
                     <li class="nav-item">
@@ -823,6 +829,7 @@
                             <p>User Management</p>
                         </a>
                     </li>
+{% endif %}
 
                 </ul>
 
@@ -1704,5 +1711,7 @@
     loadAllData();
 </script>
 
+
+<script src="/static/js/mealflow-ui.js"></script>
 </body>
 </html>

@@ -288,6 +288,9 @@
 
     </style>
 
+
+    <!-- MealFlow Custom Theme & Animations -->
+    <link rel="stylesheet" href="/static/css/mealflow-ui.css">
 </head>
 
 
@@ -422,6 +425,7 @@
                     </li>
 
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">PROCUREMENT</li>
 
                     <li class="nav-item">
@@ -442,6 +446,7 @@
 
                         </a>
                     </li>
+{% endif %}
 
 
                     <li class="nav-header">PRODUCTION</li>
@@ -466,6 +471,7 @@
                     </li>
 
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">ADMINISTRATION</li>
 
                     <li class="nav-item">
@@ -476,6 +482,7 @@
 
                         </a>
                     </li>
+{% endif %}
 
                 </ul>
 
@@ -1311,5 +1318,7 @@
 
 </script>
 
+
+<script src="/static/js/mealflow-ui.js"></script>
 </body>
 </html>

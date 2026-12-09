@@ -673,6 +673,9 @@
             margin-bottom: 14px;
         }
     </style>
+
+    <!-- MealFlow Custom Theme & Animations -->
+    <link rel="stylesheet" href="/static/css/mealflow-ui.css">
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed"
@@ -777,6 +780,7 @@
                         </a>
                     </li>
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">PROCUREMENT</li>
 
                     <li class="nav-item">
@@ -792,6 +796,7 @@
                             <p>Purchases</p>
                         </a>
                     </li>
+{% endif %}
 
                     <li class="nav-header">PRODUCTION</li>
 
@@ -809,6 +814,7 @@
                         </a>
                     </li>
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">ADMINISTRATION</li>
 
                     <li class="nav-item">
@@ -817,6 +823,7 @@
                             <p>User Management</p>
                         </a>
                     </li>
+{% endif %}
 
                 </ul>
 
@@ -1249,6 +1256,7 @@
 
     function getBatchMultiplier(batch) {
         return Number(
+            batch.planned_quantity ??
             batch.quantity_produced ??
             batch.batches_produced ??
             batch.batch_size ??
@@ -1336,7 +1344,10 @@
         }
 
         if (!response.ok) {
-            throw new Error(result.detail || "Something went wrong.");
+            const detailMsg = Array.isArray(result.detail)
+                ? result.detail.map(e => `${e.loc?.slice(-1)[0] || "Field"}: ${e.msg}`).join("; ")
+                : (result.detail || "Something went wrong.");
+            throw new Error(detailMsg);
         }
 
         return result;
@@ -1667,12 +1678,9 @@
                 method: "POST",
                 body: JSON.stringify({
                     recipe_id: recipeId,
-                    quantity_produced: quantityProduced,
-                    batches_produced: quantityProduced,
-                    production_date: productionDate,
-                    expiration_date: expirationDate,
-                    status: status,
-                    notes: notes
+                    planned_quantity: quantityProduced,
+                    produced_quantity: status === "Completed" ? quantityProduced : 0,
+                    status: status
                 })
             });
 
@@ -1694,10 +1702,22 @@
 
     // UPDATE BATCH STATUS
     async function updateBatchStatus(batchId, newStatus) {
+        const existing = batches.find(b => Number(b.batch_id) === Number(batchId));
+        if (!existing) return;
+        const plannedQty = Number(existing.planned_quantity ?? existing.quantity_produced ?? 1);
+        const producedQty = newStatus === "Completed"
+            ? plannedQty
+            : Number(existing.produced_quantity ?? 0);
+
         try {
             await apiRequest(`/production-batches/${batchId}`, {
                 method: "PUT",
-                body: JSON.stringify({ status: newStatus })
+                body: JSON.stringify({
+                    recipe_id: Number(existing.recipe_id),
+                    planned_quantity: plannedQty,
+                    produced_quantity: producedQty,
+                    status: newStatus
+                })
             });
 
             showMessage(`Batch #${batchId} updated to ${newStatus}.`, "success");
@@ -1929,5 +1949,7 @@
     loadAllData();
 </script>
 
+
+<script src="/static/js/mealflow-ui.js"></script>
 </body>
 </html>

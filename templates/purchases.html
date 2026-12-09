@@ -707,6 +707,9 @@
             margin-bottom: 14px;
         }
     </style>
+
+    <!-- MealFlow Custom Theme & Animations -->
+    <link rel="stylesheet" href="/static/css/mealflow-ui.css">
 </head>
 
 <body class="hold-transition sidebar-mini layout-fixed"
@@ -811,6 +814,7 @@
                         </a>
                     </li>
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">PROCUREMENT</li>
 
                     <li class="nav-item">
@@ -826,6 +830,7 @@
                             <p>Purchases</p>
                         </a>
                     </li>
+{% endif %}
 
                     <li class="nav-header">PRODUCTION</li>
 
@@ -843,6 +848,7 @@
                         </a>
                     </li>
 
+{% if user.get("role") == "Admin" %}
                     <li class="nav-header">ADMINISTRATION</li>
 
                     <li class="nav-item">
@@ -851,6 +857,7 @@
                             <p>User Management</p>
                         </a>
                     </li>
+{% endif %}
 
                 </ul>
 
@@ -1381,16 +1388,16 @@
                 (sum, i) => sum + (Number(i.quantity_received) * Number(i.unit_cost)), 0
             );
             const accentClass = `accent-${order.status.toLowerCase()}`;
-            const canAddItems = order.status === "Received";
+            const canAddItems = order.status === "Pending" || order.status === "Received";
 
-            const pendingNotice = !canAddItems
+            const pendingNotice = order.status === "Pending"
                 ? `
                     <div class="pending-strip">
                         <span>
-                            <i class="fas fa-info-circle mr-1"></i>
-                            Change order status to <strong>Received</strong> before logging incoming ingredient lots.
+                            <i class="fas fa-clock mr-1"></i>
+                            Order is <strong>Pending</strong>. Add ordered ingredient items now, then mark as <strong>Received</strong> upon delivery.
                         </span>
-                        ${IS_ADMIN && order.status === "Pending"
+                        ${IS_ADMIN
                             ? `<button type="button" class="btn btn-mealflow btn-sm"
                                        onclick="updatePurchaseStatus(${id}, 'Received')">
                                    <i class="fas fa-check mr-1"></i> Mark Received
@@ -1498,7 +1505,7 @@
                                     <button type="button"
                                             class="btn btn-mealflow btn-sm"
                                             ${canAddItems ? "" : "disabled"}
-                                            title="${canAddItems ? "Add stock lot" : "Mark order as Received first"}"
+                                            title="${canAddItems ? "Add ingredient item / stock lot" : "Cannot add items to cancelled orders"}"
                                             onclick="openAddItemModal(${id})">
                                         <i class="fas fa-plus mr-1"></i> Add Lot
                                     </button>
@@ -1925,5 +1932,7 @@
     loadAllData();
 </script>
 
+
+<script src="/static/js/mealflow-ui.js"></script>
 </body>
 </html>

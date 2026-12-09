@@ -1,0 +1,1414 @@
+/* MealFlow Custom UI Refresh - Shared Stylesheet */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --mf-bg: #f3f4ef;
+    --mf-surface: #ffffff;
+    --mf-sidebar: #1b2a23;
+    --mf-sidebar-hover: rgba(255, 255, 255, 0.06);
+    --mf-primary: #2e5a44;
+    --mf-primary-dark: #214232;
+    --mf-accent: #d48c46;
+    --mf-text: #1f2d26;
+    --mf-muted: #6e7b73;
+    --mf-border: #e3e6de;
+    --mf-radius: 10px;
+    --mf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif !important;
+    background-color: var(--mf-bg) !important;
+    color: var(--mf-text);
+}
+
+/* Smooth page entrance */
+.content-wrapper, .login-container {
+    animation: mfPageFade 0.32s var(--mf-ease) both;
+}
+
+@keyframes mfPageFade {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Top Navbar */
+.main-header.navbar {
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--mf-border) !important;
+    box-shadow: 0 1px 3px rgba(24, 38, 31, 0.03);
+}
+
+/* Sidebar Refinement */
+.main-sidebar {
+    background: var(--mf-sidebar) !important;
+    box-shadow: 2px 0 14px rgba(17, 27, 22, 0.08) !important;
+}
+
+.brand-link {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    padding: 18px 16px !important;
+    transition: opacity 0.2s ease;
+}
+
+.brand-link:hover {
+    opacity: 0.92;
+}
+
+.nav-sidebar .nav-header {
+    color: #8fa397 !important;
+    font-size: 10.5px !important;
+    letter-spacing: 0.09em !important;
+    margin-top: 8px;
+}
+
+/* Interactive Sidebar Category Links with Slide + Indicator */
+.sidebar-dark-primary .nav-sidebar .nav-link {
+    position: relative;
+    border-radius: 8px !important;
+    margin: 2px 10px !important;
+    padding: 10px 13px !important;
+    color: #cdd8d1 !important;
+    transition: background-color 0.2s var(--mf-ease),
+                color 0.2s var(--mf-ease),
+                transform 0.2s var(--mf-ease) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-link:hover {
+    background: var(--mf-sidebar-hover) !important;
+    color: #ffffff !important;
+    transform: translateX(4px);
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-link:active {
+    transform: translateX(2px) scale(0.985);
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+    background: linear-gradient(135deg, #35664d 0%, #274d3a 100%) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: -10px;
+    top: 22%;
+    height: 56%;
+    width: 3.5px;
+    border-radius: 0 4px 4px 0;
+    background: var(--mf-accent);
+    animation: mfPillGrow 0.25s var(--mf-ease) both;
+}
+
+@keyframes mfPillGrow {
+    from { transform: scaleY(0.2); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+}
+
+.nav-sidebar .nav-link .nav-icon {
+    transition: transform 0.22s var(--mf-ease), color 0.22s ease;
+}
+
+.nav-sidebar .nav-link:hover .nav-icon {
+    transform: scale(1.12);
+    color: var(--mf-accent);
+}
+
+/* Cards & Summary Tiles */
+.content-card, .summary-card, .stat-box, .card {
+    background: var(--mf-surface) !important;
+    border: 1px solid var(--mf-border) !important;
+    border-radius: var(--mf-radius) !important;
+    box-shadow: 0 2px 8px rgba(24, 39, 31, 0.035) !important;
+    transition: transform 0.22s var(--mf-ease), box-shadow 0.22s var(--mf-ease), border-color 0.22s ease !important;
+}
+
+.summary-card:hover, .stat-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(24, 39, 31, 0.07) !important;
+    border-color: #cfd6c7 !important;
+}
+
+/* Tactile Buttons & Filter Pills */
+.btn, .btn-mealflow, .filter-pill, .filter-btn, .logout-btn {
+    border-radius: 7px !important;
+    font-weight: 500 !important;
+    transition: transform 0.16s var(--mf-ease), box-shadow 0.18s ease, background-color 0.18s ease !important;
+}
+
+.btn:active, .btn-mealflow:active, .filter-pill:active, .filter-btn:active, .logout-btn:active {
+    transform: scale(0.96) !important;
+}
+
+.btn-mealflow {
+    background: var(--mf-primary) !important;
+    border-color: var(--mf-primary) !important;
+    box-shadow: 0 2px 6px rgba(46, 90, 68, 0.22);
+}
+
+.btn-mealflow:hover {
+    background: var(--mf-primary-dark) !important;
+    box-shadow: 0 4px 12px rgba(46, 90, 68, 0.28);
+}
+
+/* Table Row Micro-interactions */
+.table tbody tr {
+    transition: background-color 0.16s ease, transform 0.16s var(--mf-ease);
+}
+
+.table tbody tr:hover {
+    background-color: #f8faf6 !important;
+}
+
+/* Smooth Modal Pop-in */
+.modal.fade .modal-dialog {
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.24s var(--mf-ease), opacity 0.2s ease !important;
+}
+
+.modal.show .modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+/* Form Controls */
+.form-control, .custom-select {
+    border-radius: 7px !important;
+    border-color: #d6dcd2 !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+.form-control:focus, .custom-select:focus {
+    border-color: var(--mf-primary) !important;
+    box-shadow: 0 0 0 3px rgba(46, 90, 68, 0.12) !important;
+}
+
+/* Click Ripple Effect on Nav & Filter Pills */
+.mf-ripple-host {
+    position: relative;
+    overflow: hidden;
+}
+
+.mf-ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(0);
+    animation: mfRippleAnim 0.5s ease-out forwards;
+    pointer-events: none;
+}
+
+.filter-pill .mf-ripple, .filter-btn .mf-ripple, .btn-outline-secondary .mf-ripple {
+    background: rgba(46, 90, 68, 0.16);
+}
+
+@keyframes mfRippleAnim {
+    to {
+        transform: scale(2.8);
+        opacity: 0;
+    }
+}
+
+
+/* All-caps section titles & sidebar labels */
+.content-header h1,
+.sidebar-dark-primary .nav-sidebar .nav-link p {
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em;
+}
+
+/* Profile icon visibility across all pages (including categories.html) */
+.user-panel .image i {
+    color: #d4e0d7 !important;
+}
+
+/* Clean profile panel when sidebar collapses via the 3-line toggle */
+body.sidebar-collapse .user-panel {
+    justify-content: center;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+body.sidebar-collapse .user-panel .image {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body.sidebar-collapse .user-panel .info {
+    display: none !important;
+}
+
+/* Fix DataTables "Show X entries" dropdown spacing & arrow overlap */
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_length select.custom-select {
+    min-width: 68px !important;
+    width: auto !important;
+    padding: 4px 26px 4px 10px !important;
+    line-height: 1.4 !important;
+    height: auto !important;
+    background-position: right 8px center !important;
+}
+
+/* Smooth theme transition when toggling Dark Mode */
+body,
+body .content-wrapper,
+body .login-wrapper,
+body .main-header.navbar,
+body .main-footer,
+body .content-card,
+body .summary-card,
+body .stat-box,
+body .card,
+body .modal-content,
+body .login-container,
+body .form-panel,
+body .form-control,
+body .custom-input,
+body .custom-select,
+body .logout-btn,
+body .filter-pill,
+body .filter-btn,
+body .table,
+body .table td,
+body .table th,
+body .mf-dark-toggle {
+    transition:
+        background-color 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Bottom-right Dark Mode pill button (shifted slightly left so it doesn't sit over footer "Version 1.0") */
+.mf-dark-toggle {
+    position: fixed;
+    right: 68px;
+    bottom: 12px;
+    z-index: 1050;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--mf-border, #d8ded6);
+    background: #ffffff;
+    color: #1f2d26;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(18, 28, 22, 0.14);
+}
+
+.mf-dark-toggle:hover {
+    transform: translateY(-2px);
+}
+
+.mf-dark-toggle:active {
+    transform: scale(0.95);
+}
+
+/* Give main footer breathing room on the right so Light/Dark Mode pill never overlaps "Version 1.0" */
+.main-footer.dashboard-footer {
+    padding-right: 185px !important;
+}
+
+/* Dark Mode palette & readability fixes */
+body.mf-dark,
+body.mf-dark .content-wrapper,
+body.mf-dark .login-wrapper {
+    background-color: #111513 !important;
+    color: #e6ece8 !important;
+}
+
+body.mf-dark .main-header.navbar,
+body.mf-dark .main-footer,
+body.mf-dark .content-card,
+body.mf-dark .summary-card,
+body.mf-dark .stat-box,
+body.mf-dark .card,
+body.mf-dark .modal-content,
+body.mf-dark .login-container,
+body.mf-dark .form-panel {
+    background-color: #181e1b !important;
+    border-color: #2a342e !important;
+    color: #e6ece8 !important;
+}
+
+/* Fix hamburger / navbar icons in Dark Mode */
+body.mf-dark .main-header.navbar .nav-link,
+body.mf-dark .main-header.navbar .nav-link i,
+body.mf-dark .navbar-light .navbar-nav .nav-link {
+    color: #e6ece8 !important;
+}
+
+/* Fix footer contrast in Dark Mode */
+body.mf-dark .main-footer,
+body.mf-dark .main-footer strong,
+body.mf-dark .dashboard-footer {
+    color: #b5c2ba !important;
+}
+
+body.mf-dark .form-heading h2,
+body.mf-dark .form-group label,
+body.mf-dark .content-header h1,
+body.mf-dark .summary-card h3,
+body.mf-dark .stat-box h4,
+body.mf-dark .content-card-header h3,
+body.mf-dark .modal-title,
+body.mf-dark .table tbody td {
+    color: #eef3f0 !important;
+}
+
+body.mf-dark .form-heading p,
+body.mf-dark .page-subtitle,
+body.mf-dark .text-muted,
+body.mf-dark .table thead th,
+body.mf-dark .security-note,
+body.mf-dark .form-footer {
+    color: #a4b2a9 !important;
+}
+
+body.mf-dark .form-heading .welcome {
+    color: #e29d5b !important;
+}
+
+body.mf-dark .content-card-header,
+body.mf-dark .modal-header,
+body.mf-dark .modal-footer {
+    border-color: #2a342e !important;
+}
+
+body.mf-dark .table thead th,
+body.mf-dark .table td {
+    border-color: #27312b !important;
+}
+
+body.mf-dark .table tbody tr:hover {
+    background-color: #202824 !important;
+}
+
+body.mf-dark .form-control,
+body.mf-dark .custom-input,
+body.mf-dark .custom-select,
+body.mf-dark .logout-btn,
+body.mf-dark .filter-pill,
+body.mf-dark .filter-btn {
+    background-color: #121714 !important;
+    border-color: #303c35 !important;
+    color: #eef3f0 !important;
+}
+
+body.mf-dark .form-control::placeholder,
+body.mf-dark .custom-input::placeholder {
+    color: #87968d !important;
+    opacity: 1;
+}
+
+body.mf-dark .password-toggle {
+    color: #a4b2a9 !important;
+}
+
+body.mf-dark .filter-pill.active,
+body.mf-dark .filter-btn.active {
+    background-color: #2e5a44 !important;
+    border-color: #2e5a44 !important;
+    color: #ffffff !important;
+}
+
+body.mf-dark .mf-dark-toggle {
+    background: #222b26 !important;
+    color: #f3f6f4 !important;
+    border-color: #36433b !important;
+}
+
+
+/* Smooth & explicit text color transition when switching to Dark Mode */
+body.mf-dark h1,
+body.mf-dark h2,
+body.mf-dark h3,
+body.mf-dark h4,
+body.mf-dark h5,
+body.mf-dark h6,
+body.mf-dark p,
+body.mf-dark label,
+body.mf-dark span,
+body.mf-dark small,
+body.mf-dark strong,
+body.mf-dark b,
+body.mf-dark li,
+body.mf-dark td,
+body.mf-dark th,
+body.mf-dark a:not(.btn):not(.nav-link):not(.brand-link):not(.page-link) {
+    transition: color 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Keep badges, status pills, active nav links, and primary buttons crisp */
+body.mf-dark .badge,
+body.mf-dark .btn-mealflow,
+body.mf-dark .sign-in-btn,
+body.mf-dark .sidebar-dark-primary .nav-sidebar .nav-link,
+body.mf-dark .brand-link,
+body.mf-dark .page-item.active .page-link {
+    transition:
+        background-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.38s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Force readable light text on dark cards, modals, status rows, and tables in Dark Mode */
+body.mf-dark .content-card p,
+body.mf-dark .content-card span,
+body.mf-dark .content-card small,
+body.mf-dark .content-card label,
+body.mf-dark .summary-card p,
+body.mf-dark .summary-card span,
+body.mf-dark .stat-box p,
+body.mf-dark .stat-box span,
+body.mf-dark .status-row,
+body.mf-dark .status-label,
+body.mf-dark .status-value,
+body.mf-dark .status-note,
+body.mf-dark .modal-body,
+body.mf-dark .modal-body p,
+body.mf-dark .modal-body label,
+body.mf-dark .modal-body small,
+body.mf-dark .dataTables_wrapper,
+body.mf-dark .dataTables_wrapper label,
+body.mf-dark .dataTables_info,
+body.mf-dark .page-link {
+    color: #dfe7e2 !important;
+}
+
+/* Soft muted light gray for secondary hints/subtitles in Dark Mode */
+body.mf-dark .page-subtitle,
+body.mf-dark .text-muted,
+body.mf-dark .status-note,
+body.mf-dark .dataTables_info,
+body.mf-dark .form-heading p,
+body.mf-dark .security-note,
+body.mf-dark .form-footer {
+    color: #a8b6ad !important;
+}
+
+/* Preserve colored status badges & alert texts so they don't wash out */
+body.mf-dark .badge-success { background-color: #2b6e49 !important; color: #ffffff !important; }
+body.mf-dark .badge-warning { background-color: #b57c24 !important; color: #ffffff !important; }
+body.mf-dark .badge-danger  { background-color: #9e3838 !important; color: #ffffff !important; }
+body.mf-dark .badge-secondary { background-color: #46524c !important; color: #ffffff !important; }
+body.mf-dark .text-danger { color: #f28b82 !important; }
+body.mf-dark .text-success { color: #81c995 !important; }
+body.mf-dark .text-warning { color: #fdd663 !important; }
+
+
+/* Add left breathing room on footer text ("MealFlow - Meal Production...") and fix Light/Dark pill top/bottom spacing */
+.main-footer,
+.main-footer.dashboard-footer {
+    padding-left: 20px !important;
+    padding-right: 195px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 48px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.mf-dark-toggle {
+    position: fixed !important;
+    right: 78px !important;
+    bottom: 8px !important;
+    padding: 5px 12px !important;
+    line-height: 1.3 !important;
+    z-index: 1050 !important;
+}
+
+
+/* Fix footer spacing: keep "- Meal Production..." right next to "MealFlow" with left allowance and room for the toggle */
+.main-footer,
+.main-footer.dashboard-footer {
+    display: block !important;
+    padding-left: 22px !important;
+    padding-right: 195px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 48px !important;
+}
+
+/* Fix Packaging Materials status pills ("Normal" / "Low Stock") in Dark Mode */
+body.mf-dark .stock-status,
+body.mf-dark .stock-status.stock-normal {
+    background-color: #244a35 !important;
+    color: #d7f2e1 !important;
+    border: 1px solid #3c7354 !important;
+    opacity: 1 !important;
+}
+
+body.mf-dark .stock-status.stock-low {
+    background-color: #593b14 !important;
+    color: #ffe0a8 !important;
+    border: 1px solid #8f6122 !important;
+    opacity: 1 !important;
+}
+
+/* Fix DataTables pagination buttons ("Previous", page numbers, "Next") in Dark Mode */
+body.mf-dark .dataTables_wrapper .pagination .page-item .page-link {
+    background-color: #1c2420 !important;
+    border-color: #324038 !important;
+    color: #e2ebe5 !important;
+    opacity: 1 !important;
+}
+
+body.mf-dark .dataTables_wrapper .pagination .page-item.disabled .page-link {
+    background-color: #151b18 !important;
+    border-color: #28332d !important;
+    color: #87968d !important;
+    opacity: 1 !important;
+}
+
+body.mf-dark .dataTables_wrapper .pagination .page-item.active .page-link {
+    background-color: #2e5a44 !important;
+    border-color: #2e5a44 !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+
+
+
+/* ==========================================================================
+   FRESH FARE COLOR & SURFACE THEME + FULL DARK MODE (v10)
+   ========================================================================== */
+
+:root {
+    --ff-canvas: #f8faf7;
+    --ff-surface: #ffffff;
+    --ff-soft: #f2f5f1;
+    --ff-sage: #5c8d5b;
+    --ff-sage-dark: #467245;
+    --ff-sage-tint: #eaf3e9;
+    --ff-ink: #1f2a22;
+    --ff-muted: #76857b;
+    --ff-line: #e7ece6;
+}
+
+body {
+    background-color: var(--ff-canvas) !important;
+    color: var(--ff-ink) !important;
+}
+
+.content-wrapper {
+    background-color: var(--ff-canvas) !important;
+    color: var(--ff-ink) !important;
+}
+
+.main-sidebar {
+    background: var(--ff-surface) !important;
+    border-right: 1px solid var(--ff-line) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-link,
+.main-sidebar .nav-link {
+    color: var(--ff-muted) !important;
+    border-radius: 12px !important;
+    margin-bottom: 4px !important;
+    font-weight: 600 !important;
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-link:hover,
+.main-sidebar .nav-link:hover {
+    background: var(--ff-soft) !important;
+    color: var(--ff-ink) !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
+.main-sidebar .nav-link.active {
+    background: var(--ff-sage-tint) !important;
+    color: var(--ff-sage) !important;
+    box-shadow: inset 3px 0 0 var(--ff-sage) !important;
+}
+
+.brand-link {
+    background: var(--ff-surface) !important;
+    border-bottom: 1px solid var(--ff-line) !important;
+}
+
+.brand-link .brand-text,
+.main-sidebar .user-panel .info a {
+    color: var(--ff-ink) !important;
+}
+
+.main-sidebar .nav-header {
+    color: var(--ff-muted) !important;
+}
+
+.btn-mealflow,
+.sign-in-btn {
+    background: var(--ff-sage) !important;
+    border-color: var(--ff-sage) !important;
+    color: #ffffff !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.btn-mealflow:hover,
+.sign-in-btn:hover {
+    background: var(--ff-sage-dark) !important;
+    border-color: var(--ff-sage-dark) !important;
+    color: #ffffff !important;
+}
+
+/* Dark mode overrides */
+body.mf-dark,
+body.mf-dark .wrapper,
+body.mf-dark .content-wrapper,
+body.mf-dark .login-wrapper {
+    background-color: #131a16 !important;
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .main-sidebar,
+body.mf-dark .brand-link,
+body.mf-dark .main-header.navbar,
+body.mf-dark .navbar-white,
+body.mf-dark .navbar-light,
+body.mf-dark .main-footer,
+body.mf-dark .dashboard-footer {
+    background: #1a231e !important;
+    background-color: #1a231e !important;
+    border-color: #29362e !important;
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .brand-link .brand-text,
+body.mf-dark .main-sidebar .user-panel .info a,
+body.mf-dark .main-header.navbar .nav-link,
+body.mf-dark .main-header.navbar .nav-link i,
+body.mf-dark .main-header.navbar a,
+body.mf-dark .main-header.navbar span,
+body.mf-dark .main-footer strong {
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .sidebar-dark-primary .nav-sidebar .nav-link:hover,
+body.mf-dark .main-sidebar .nav-link:hover {
+    background: #212c26 !important;
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
+body.mf-dark .main-sidebar .nav-link.active {
+    background: #203624 !important;
+    color: #8fd18e !important;
+}
+
+body.mf-dark .content-card,
+body.mf-dark .summary-card,
+body.mf-dark .stat-box,
+body.mf-dark .kpi-card,
+body.mf-dark .role-stat-card,
+body.mf-dark .metric-ribbon,
+body.mf-dark .control-bar,
+body.mf-dark .recipe-toolbar,
+body.mf-dark .batch-toolbar,
+body.mf-dark .users-toolbar,
+body.mf-dark .order-card,
+body.mf-dark .recipe-card,
+body.mf-dark .profile-panel,
+body.mf-dark .batch-panel,
+body.mf-dark .roster-panel,
+body.mf-dark .lots-panel,
+body.mf-dark .empty-state-box,
+body.mf-dark .card,
+body.mf-dark .modal-content,
+body.mf-dark .login-container,
+body.mf-dark .form-panel,
+body.mf-dark .ledger-table-box,
+body.mf-dark .sub-table-wrap,
+body.mf-dark .bom-table,
+body.mf-dark .log-form-card {
+    background-color: #1a231e !important;
+    background: #1a231e !important;
+    border-color: #29362e !important;
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .directory-toolbar,
+body.mf-dark .profile-actions-bar,
+body.mf-dark .batch-panel-header,
+body.mf-dark .roster-panel-header,
+body.mf-dark .content-card-header,
+body.mf-dark .modal-header,
+body.mf-dark .modal-footer,
+body.mf-dark .order-card-drawer,
+body.mf-dark .recipe-card-footer,
+body.mf-dark .scaler-bar,
+body.mf-dark .inspector-tabs,
+body.mf-dark .batch-table thead th,
+body.mf-dark .roster-table thead th,
+body.mf-dark .ledger-table thead th,
+body.mf-dark .sub-table-wrap thead th,
+body.mf-dark .bom-table thead th {
+    background-color: #202b25 !important;
+    background: #202b25 !important;
+    border-color: #29362e !important;
+    color: #c2d0c7 !important;
+}
+
+body.mf-dark .info-tile,
+body.mf-dark .recipe-metric-chip,
+body.mf-dark .ing-tag,
+body.mf-dark .yield-pill,
+body.mf-dark .preview-ing-chip,
+body.mf-dark .supplier-list-item {
+    background-color: #1f2a24 !important;
+    background: #1f2a24 !important;
+    border-color: #2f3e35 !important;
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .ing-tag.empty-tag,
+body.mf-dark .pending-strip {
+    background-color: #3b2810 !important;
+    background: #3b2810 !important;
+    border-color: #6e4b1e !important;
+    color: #ffdca6 !important;
+}
+
+body.mf-dark .stock-bar-track {
+    background-color: #27332b !important;
+}
+
+body.mf-dark h1,
+body.mf-dark h2,
+body.mf-dark h3,
+body.mf-dark h4,
+body.mf-dark h5,
+body.mf-dark .content-header h1,
+body.mf-dark .summary-card h3,
+body.mf-dark .stat-box h4,
+body.mf-dark .kpi-card h3,
+body.mf-dark .role-stat-card h3,
+body.mf-dark .metric-value,
+body.mf-dark .content-card-header h3,
+body.mf-dark .batch-panel-header h3,
+body.mf-dark .roster-panel-header h3,
+body.mf-dark .modal-title,
+body.mf-dark .status-value,
+body.mf-dark .recipe-card-title,
+body.mf-dark .order-card-title,
+body.mf-dark .supplier-list-name,
+body.mf-dark .table tbody td,
+body.mf-dark .batch-table tbody td,
+body.mf-dark .roster-table tbody td,
+body.mf-dark .ledger-table tbody td {
+    color: #f2f7f4 !important;
+}
+
+body.mf-dark .page-subtitle,
+body.mf-dark .text-muted,
+body.mf-dark .summary-card p,
+body.mf-dark .kpi-card p,
+body.mf-dark .role-stat-card p,
+body.mf-dark .metric-label,
+body.mf-dark .status-label,
+body.mf-dark .status-note,
+body.mf-dark .order-card-sub,
+body.mf-dark .supplier-list-sub,
+body.mf-dark .table thead th,
+body.mf-dark label,
+body.mf-dark .form-group label {
+    color: #9aa99f !important;
+}
+
+body.mf-dark .table,
+body.mf-dark .table thead th,
+body.mf-dark .table td,
+body.mf-dark .table th,
+body.mf-dark .batch-table tbody td,
+body.mf-dark .roster-table tbody td,
+body.mf-dark .ledger-table tbody td,
+body.mf-dark .sub-table-wrap tbody td,
+body.mf-dark .bom-table tbody td,
+body.mf-dark .supplier-list-item,
+body.mf-dark .metric-ribbon > div {
+    border-color: #29362e !important;
+}
+
+body.mf-dark .table tbody tr:hover,
+body.mf-dark .batch-table tbody tr:hover,
+body.mf-dark .roster-table tbody tr:hover,
+body.mf-dark .order-card-head:hover,
+body.mf-dark .supplier-list-item:hover {
+    background-color: #232f28 !important;
+    background: #232f28 !important;
+}
+
+body.mf-dark .form-control,
+body.mf-dark .custom-input,
+body.mf-dark .custom-select,
+body.mf-dark .sort-select,
+body.mf-dark .inline-status-select,
+body.mf-dark .dataTables_wrapper .dataTables_filter input,
+body.mf-dark .dataTables_wrapper .dataTables_length select,
+body.mf-dark .btn-mealflow-outline,
+body.mf-dark .btn-secondary,
+body.mf-dark .logout-btn,
+body.mf-dark .filter-pill,
+body.mf-dark .tab-pill,
+body.mf-dark .scale-btn,
+body.mf-dark .icon-action-btn,
+body.mf-dark .insp-tab-btn {
+    background-color: #141b17 !important;
+    background: #141b17 !important;
+    border-color: #2f3e35 !important;
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .form-control::placeholder,
+body.mf-dark .dataTables_wrapper .dataTables_filter input::placeholder {
+    color: #7d8e84 !important;
+    opacity: 1;
+}
+
+body.mf-dark .filter-pill.active,
+body.mf-dark .tab-pill.active,
+body.mf-dark .scale-btn.active,
+body.mf-dark .scale-btn:hover,
+body.mf-dark .insp-tab-btn.active {
+    background-color: #5c8d5b !important;
+    background: #5c8d5b !important;
+    border-color: #5c8d5b !important;
+    color: #ffffff !important;
+}
+
+body.mf-dark .btn-danger-soft {
+    background-color: #3a1d1a !important;
+    background: #3a1d1a !important;
+    border-color: #66322d !important;
+    color: #ffbbb5 !important;
+}
+
+body.mf-dark .badge,
+body.mf-dark .count-pill,
+body.mf-dark .you-badge,
+body.mf-dark .stock-status,
+body.mf-dark .stock-status.stock-normal,
+body.mf-dark .status-badge.st-Completed,
+body.mf-dark .status-badge.st-Received,
+body.mf-dark .recipe-status.active,
+body.mf-dark .role-pill.role-Staff,
+body.mf-dark .inline-status-select.st-Received {
+    background-color: #203624 !important;
+    background: #203624 !important;
+    border-color: #3a6942 !important;
+    color: #b7ebba !important;
+    opacity: 1 !important;
+}
+
+body.mf-dark .stock-status.stock-low,
+body.mf-dark .status-badge.st-In\ Progress,
+body.mf-dark .status-badge.st-Pending,
+body.mf-dark .role-pill.role-Admin,
+body.mf-dark .inline-status-select.st-Pending {
+    background-color: #473010 !important;
+    background: #473010 !important;
+    border-color: #7d551e !important;
+    color: #ffe3b5 !important;
+    opacity: 1 !important;
+}
+
+body.mf-dark .status-badge.st-Cancelled,
+body.mf-dark .inline-status-select.st-Cancelled {
+    background-color: #421c18 !important;
+    background: #421c18 !important;
+    border-color: #78332c !important;
+    color: #ffc4be !important;
+    opacity: 1 !important;
+}
+
+body.mf-dark .action-btn,
+body.mf-dark .action-icon-btn,
+body.mf-dark .password-toggle-btn {
+    color: #c2d0c7 !important;
+}
+
+body.mf-dark .delete-btn,
+body.mf-dark .icon-action-btn.del {
+    color: #ffa096 !important;
+}
+
+body.mf-dark .dataTables_wrapper .dataTables_info,
+body.mf-dark .dataTables_wrapper .dataTables_length,
+body.mf-dark .dataTables_wrapper .dataTables_filter {
+    color: #9aa99f !important;
+}
+
+body.mf-dark .dataTables_wrapper .pagination .page-item .page-link {
+    background-color: #1a231e !important;
+    background: #1a231e !important;
+    border-color: #2f3e35 !important;
+    color: #eef4f0 !important;
+    opacity: 1 !important;
+}
+
+body.mf-dark .dataTables_wrapper .pagination .page-item.disabled .page-link {
+    background-color: #141b17 !important;
+    background: #141b17 !important;
+    border-color: #25302a !important;
+    color: #7c8d83 !important;
+    opacity: 1 !important;
+}
+
+body.mf-dark .dataTables_wrapper .pagination .page-item.active .page-link {
+    background-color: #5c8d5b !important;
+    background: #5c8d5b !important;
+    border-color: #5c8d5b !important;
+    color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+.main-footer,
+.main-footer.dashboard-footer {
+    display: block !important;
+    padding-left: 22px !important;
+    padding-right: 195px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+    min-height: 48px !important;
+}
+
+.mf-dark-toggle {
+    position: fixed !important;
+    right: 78px !important;
+    bottom: 8px !important;
+    padding: 5px 12px !important;
+    line-height: 1.3 !important;
+    z-index: 1050 !important;
+}
+
+body.mf-dark .mf-dark-toggle {
+    background-color: #212c26 !important;
+    background: #212c26 !important;
+    border-color: #37463d !important;
+    color: #eef4f0 !important;
+}
+
+/* ==========================================================================
+   DARK MODE READABILITY & LIGHTER FONT COLOR FIXES
+   ========================================================================== */
+
+/* Suppliers profile info tiles ("Jeje Monca", "09674208008", email, ID, address) */
+body.mf-dark .info-tile-value,
+body.mf-dark .info-tile-value.empty,
+body.mf-dark .section-label {
+    color: #e8f0eb !important;
+}
+
+body.mf-dark .info-tile-value.empty {
+    color: #aebcb3 !important;
+}
+
+/* Purchases PO headers ("Magnolia Supplies", "ORDER TOTAL", dates/lot counts) */
+body.mf-dark .order-card-title,
+body.mf-dark .order-card-sub,
+body.mf-dark .order-card-meta,
+body.mf-dark .metric-label,
+body.mf-dark .lots-panel-header span {
+    color: #e2ebe5 !important;
+}
+
+/* Recipes cards (title, serving/ingredient chips, ingredient tags like "Chicken Broth", "Carrots") */
+body.mf-dark .recipe-card-title,
+body.mf-dark .recipe-card-desc,
+body.mf-dark .recipe-metric-chip,
+body.mf-dark .recipe-metric-chip span,
+body.mf-dark .recipe-metric-chip strong,
+body.mf-dark .ing-tag,
+body.mf-dark .ing-tag span,
+body.mf-dark .ing-tag strong {
+    color: #ebf2ee !important;
+}
+
+/* Production Batches table ("Creamy Salmon with Spinach & Mushrooms", "Creamy Cheesy Chicken Bowl", batch subtext) */
+body.mf-dark .batch-table tbody td,
+body.mf-dark .batch-table tbody td strong,
+body.mf-dark .batch-table tbody td span,
+body.mf-dark .batch-table tbody td small,
+body.mf-dark .batch-table tbody td div {
+    color: #eaf1ec !important;
+}
+
+/* User Management table ("Herrold Arenas", "MealFlow Administrator", "Vice Administrator", "Nero Roa", handles, access scope) */
+body.mf-dark .roster-table tbody td,
+body.mf-dark .roster-table tbody td strong,
+body.mf-dark .roster-table tbody td span,
+body.mf-dark .roster-table tbody td div,
+body.mf-dark .user-handle,
+body.mf-dark .access-summary {
+    color: #eaf1ec !important;
+}
+
+body.mf-dark .user-handle,
+body.mf-dark .access-summary {
+    color: #b4c2b9 !important;
+}
+
+/* Fix bright/white code, Batch #, and User ID pills in dark mode */
+.dark .badge-code,
+.dark .batch-pill,
+.dark .user-id-badge,
+.dark .lot-code-pill,
+[data-theme="dark"] .badge-code,
+[data-theme="dark"] .batch-pill,
+[data-theme="dark"] .user-id-badge,
+[data-theme="dark"] .lot-code-pill {
+  background-color: #1f2937;
+  color: #f3f4f6;
+  border: 1px solid #374151;
+}
+
+/* Fix avatar monograms if they use light backgrounds with light text */
+.dark .avatar-initials,
+[data-theme="dark"] .avatar-initials {
+  background-color: #24342b;
+  color: #e5e7eb;
+  border: 1px solid #374b40;
+}
+
+/* Fix dark/muted text on dark cards and rows */
+.dark .supplier-name,
+.dark .order-total,
+.dark .stat-subvalue,
+.dark .card-metric-value,
+[data-theme="dark"] .supplier-name,
+[data-theme="dark"] .order-total,
+[data-theme="dark"] .stat-subvalue,
+[data-theme="dark"] .card-metric-value {
+  color: #e5e7eb;
+}
+
+/* Target common dark-mode wrapper selectors: .dark, [data-theme="dark"], .dark-mode */
+/* ==========================================================================
+   BODY.MF-DARK READABILITY & CONTRAST FIXES (CLEAN PLAIN CSS)
+   ========================================================================== */
+
+/* 1. Purchases: Supplier name, Order Total, Stock Remaining text & bar */
+body.mf-dark .order-card-title,
+body.mf-dark .order-card-sub,
+body.mf-dark .order-card-meta,
+body.mf-dark .order-card-head *,
+body.mf-dark [class*="supplier"],
+body.mf-dark [class*="order-total"],
+body.mf-dark [class*="po-total"],
+body.mf-dark [class*="stock-remaining"],
+body.mf-dark [class*="stock"] span,
+body.mf-dark [class*="stock"] strong {
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .stock-bar-track,
+body.mf-dark [class*="progress"],
+body.mf-dark [class*="progress-track"],
+body.mf-dark progress {
+    background-color: #28362e !important;
+}
+
+body.mf-dark [class*="progress-bar"],
+body.mf-dark [class*="progress-fill"],
+body.mf-dark progress::-webkit-progress-value {
+    background-color: #5c8d5b !important;
+}
+
+/* 2. Recipes: Serving & Ingredient counts */
+body.mf-dark .recipe-metric-chip,
+body.mf-dark .recipe-metric-chip *,
+body.mf-dark [class*="serving"],
+body.mf-dark [class*="ingredient-count"] {
+    color: #f2f7f4 !important;
+}
+
+/* 3. Production Batches & User Management: Big KPI / Stat card numbers */
+body.mf-dark .summary-card h3,
+body.mf-dark .stat-box h4,
+body.mf-dark .kpi-card h3,
+body.mf-dark .role-stat-card h3,
+body.mf-dark .metric-value,
+body.mf-dark [class*="stat-value"],
+body.mf-dark [class*="stat-number"],
+body.mf-dark [class*="metric-value"] {
+    color: #f4f8f6 !important;
+}
+
+/* 4. White/Light Pills: Batch #, User ID, Lot Code */
+body.mf-dark .badge-code,
+body.mf-dark .batch-pill,
+body.mf-dark .user-id-badge,
+body.mf-dark .lot-code-pill,
+body.mf-dark [class*="batch-badge"],
+body.mf-dark [class*="batch-id"],
+body.mf-dark [class*="batch-code"],
+body.mf-dark [class*="user-id"],
+body.mf-dark [class*="lot-badge"],
+body.mf-dark [class*="lot-code"] {
+    background-color: #202b25 !important;
+    background: #202b25 !important;
+    color: #f4f8f6 !important;
+    border: 1px solid #37483f !important;
+}
+
+body.mf-dark [class*="batch-badge"] *,
+body.mf-dark [class*="batch-id"] *,
+body.mf-dark [class*="batch-code"] *,
+body.mf-dark [class*="user-id"] *,
+body.mf-dark [class*="lot-badge"] *,
+body.mf-dark [class*="lot-code"] * {
+    color: #f4f8f6 !important;
+}
+
+/* 5. Avatars / Initials (Herrold "HA", Nero "NR", etc.) */
+body.mf-dark .avatar-initials,
+body.mf-dark [class*="avatar"],
+body.mf-dark [class*="initials"] {
+    background-color: #23332a !important;
+    background: #23332a !important;
+    color: #f4f8f6 !important;
+    border: 1px solid #3b5245 !important;
+}
+
+body.mf-dark .avatar-initials *,
+body.mf-dark [class*="avatar"] *,
+body.mf-dark [class*="initials"] * {
+    color: #f4f8f6 !important;
+}
+
+/* ==========================================================================
+   PATCH: PO PILL, RECIPE ICONS, BATCH STATS & USER AVATAR BORDERS (MF-DARK)
+   ========================================================================== */
+
+/* 1. Purchases: Fix all-white PO code pill so it has a dark bg + crisp light text */
+body.mf-dark .order-card-head .badge,
+body.mf-dark .order-card-head [class*="po-"],
+body.mf-dark .order-card-head [class*="code"],
+body.mf-dark .order-card-head [class*="pill"],
+body.mf-dark .order-card-head [class*="badge"] {
+    background-color: #202b25 !important;
+    background: #202b25 !important;
+    color: #f4f8f6 !important;
+    border: 1px solid #37483f !important;
+}
+
+body.mf-dark .order-card-head .badge *,
+body.mf-dark .order-card-head [class*="po-"] *,
+body.mf-dark .order-card-head [class*="code"] *,
+body.mf-dark .order-card-head [class*="pill"] *,
+body.mf-dark .order-card-head [class*="badge"] * {
+    color: #f4f8f6 !important;
+}
+
+/* 2. Recipes: Keep bell (serving) & carrot (ingredients) icon colors */
+body.mf-dark .recipe-metric-chip i,
+body.mf-dark .recipe-metric-chip svg,
+body.mf-dark .recipe-metric-chip .fa-bell,
+body.mf-dark .recipe-metric-chip .fa-carrot,
+body.mf-dark .recipe-metric-chip [class*="bell"],
+body.mf-dark .recipe-metric-chip [class*="carrot"] {
+    color: revert !important;
+    fill: revert !important;
+}
+
+/* 3. Production Batches: Make top stat card numbers light in dark mode */
+body.mf-dark .summary-card *,
+body.mf-dark .stat-box *,
+body.mf-dark .kpi-card * {
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .summary-card p,
+body.mf-dark .stat-box p,
+body.mf-dark .kpi-card p,
+body.mf-dark .summary-card small,
+body.mf-dark .stat-box small,
+body.mf-dark .kpi-card small {
+    color: #a8b7ae !important;
+}
+
+/* Keep icon inside the bright stat icon box readable */
+body.mf-dark .summary-card [class*="icon"] i,
+body.mf-dark .stat-box [class*="icon"] i,
+body.mf-dark .kpi-card [class*="icon"] i {
+    color: #1f2a22 !important;
+}
+
+/* 4. User Management: Remove borders on avatars and row/member boxes */
+body.mf-dark .roster-table tbody tr,
+body.mf-dark .roster-table tbody td > div,
+body.mf-dark .avatar-initials,
+body.mf-dark [class*="avatar"],
+body.mf-dark [class*="initials"] {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* ==========================================================================
+   REMOVE DARK-MODE RECTANGLE AROUND TEAM MEMBER ROW CONTENT
+   ========================================================================== */
+
+body.mf-dark .roster-table tbody td > div,
+body.mf-dark .roster-table tbody td .user-cell,
+body.mf-dark .roster-table tbody td .member-info,
+body.mf-dark .roster-table tbody td .team-member-box,
+body.mf-dark .roster-table tbody td > div > div:last-child {
+    background-color: transparent !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* ==========================================================================
+   RETAIN SERVING BELL & CARROT ICON COLORS IN DARK MODE
+   ========================================================================== */
+
+/* 1. Serving icon (warm amber/gold matching the bell/cloche icon) */
+body.mf-dark .recipe-metric-chip:first-child i,
+body.mf-dark .recipe-metric-chip:first-child svg,
+body.mf-dark .recipe-metric-chip:first-child [class*="icon"],
+body.mf-dark .recipe-metric-chip .fa-bell,
+body.mf-dark .recipe-metric-chip .fa-concierge-bell,
+body.mf-dark .recipe-metric-chip .fa-utensils {
+    color: #d99b52 !important;
+    fill: #d99b52 !important;
+}
+
+/* 2. Ingredients icon (sage/emerald green matching the carrot icon) */
+body.mf-dark .recipe-metric-chip:nth-child(2) i,
+body.mf-dark .recipe-metric-chip:nth-child(2) svg,
+body.mf-dark .recipe-metric-chip:nth-child(2) [class*="icon"],
+body.mf-dark .recipe-metric-chip .fa-carrot,
+body.mf-dark .recipe-metric-chip .fa-leaf,
+body.mf-dark .recipe-metric-chip .fa-seedling {
+    color: #5ea378 !important;
+    fill: #5ea378 !important;
+}
+
+/* 3. Keep numbers and labels bright & readable */
+body.mf-dark .recipe-metric-chip strong,
+body.mf-dark .recipe-metric-chip b,
+body.mf-dark .recipe-metric-chip span:not([class*="icon"]),
+body.mf-dark .recipe-metric-chip small {
+    color: #eef4f0 !important;
+}
+
+/* ==========================================================================
+   FIX PURCHASE ORDER EXPAND CIRCLE & ARROW CONTRAST IN DARK MODE
+   ========================================================================== */
+
+body.mf-dark .order-card-head button,
+body.mf-dark .order-card-head [class*="expand"],
+body.mf-dark .order-card-head [class*="toggle"],
+body.mf-dark .order-card-head [class*="chevron"],
+body.mf-dark .order-card-head [class*="arrow"],
+body.mf-dark .order-card-head .rounded-circle {
+    background-color: #233029 !important;
+    background: #233029 !important;
+    border-color: #36473d !important;
+    color: #eef4f0 !important;
+}
+
+body.mf-dark .order-card-head button *,
+body.mf-dark .order-card-head [class*="expand"] *,
+body.mf-dark .order-card-head [class*="toggle"] *,
+body.mf-dark .order-card-head [class*="chevron"] *,
+body.mf-dark .order-card-head [class*="arrow"] *,
+body.mf-dark .order-card-head .rounded-circle * {
+    color: #eef4f0 !important;
+    stroke: #eef4f0 !important;
+    fill: #eef4f0 !important;
+}
+
+/* ==========================================================================
+   HIDE DATATABLES "SHOW X ENTRIES" & "SHOWING X TO Y OF Z ENTRIES"
+   ========================================================================== */
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_info {
+    display: none !important;
+}
+
+/* ==========================================================================
+   CENTER / ALIGN SIDEBAR NAV ITEMS & PREVENT HORIZONTAL PUSH
+   ========================================================================== */
+
+.main-sidebar,
+.main-sidebar .sidebar,
+.main-sidebar .nav-sidebar,
+.main-sidebar .nav-item,
+.main-sidebar .nav-link {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    overflow-x: hidden !important;
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-link,
+.main-sidebar .nav-link {
+    margin-left: 8px !important;
+    margin-right: 8px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
+.main-sidebar .nav-link.active {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.sidebar-dark-primary .nav-sidebar .nav-link:hover,
+.main-sidebar .nav-link:hover {
+    transform: none !important;
+}
+
+/* ==========================================================================
+   ACTIVE SIDEBAR ITEM: LEFT HIGHLIGHT BAR + RIGHT FADE (LIGHT & MF-DARK)
+   ========================================================================== */
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
+.main-sidebar .nav-link.active {
+    position: relative !important;
+    overflow: hidden !important;
+    border-left: 4px solid #5c8d5b !important;
+    border-radius: 0 12px 12px 0 !important;
+    background: linear-gradient(
+        90deg,
+        rgba(92, 141, 91, 0.20) 0%,
+        rgba(92, 141, 91, 0.09) 62%,
+        rgba(255, 255, 255, 0) 100%
+    ) !important;
+    color: #3f6b3e !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+body.mf-dark .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active,
+body.mf-dark .main-sidebar .nav-link.active {
+    border-left: 4px solid #8fd18e !important;
+    border-radius: 0 12px 12px 0 !important;
+    background: linear-gradient(
+        90deg,
+        rgba(143, 209, 142, 0.24) 0%,
+        rgba(143, 209, 142, 0.11) 60%,
+        rgba(26, 35, 30, 0) 100%
+    ) !important;
+    color: #9be09a !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+body.mf-dark .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active i,
+body.mf-dark .main-sidebar .nav-link.active i {
+    color: #9be09a !important;
+}
